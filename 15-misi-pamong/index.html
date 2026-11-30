@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Pamong: Buka Pintunya!</title>
+<style>
+:root{--bg:#F6F1E7;--tx:#1E2B2A;--card:#FFFBF2;--mu:#5C6663;--teal:#26786E;--amber:#E8A33D;--ok:#DDF0EC;--hm:#FBEBD0;--ln:#D8D0BE;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E2B2A;--tx:#F6F1E7;--card:#2B3C3A;--mu:#B9C2BF;--teal:#3FA796;--ok:#24433E;--hm:#4A3B1E;--ln:#44585A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E2B2A;--tx:#F6F1E7;--card:#2B3C3A;--mu:#B9C2BF;--teal:#3FA796;--ok:#24433E;--hm:#4A3B1E;--ln:#44585A;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(18px,2.3vw,30px);line-height:1.4}
+main{max-width:1000px;margin:0 auto;padding:20px 20px 48px}
+h1{font-size:1.5em;line-height:1.15;margin:0 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chip{background:var(--card);border-radius:999px;padding:8px 18px;font-weight:700}
+.keys{display:flex;gap:10px}
+.keys span{min-width:2.2em;text-align:center;background:var(--card);border:3px dashed var(--ln);border-radius:14px;padding:6px 10px;font-weight:800}
+.keys span.on{border:3px solid var(--amber);background:var(--hm)}
+.card{background:var(--card);border-radius:24px;padding:22px;margin:16px 0}
+.mu{color:var(--mu);font-size:.85em}
+.q{font-size:1.2em;font-weight:700;margin:0 0 12px}
+button,input{font:inherit;border-radius:18px}
+button{border:0;font-weight:700;padding:18px 16px;min-height:68px;cursor:pointer;background:var(--card);color:var(--tx);border:3px solid var(--ln);text-align:left}
+button.go{background:var(--teal);color:#fff;border-color:var(--teal);text-align:center;width:100%;margin-top:16px}
+button.sel{border-color:var(--amber);background:var(--hm)}
+button.done{background:var(--ok);border-color:var(--teal)}
+button:disabled{cursor:default}
+input{width:100%;padding:16px;border:3px solid var(--ln);background:var(--bg);color:var(--tx);min-height:68px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:12px}
+.msg{border-radius:18px;padding:14px 16px;margin-top:14px;background:var(--hm)}
+.msg.ok{background:var(--ok)}
+.big{font-size:3em;font-weight:800;text-align:center;color:var(--teal);margin:8px 0}
+pre{white-space:pre-wrap;word-wrap:break-word;font:inherit;font-size:.85em;background:var(--bg);border-radius:16px;padding:16px;margin:12px 0 0}
+[hidden]{display:none!important}
+.row2{display:flex;gap:12px;margin-bottom:12px}.row2 button{flex:1;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>Misi Pamong</h1><div class="chip" id="tm" hidden></div></div>
+<div class="keys" id="ks" hidden><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+<div id="cfg" class="card" hidden></div><div id="v"></div>
+</main>
+<script>
+var DG=["4","7","2","9","5"],col=[],pos=0,ord=[],t0=0,tid=0,team="";
+function $(i){return document.getElementById(i)}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mmss(ms){var s=Math.floor(ms/1000);return ("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
+function keys(){var s=$("ks").children;for(var i=0;i<5;i++){s[i].textContent=(i<col.length)?col[i]:(i+1);s[i].className=(i<col.length)?"on":""}}
+function say(id,t,ok){var m=$(id);m.className="msg"+(ok?" ok":"");m.textContent=t;m.hidden=false}
+function wr(w,base,hint){w.n++;say("ms",base+(w.n>=2?" Petunjuk: "+hint:""))}
+function start(){
+  col=[];pos=0;ord=sh([0,1,2,3,4]);clearInterval(tid);$("ks").hidden=true;$("tm").hidden=true;keys();
+  $("v").innerHTML='<div class="card"><p class="q">Pintu pelatihan terkunci!</p><p>Satu tim, satu HP atau laptop. Selesaikan <b>5 ruang teka-teki</b> untuk mengumpulkan 5 angka kunci, lalu buka pintunya. Urutan ruang tiap tim berbeda. Tim tercepat menang, tapi salah itu boleh: tinggal coba lagi, dan setelah dua kali salah akan ada petunjuk. Perkiraan waktu 15 sampai 20 menit.</p><p class="mu">Bermain sebagai:</p><div class="row2"><button id="mt" class="sel">Tim</button><button id="mi">Individu</button></div><p class="mu">Nama (tanpa data pribadi):</p><input id="nm" maxlength="24" placeholder="Contoh: Tim Padi atau Sari"><button class="go" id="gs">Mulai misi</button></div>';
+  $("mt").onclick=function(){mode="Tim";$("mt").className="sel";$("mi").className=""};$("mi").onclick=function(){mode="Individu";$("mi").className="sel";$("mt").className=""};$("gs").onclick=function(){team=$("nm").value.trim()||"Tim tanpa nama";t0=Date.now();var n=document.createElement("span");n.textContent=team+" · ";var tt=document.createElement("span");tt.id="tt";tt.textContent="00:00";$("tm").textContent="";$("tm").appendChild(n);$("tm").appendChild(tt);$("tm").hidden=false;$("ks").hidden=false;tid=setInterval(function(){$("tt").textContent=mmss(Date.now()-t0)},500);nextRoom()}
+}
+var R=[r1,r2,r3,r4,r5];
+function nextRoom(){var ri=ord[pos];R[ri](pos+1,function(){col.push(DG[ri]);pos++;keys();reveal()})}
+function reveal(){
+  var last=(pos===5);
+  $("v").innerHTML='<div class="card"><p class="q">Ruang '+pos+' terbuka!</p><p>Kunci yang ditemukan:</p><div class="big">'+col[pos-1]+'</div><button class="go" id="nx">'+(last?"Menuju pintu terakhir":"Ke ruang "+(pos+1))+'</button></div>';
+  $("nx").onclick=last?fin:nextRoom;
+}
+function head(n,q,extra){return '<div class="card"><p class="mu">Ruang '+n+' dari 5</p><p class="q">'+q+'</p>'+(extra||"")+'<div class="msg" id="ms" hidden></div></div>'}
+function opts(box,arr,ok,w,okm,bad,hint,done){
+  arr.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.onclick=function(){
+    if(i===ok){b.className="done";say("ms",okm,true);setTimeout(done,800)}else wr(w,bad,hint)};$(box).appendChild(b)})
+}
+function r1(n,done){
+  var P=[["Petani, membaca pelan, takut salah","Kuis bertombol besar, boleh mengulang, ada kalimat semangat"],["Pedagang pasar, sinyal sering lemah","File ringan yang dikirim lewat WhatsApp"],["Kelas berisi murid beda level","Game kelompok di IFP dari level mudah ke sulit"]];
+  var L=sh([0,1,2]),Rr=sh([0,1,2]),sel=-1,left=3,w={n:0};
+  $("v").innerHTML=head(n,"Jodohkan murid dengan media yang paling cocok. Ketuk murid, lalu ketuk medianya.",'<div class="grid"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>');
+  function mk(box,arr,k,isL){arr.forEach(function(i){var b=document.createElement("button");b.textContent=P[i][k];b.setAttribute("data-i",i);b.onclick=function(){pick(b,i,isL)};$(box).appendChild(b)})}
+  mk("cl",L,0,true);mk("cr",Rr,1,false);
+  function pick(b,i,isL){
+    if(b.disabled)return;
+    if(isL){var o=document.querySelector("#cl .sel");if(o)o.className="";b.className="sel";sel=i;return}
+    if(sel<0){say("ms","Pilih dulu muridnya di kolom kiri.");return}
+    if(sel===i){var lb=document.querySelector('#cl [data-i="'+i+'"]');lb.className="done";lb.disabled=true;b.className="done";b.disabled=true;sel=-1;left--;say("ms","Cocok!",true);if(!left)setTimeout(done,700)}
+    else wr(w,"Belum cocok.","pikirkan kesulitan murid itu, lalu apa yang paling membantunya.")
+  }
+}
+function r2(n,done){
+  var C=[["Kamu adalah guru kejar paket yang sabar.","Peran"],["Buatkan 10 soal pecahan.","Tugas"],["Muridku petani, membaca pelan, takut salah.","Sasaran murid"],["Format: soal, 3 pilihan, kunci jawaban.","Format"]];
+  var nx=0,w={n:0};
+  $("v").innerHTML=head(n,"Susun perintah AI dengan urutan P-T-S-F: Peran, Tugas, Sasaran murid, Format. Ketuk kartu satu per satu dari yang pertama.",'<div class="col" id="cc"></div>');
+  sh([0,1,2,3]).forEach(function(i){var b=document.createElement("button");b.textContent=C[i][0];b.onclick=function(){
+    if(b.disabled)return;
+    if(i===nx){b.className="done";b.disabled=true;b.textContent=(nx+1)+". "+C[i][1]+": "+C[i][0];nx++;say("ms","Tepat!",true);if(nx===4)setTimeout(done,700)}
+    else wr(w,"Belum urut.","mulai dari Peran, lalu Tugas, lalu Sasaran murid, terakhir Format.")};$("cc").appendChild(b)});
+}
+function r3(n,done){
+  $("v").innerHTML=head(n,"Mana yang BUKAN ciri media ramah murid kejar paket?",'<div class="col" id="co"></div>');
+  opts("co",["Tombol dan huruf besar","Boleh mengulang tanpa batas","Skor jelek ditampilkan ke semua orang","Bahasa sehari-hari"],2,{n:0},"Betul! Murid dewasa malu salah, jadi tidak ada skor yang mempermalukan.","Itu justru ciri media yang ramah.","cari yang bisa membuat murid merasa malu.",done);
+}
+function r4(n,done){
+  $("v").innerHTML=head(n,"Perintah asal-asalan: “Buatkan soal tentang pecahan.” Mana perbaikan yang paling tepat untuk murid kejar paket?",'<div class="col" id="co"></div>');
+  opts("co",["Buatkan soal pecahan yang banyak dan sulit.","Kamu guru kejar paket yang sabar. Buatkan 10 soal pecahan untuk murid petani yang membaca pelan dan takut salah. Bahasa sehari-hari. Format: soal, 3 pilihan, kunci.","Buatkan soal pecahan dalam bahasa Inggris agar terlihat keren.","Buatkan soal pecahan lalu langsung bagikan ke murid tanpa dicek."],1,{n:0},"Tepat! Ada peran, tugas, sasaran murid, dan format.","Belum. Perintah itu belum menyebut muridnya atau formatnya dengan jelas.","pilih yang memuat peran, tugas, sasaran murid, dan format sekaligus.",done);
+}
+function r5(n,done){
+  $("v").innerHTML=head(n,"Hasil AI harus diperiksa. Soal berikut dibuat AI. Kunci dari AI adalah A. Berapa jawaban yang benar?",'<pre>Soal: Pak Tani punya 20 kg beras dan menjual 1/4 bagian. Berapa kg beras yang terjual?\nA. 4 kg   B. 5 kg   C. 10 kg\nKunci AI: A</pre><div class="col" id="co" style="margin-top:14px"></div>');
+  opts("co",["A. 4 kg","B. 5 kg","C. 10 kg"],1,{n:0},"Betul! 20 dibagi 4 sama dengan 5. Kunci AI keliru, jadi pamong selalu memeriksa sebelum dipakai.","Belum tepat. Hitung sendiri, jangan percaya kunci AI begitu saja.","seperempat dari 20 berarti 20 dibagi 4.",done);
+}
+function fin(){
+  var CODE=col.slice().reverse().join("");
+  $("v").innerHTML='<div class="card"><p class="q">Pintu terakhir</p><p>Masukkan kelima angka kunci dari <b>ruang terakhir sampai ruang pertama</b> (dibaca dari kanan ke kiri pada kotak kunci).</p><input id="cd" inputmode="numeric" maxlength="5" placeholder="_____"><div class="msg" id="ms" hidden></div><button class="go" id="op">Buka</button></div>';
+  var w={n:0};
+  $("op").onclick=function(){
+    if($("cd").value.trim()===CODE)win();
+    else wr(w,"Kode belum pas.","lihat kotak kunci di atas, lalu baca dari kanan ke kiri.")
+  };
+}
+function win(){
+  clearInterval(tid);var el=Date.now()-t0,w=mmss(el);
+  $("v").innerHTML='<div class="card"><p class="q">Pintu terbuka! 🎉</p><p><b id="tn"></b> menyelesaikan misi dalam <b>'+w+'</b>. Tunjukkan layar ini ke fasilitator.</p><div class="msg" id="sv">Mengirim skor…</div></div><div class="card"><p class="q">Tadi kalian bermain game seperti ini</p><p>Memasangkan, mengurutkan, memilih jawaban, dan memeriksa hasil AI. Besok kalian membuat game seperti ini dari materi paket sendiri, dengan <b>satu perintah</b> ke AI. Perintah untuk halaman ini kira-kira:</p><pre>Buatkan satu file HTML tunggal berupa escape room mini untuk 4 tim pamong kejar paket. Ada 5 ruang: memasangkan karakter murid dengan media, mengurutkan pola prompt P-T-S-F, memilih ciri media ramah murid, memperbaiki prompt asal-asalan, dan memeriksa soal buatan AI yang kuncinya keliru. Tiap ruang memberi satu angka kunci, urutan ruang diacak per tim, ada pewaktu dan petunjuk setelah dua kali salah, lalu pintu terakhir dengan kode. Syarat: nyaman di HP, tombol besar, tanpa login.</pre><button class="go" id="ag">Main lagi</button></div>';
+  $("tn").textContent=team;$("ag").onclick=start;send(Math.round(el/1000));
+}
+
+var CFG={url:"https://script.google.com/macros/s/AKfycbxNRRVMshNlpR1FQlCJ861Kw36MBtsXXhff-3y55uYWJWk7sQYGDL_W_-bRWKUhRxaP/exec",sesi:"PAMONG1"},mode="Tim",taps=0,tp=0;
+// GANTI url di atas dengan alamat Web App GAS (berakhiran /exec) sebelum diunggah ke Netlify.
+try{var sc=JSON.parse(localStorage.getItem("mp_cfg")||"null");if(sc){if(sc.url)CFG.url=sc.url;if(sc.sesi)CFG.sesi=sc.sesi}}catch(e){}
+function send(secs){
+  var sv=$("sv");sv.className="msg";
+  if(!CFG.url){sv.textContent="Papan peringkat belum disambungkan. Fasilitator mencatat waktu secara manual.";return}
+  var o={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({sesi:CFG.sesi,nama:team,mode:mode,detik:secs})};
+  sv.textContent="Mengirim skor ke papan peringkat…";
+  fetch(CFG.url,o).then(function(r){return r.json()}).then(function(j){
+    if(j&&j.ok){sv.className="msg ok";sv.textContent="Skor tersimpan ✓ Lihat peringkat di layar IFP."}
+    else sv.textContent="Skor belum diterima: "+((j&&j.err)||"coba lagi")
+  }).catch(function(){
+    fetch(CFG.url,{method:"POST",mode:"no-cors",headers:o.headers,body:o.body}).then(function(){sv.className="msg ok";sv.textContent="Skor terkirim ✓ Lihat peringkat di layar IFP."}).catch(function(){
+      sv.textContent="Belum ada sinyal. ";var b=document.createElement("button");b.className="go";b.textContent="Kirim ulang";b.onclick=function(){send(secs)};sv.appendChild(b)})
+  })
+}
+function openCfg(){
+  var c=$("cfg");c.hidden=false;
+  c.innerHTML='<p class="q">Pengaturan fasilitator</p><p class="mu">Alamat Web App GAS (https://…/exec)</p><input id="cu"><p class="mu">Kode sesi</p><input id="cs"><div class="msg" id="cm" hidden></div><button class="go" id="cv">Simpan di perangkat ini</button><button class="go" id="ct">Tes koneksi</button><button class="go" id="cx">Tutup</button>';
+  $("cu").value=CFG.url;$("cs").value=CFG.sesi;
+  $("cv").onclick=function(){CFG.url=$("cu").value.trim();CFG.sesi=$("cs").value.trim()||"PAMONG1";try{localStorage.setItem("mp_cfg",JSON.stringify(CFG))}catch(e){}say("cm","Tersimpan.",true)};
+  $("ct").onclick=function(){say("cm","Menguji…");fetch($("cu").value.trim()+"?sesi="+encodeURIComponent($("cs").value.trim())).then(function(r){return r.json()}).then(function(j){say("cm",j&&j.ok?"Tersambung ✓ Peserta tercatat: "+j.jumlah:"Terhubung tapi jawabannya aneh.",!!(j&&j.ok))}).catch(function(){say("cm","Gagal tersambung. Cek alamat dan pengaturan akses Web App.")})};
+  $("cx").onclick=function(){c.hidden=true};
+}
+document.querySelector("h1").onclick=function(){taps++;clearTimeout(tp);tp=setTimeout(function(){taps=0},2000);if(taps>=5){taps=0;openCfg()}};
+start();
+</script>
+</body>
+</html>
