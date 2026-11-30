@@ -1,0 +1,2762 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="neon_noir">
+  <title>Portal Pembelajaran Ekstrakurikuler Media Sekolah — Modul 1–5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Midnight Navy & Neon Noir Surface Ramp */
+      --background: #0B0F19;
+      --surface-container-low: #101626;
+      --surface-container: #141C2F;
+      --surface-container-high: #1B253E;
+      --surface-glass: rgba(11, 15, 25, 0.76);
+
+      /* Text (High Contrast >= 4.5:1) */
+      --on-surface: #F1F5F9;
+      --on-surface-variant: #A7B6CE;
+      --on-surface-muted: #8E9EB8;
+
+      /* Borders & Dividers (never used for text) */
+      --outline: #4B5B7C;
+      --outline-variant: #232E47;
+
+      /* 2. Floating Gradient Accents: Electric Purple, Cyan Blue, Sunset Orange */
+      --primary: #B47CFF;              /* Electric Purple (high-contrast variant for dark navy) */
+      --primary-vivid: #8B5CF6;
+      --on-primary: #0B0F19;
+      --primary-container: #2A1B4E;
+      --on-primary-container: #EDE4FF;
+
+      --secondary: #22D3EE;            /* Cyan Blue */
+      --on-secondary: #061821;
+      --secondary-container: #0F2E3D;
+      --on-secondary-container: #CFFAFE;
+
+      --tertiary: #FB923C;             /* Sunset Orange */
+      --on-tertiary: #1F0F03;
+      --tertiary-container: #3D1F0D;
+      --on-tertiary-container: #FFEDD5;
+
+      /* Semantic tokens */
+      --positive: #34D399;
+      --positive-container: #0D3326;
+      --warning: #FBBF24;
+      --error: #F87171;
+      --error-container: #3B1219;
+      --on-error: #1A0406;
+      --focus: #22D3EE;
+
+      /* Data & Gradient tokens */
+      --data-1: #B47CFF;
+      --data-2: #22D3EE;
+      --data-3: #FB923C;
+      --data-4: #34D399;
+      --data-context: #64748B;
+
+      --grad-hero: linear-gradient(125deg, var(--primary) 0%, var(--secondary) 52%, var(--tertiary) 100%);
+      --grad-rail: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 50%, var(--tertiary) 100%);
+      --grad-card-purple: linear-gradient(145deg, color-mix(in srgb, var(--primary-vivid) 16%, var(--surface-container)) 0%, var(--surface-container) 100%);
+      --grad-card-cyan: linear-gradient(145deg, color-mix(in srgb, var(--secondary) 14%, var(--surface-container)) 0%, var(--surface-container) 100%);
+      --grad-card-orange: linear-gradient(145deg, color-mix(in srgb, var(--tertiary) 14%, var(--surface-container)) 0%, var(--surface-container) 100%);
+
+      /* Fonts */
+      --font-headline: 'Sora', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-label: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.3rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Radii */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 560ms;
+
+      /* Effects */
+      --glow-primary: 0 0 22px color-mix(in srgb, var(--primary-vivid) 32%, transparent);
+      --glow-secondary: 0 0 22px color-mix(in srgb, var(--secondary) 28%, transparent);
+      --glow-tertiary: 0 0 22px color-mix(in srgb, var(--tertiary) 28%, transparent);
+      --border-hairline: 1px solid var(--outline-variant);
+      --border-purple: 1px solid color-mix(in srgb, var(--primary) 36%, transparent);
+      --border-cyan: 1px solid color-mix(in srgb, var(--secondary) 36%, transparent);
+      --border-orange: 1px solid color-mix(in srgb, var(--tertiary) 36%, transparent);
+      --scanlines: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        color-mix(in srgb, var(--on-surface) 2.5%, transparent) 3px 4px
+      );
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Ambient Floating Gradient Lighting Layer */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: var(--rounded-full);
+      filter: blur(110px);
+      opacity: 0.24;
+      will-change: transform;
+    }
+
+    .orb-purple {
+      width: clamp(260px, 36vw, 540px);
+      height: clamp(260px, 36vw, 540px);
+      top: -8%;
+      left: -6%;
+      background: var(--primary-vivid);
+      animation: floatOrbA 18s var(--ease-in-out) infinite alternate;
+    }
+
+    .orb-cyan {
+      width: clamp(240px, 34vw, 500px);
+      height: clamp(240px, 34vw, 500px);
+      top: 28%;
+      right: -8%;
+      background: var(--secondary);
+      animation: floatOrbB 22s var(--ease-in-out) infinite alternate;
+    }
+
+    .orb-orange {
+      width: clamp(240px, 32vw, 460px);
+      height: clamp(240px, 32vw, 460px);
+      bottom: -10%;
+      left: 22%;
+      background: var(--tertiary);
+      opacity: 0.18;
+      animation: floatOrbC 20s var(--ease-in-out) infinite alternate;
+    }
+
+    @keyframes floatOrbA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(6vw, 5vh, 0) scale(1.08); }
+    }
+    @keyframes floatOrbB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-6vw, -4vh, 0) scale(1.06); }
+    }
+    @keyframes floatOrbC {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(4vw, -6vh, 0) scale(1.1); }
+    }
+
+    /* Sticky Glass Navbar (using <nav>, separate from <header>) */
+    .glass-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: var(--border-hairline);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--border-cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .brand-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+    }
+
+    .nav-link.is-active {
+      color: var(--secondary);
+      background-color: color-mix(in srgb, var(--secondary) 12%, transparent);
+      box-shadow: inset 0 -2px 0 var(--secondary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: var(--border-purple);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      flex-shrink: 0;
+    }
+
+    .nav-toggle {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border: var(--border-hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    /* Main Page Shell */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3xl);
+    }
+
+    .page-shell * { min-width: 0; }
+
+    /* Reveal Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      max-width: 72ch;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+    }
+
+    .kicker-line {
+      width: 24px;
+      height: 2px;
+      background: var(--grad-hero);
+      border-radius: var(--rounded-full);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-md);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      background: var(--grad-hero);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .btn-primary-glow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--border-cyan);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--glow-secondary);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary-glow:hover {
+      background-color: var(--secondary-container);
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px color-mix(in srgb, var(--secondary) 45%, transparent);
+    }
+
+    .btn-secondary-glow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--border-purple);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-secondary-glow:hover {
+      background-color: var(--primary-container);
+      box-shadow: var(--glow-primary);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .stat-num.is-purple { color: var(--primary); }
+    .stat-num.is-cyan { color: var(--secondary); }
+    .stat-num.is-orange { color: var(--tertiary); }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Tujuan Pembelajaran Panel in Hero */
+    .tp-panel {
+      background: var(--surface-container);
+      border: var(--border-purple);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--glow-primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .tp-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .tp-panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .tp-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--border-cyan);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tp-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .tp-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    .tp-mod-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .tp-mod-code.c-purple {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-purple);
+    }
+    .tp-mod-code.c-cyan {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: var(--border-cyan);
+    }
+    .tp-mod-code.c-orange {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: var(--border-orange);
+    }
+
+    .tp-text-title {
+      display: block;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: 2px;
+    }
+
+    .tp-text-desc {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Filter Bar for 3D Cards */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--border-hairline);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .filter-btn.is-active {
+      color: var(--secondary);
+      background: var(--secondary-container);
+      border: var(--border-cyan);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .cards-helper {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* 3D Flip Cards Grid */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .flip-card-wrap {
+      perspective: 1200px;
+      container-type: inline-size;
+      min-height: 390px;
+    }
+
+    .flip-card-wrap.is-hidden {
+      display: none;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-out);
+      cursor: pointer;
+      border-radius: var(--rounded-xl);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      overflow-y: auto;
+    }
+
+    .flip-front {
+      background: var(--grad-card-purple);
+      border: var(--border-purple);
+      box-shadow: var(--glow-primary);
+    }
+
+    .flip-card-wrap[data-accent="cyan"] .flip-front {
+      background: var(--grad-card-cyan);
+      border: var(--border-cyan);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .flip-card-wrap[data-accent="orange"] .flip-front {
+      background: var(--grad-card-orange);
+      border: var(--border-orange);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--surface-container-high);
+      border: var(--border-cyan);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .flip-card-wrap[data-accent="orange"] .flip-back {
+      border: var(--border-orange);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .flip-card-wrap[data-accent="purple"] .flip-back {
+      border: var(--border-purple);
+      box-shadow: var(--glow-primary);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .mod-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--border-hairline);
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    .flip-card-wrap[data-accent="cyan"] .mod-pill { color: var(--secondary); }
+    .flip-card-wrap[data-accent="orange"] .mod-pill { color: var(--tertiary); }
+
+    .mastered-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mastered-badge.is-done {
+      color: var(--positive);
+    }
+
+    .card-front-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: auto 0;
+    }
+
+    .card-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .flip-card-wrap[data-accent="cyan"] .card-icon-box { color: var(--secondary); }
+    .flip-card-wrap[data-accent="orange"] .card-icon-box { color: var(--tertiary); }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .card-teaser {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .card-formula-chip {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--border-hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .card-footer-cue {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-sm);
+      border-top: var(--border-hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .back-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .back-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+    }
+
+    .back-label.is-orange { color: var(--tertiary); }
+    .back-label.is-purple { color: var(--primary); }
+
+    .back-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.52;
+      color: var(--on-surface);
+    }
+
+    .back-tip-box {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.89rem;
+      color: var(--on-surface-variant);
+    }
+
+    .back-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-hairline);
+    }
+
+    .btn-mini {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-mini:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    .btn-mini.is-mastered {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Interactive Learning Timeline */
+    .timeline-container {
+      position: relative;
+      padding-left: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .timeline-track {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .timeline-glow-bar {
+      width: 100%;
+      height: 0%;
+      background: var(--grad-rail);
+      border-radius: var(--rounded-full);
+      box-shadow: 0 0 18px var(--secondary), 0 0 32px var(--primary-vivid);
+      transition: height 160ms linear;
+    }
+
+    .timeline-step {
+      position: relative;
+      background: var(--surface-container);
+      border: var(--border-hairline);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .timeline-step.is-lit {
+      border-color: color-mix(in srgb, var(--secondary) 55%, transparent);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .timeline-step[data-color="purple"].is-lit {
+      border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+      box-shadow: var(--glow-primary);
+    }
+
+    .timeline-step[data-color="orange"].is-lit {
+      border-color: color-mix(in srgb, var(--tertiary) 55%, transparent);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: calc(-1 * var(--space-2xl) + 4px);
+      top: var(--space-lg);
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: 3px solid var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .timeline-step.is-lit .timeline-node {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: 0 0 16px var(--secondary);
+    }
+
+    .timeline-step[data-color="purple"].is-lit .timeline-node {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 16px var(--primary-vivid);
+    }
+
+    .timeline-step[data-color="orange"].is-lit .timeline-node {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      box-shadow: 0 0 16px var(--tertiary);
+    }
+
+    .tl-phase-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .timeline-step[data-color="purple"] .tl-phase-kicker { color: var(--primary); }
+    .timeline-step[data-color="orange"] .tl-phase-kicker { color: var(--tertiary); }
+
+    .tl-title {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .tl-summary {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    .tl-points {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.94rem;
+    }
+
+    .tl-artifact-box {
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .tl-artifact-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tl-artifact-text {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .tl-metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tl-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--border-hairline);
+      color: var(--on-surface);
+    }
+
+    /* Section 5: Pojok Uji Coba & Kuis Formatif */
+    .lab-and-quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    /* Mini Uji Coba Sandbox */
+    .mini-lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .lab-card {
+      background: var(--surface-container);
+      border: var(--border-cyan);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .lab-card.is-orange {
+      border: var(--border-orange);
+    }
+
+    .lab-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .lab-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    .fact-item {
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .fact-quote {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      font-style: italic;
+    }
+
+    .fact-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .choice-chip {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--border-hairline);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-chip:hover {
+      border-color: var(--secondary);
+    }
+
+    .choice-chip.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .choice-chip.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .fact-feedback {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      min-height: 1.2em;
+    }
+
+    .fact-feedback.is-ok { color: var(--positive); }
+    .fact-feedback.is-err { color: var(--error); }
+
+    /* Revision 4-Check Interactive Simulator (Modul 4) */
+    .revision-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .rev-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .rev-item:hover {
+      border-color: var(--tertiary);
+    }
+
+    .rev-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .rev-status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .rev-status-banner.is-ready {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Colorful Interactive Quiz & FAQ Accordion */
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border: var(--border-purple);
+      border-radius: var(--rounded-xl);
+    }
+
+    .quiz-score-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .score-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      border: var(--border-purple);
+      color: var(--on-primary-container);
+    }
+
+    .btn-reset-inline {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--border-hairline);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-reset-inline:hover {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .quiz-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-item {
+      border-radius: var(--rounded-xl);
+      background: var(--surface-container);
+      border: var(--border-hairline);
+      overflow: hidden;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-item[data-theme="purple"] { border-left: 5px solid var(--primary); }
+    .quiz-item[data-theme="cyan"] { border-left: 5px solid var(--secondary); }
+    .quiz-item[data-theme="orange"] { border-left: 5px solid var(--tertiary); }
+
+    .quiz-item.is-open[data-theme="purple"] {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+    .quiz-item.is-open[data-theme="cyan"] {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+    .quiz-item.is-open[data-theme="orange"] {
+      border-color: var(--tertiary);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .quiz-trigger {
+      width: 100%;
+      min-height: 60px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .quiz-trigger:hover {
+      background: color-mix(in srgb, var(--surface-container-high) 65%, transparent);
+    }
+
+    .quiz-q-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quiz-q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .quiz-item[data-theme="purple"] .quiz-q-tag { color: var(--primary); }
+    .quiz-item[data-theme="cyan"] .quiz-q-tag { color: var(--secondary); }
+    .quiz-item[data-theme="orange"] .quiz-q-tag { color: var(--tertiary); }
+
+    .quiz-q-status {
+      color: var(--on-surface-variant);
+    }
+    .quiz-q-status.is-done {
+      color: var(--positive);
+    }
+
+    .quiz-q-text {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .quiz-chevron {
+      flex-shrink: 0;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-item.is-open .quiz-chevron {
+      transform: rotate(180deg);
+      color: var(--secondary);
+    }
+
+    .quiz-panel {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--border-hairline);
+    }
+
+    .quiz-item.is-open .quiz-panel {
+      display: block;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.94rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .quiz-reveal-row {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-explain-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      display: none;
+    }
+
+    .quiz-explain-box.is-visible {
+      display: block;
+    }
+
+    .quiz-explain-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--positive);
+      margin-bottom: var(--space-xs);
+    }
+
+    .quiz-explain-text {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .portal-footer {
+      border-top: var(--border-hairline);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .footer-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .hero-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-step {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface-container);
+        border-bottom: var(--border-hairline);
+        padding: var(--space-sm) var(--space-lg) var(--space-md);
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links.is-mobile-open {
+        display: flex;
+      }
+      .progress-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-2xl);
+      }
+      .hero-stats-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-container {
+        padding-left: var(--space-xl);
+      }
+      .timeline-track {
+        left: 11px;
+      }
+      .timeline-node {
+        left: calc(-1 * var(--space-xl));
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <!-- Ambient Floating Gradient Orbs (Electric Purple, Cyan Blue, Sunset Orange) -->
+  <div class="ambient-stage" aria-hidden="true">
+   <div class="orb orb-purple"></div>
+   <div class="orb orb-cyan"></div>
+   <div class="orb orb-orange"></div>
+  </div>
+  <!-- 1. Bilah Navigasi Kaca (Sticky Glass Navbar) -->
+  <nav class="glass-nav" aria-label="Navigasi Portal Pembelajaran">
+   <div class="nav-inner">
+    <a href="#pengenalan" class="brand-mark"> <span class="brand-icon" aria-hidden="true"> 
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+       <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon> <line x1="12" y1="22" x2="12" y2="15.5"></line> <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+      </svg> 
+     </span> <span> MEDIA<span class="brand-tag"> // MODUL 1–5</span> </span> </a>
+    <ul class="nav-links" id="nav-links-list">
+     <li><a href="#pengenalan" class="nav-link is-active" data-nav="pengenalan">Pengenalan</a></li>
+     <li><a href="#kartu-3d" class="nav-link" data-nav="kartu-3d">Kartu 3D</a></li>
+     <li><a href="#linimasa" class="nav-link" data-nav="linimasa">Linimasa</a></li>
+     <li><a href="#uji-coba" class="nav-link" data-nav="uji-coba">Uji Coba &amp; Kuis</a></li>
+    </ul>
+    <div class="nav-actions">
+     <div class="progress-pill" id="global-progress-pill" aria-live="polite">
+      <span class="progress-dot" aria-hidden="true"></span> <span id="global-progress-text">Progres: 0/18</span>
+     </div>
+     <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-expanded="false" aria-controls="nav-links-list" aria-label="Buka menu navigasi" onclick="toggleMobileNav()"> 
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+       <line x1="3" y1="6" x2="21" y2="6"></line> <line x1="3" y1="12" x2="21" y2="12"></line> <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg> 
+     </button>
+    </div>
+   </div>
+  </nav>
+  <main class="page-shell">
+   <!-- 2. Bagian Pengenalan (Hero Section) -->
+   <header id="pengenalan" class="hero-section">
+    <div class="hero-copy">
+     <div class="kicker">
+      <span class="kicker-line" aria-hidden="true"></span> <span>Buku Pegangan Ekstrakurikuler Media Sekolah</span>
+     </div>
+     <h1 class="hero-title">Dari Kru Media Sekolah Menjadi Kreator Konten &amp; Reporter Fakta</h1>
+     <p class="hero-subtitle">Portal belajar terpadu untuk menguasai peran media sekolah, dasar desain grafis, produksi konten Instagram siap unggah, revisi portofolio mini, hingga penulisan berita berbasis 5W+1H.</p>
+     <div class="hero-cta-row">
+      <a href="#kartu-3d" class="btn-primary-glow"> <span>Mulai Belajar</span> 
+       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="5" y1="12" x2="19" y2="12"></line> <polyline points="12 5 19 12 12 19"></polyline>
+       </svg> </a> <a href="#uji-coba" class="btn-secondary-glow"> <span>Uji Coba &amp; Kuis Formatif</span> </a>
+     </div>
+     <div class="hero-stats-strip">
+      <div class="stat-tile">
+       <span class="stat-num is-purple">5 Modul</span> <span class="stat-label">Jilid 1 + Jurnalistik</span>
+      </div>
+      <div class="stat-tile">
+       <span class="stat-num is-cyan">10 Kartu 3D</span> <span class="stat-label">Konsep, Rumus &amp; Tips</span>
+      </div>
+      <div class="stat-tile">
+       <span class="stat-num is-orange">8 Kuis</span> <span class="stat-label">Cek Mandiri &amp; Pembahasan</span>
+      </div>
+     </div>
+    </div>
+    <aside class="tp-panel" aria-label="Daftar Tujuan Pembelajaran Modul 1 sampai 5">
+     <div class="tp-panel-head">
+      <h2 class="tp-panel-title">Tujuan Pembelajaran (TP)</h2>
+      <span class="tp-badge">Bab 1 – 5</span>
+     </div>
+     <ul class="tp-list">
+      <li class="tp-item"><span class="tp-mod-code c-purple">MOD 1</span>
+       <div>
+        <span class="tp-text-title">Media Sekolah &amp; Ide Konten</span> <span class="tp-text-desc">Menjelaskan 3 jenis media sekolah, menilai konten visual, dan merancang minimal 3 ide konten kreatif.</span>
+       </div></li>
+      <li class="tp-item"><span class="tp-mod-code c-cyan">MOD 2</span>
+       <div>
+        <span class="tp-text-title">Literasi Visual &amp; Prinsip Desain</span> <span class="tp-text-desc">Mengidentifikasi warna dan tipografi serta menerapkan keseimbangan, hierarki, kontras, fokus, dan kesatuan pada sketsa poster.</span>
+       </div></li>
+      <li class="tp-item"><span class="tp-mod-code c-orange">MOD 3</span>
+       <div>
+        <span class="tp-text-title">Produksi Konten Instagram</span> <span class="tp-text-desc">Memilih ukuran kanvas tepat, menyusun poster/carousel, serta menulis caption dengan hook, isi, CTA, dan 5–15 hashtag.</span>
+       </div></li>
+      <li class="tp-item"><span class="tp-mod-code c-purple">MOD 4</span>
+       <div>
+        <span class="tp-text-title">Revisi, Presentasi &amp; Portofolio</span> <span class="tp-text-desc">Melakukan final polish desain, mempresentasikan alasan konsep (1–2 menit), mengisi jurnal refleksi, dan menyusun Portofolio Mini.</span>
+       </div></li>
+      <li class="tp-item"><span class="tp-mod-code c-cyan">MOD 5</span>
+       <div>
+        <span class="tp-text-title">Berita Nyata &amp; Rumus 5W+1H</span> <span class="tp-text-desc">Mengamati peristiwa nyata di sekolah/sekitar, memilah fakta dari opini, dan merangkum informasi dengan 5W+1H.</span>
+       </div></li>
+     </ul>
+    </aside>
+   </header>
+   <!-- 3. Kartu Pembelajaran 3D (3D Flip Cards) -->
+   <section id="kartu-3d" class="reveal-item" aria-labelledby="heading-kartu-3d">
+    <div class="section-head">
+     <div class="kicker">
+      <span class="kicker-line" aria-hidden="true"></span> <span>Eksplorasi Konsep Inti</span>
+     </div>
+     <h2 class="section-title" id="heading-kartu-3d">Kartu Pembelajaran 3D: Balik untuk Penjelasan, Contoh &amp; Tips Pembina</h2>
+     <p class="section-lede">Klik atau tekan Enter pada setiap kartu untuk memutarnya 180 derajat. Saring berdasarkan modul untuk meninjau istilah kunci, ukuran piksel, struktur presentasi, hingga rumus 5W+1H.</p>
+    </div>
+    <div class="filter-toolbar">
+     <div class="filter-pills" role="group" aria-label="Filter kartu berdasarkan modul">
+      <button type="button" class="filter-btn is-active" data-filter="all" onclick="filterCards('all', this)">Semua (10)</button> <button type="button" class="filter-btn" data-filter="m1" onclick="filterCards('m1', this)">Modul 1</button> <button type="button" class="filter-btn" data-filter="m2" onclick="filterCards('m2', this)">Modul 2</button> <button type="button" class="filter-btn" data-filter="m3" onclick="filterCards('m3', this)">Modul 3</button> <button type="button" class="filter-btn" data-filter="m4" onclick="filterCards('m4', this)">Modul 4</button> <button type="button" class="filter-btn" data-filter="m5" onclick="filterCards('m5', this)">Modul 5</button>
+     </div>
+     <span class="cards-helper" id="cards-counter-text">0 dari 10 kartu ditandai dikuasai</span>
+    </div>
+    <div class="flip-grid" id="flip-cards-container"></div>
+   </section>
+   <!-- 4. Linimasa Pembelajaran Interaktif (Interactive Learning Timeline) -->
+   <section id="linimasa" class="reveal-item" aria-labelledby="heading-linimasa">
+    <div class="section-head">
+     <div class="kicker">
+      <span class="kicker-line" aria-hidden="true"></span> <span>Alur Kurikulum Kronologis</span>
+     </div>
+     <h2 class="section-title" id="heading-linimasa">Linimasa Pembelajaran: Langkah Demi Langkah dari Bab 1 hingga Modul 5</h2>
+     <p class="section-lede">Gulir ke bawah untuk menyalakan bilah cahaya linimasa dan melihat bagaimana setiap modul membangun fondasi menuju portofolio karya dan peliputan berita sekolah.</p>
+    </div>
+    <div class="timeline-container" id="timeline-container">
+     <div class="timeline-track" aria-hidden="true">
+      <div class="timeline-glow-bar" id="timeline-glow-bar"></div>
+     </div>
+     <!-- Fase 1 -->
+     <article class="timeline-step is-lit" data-color="purple">
+      <div class="timeline-node" aria-hidden="true">1</div>
+      <div>
+       <div class="tl-phase-kicker">Fase 01 // Bab 1 — Pondasi Media</div>
+       <h3 class="tl-title">Kenalan Sama Media Sekolah &amp; Desain Grafis</h3>
+       <p class="tl-summary">Mengubah peran siswa dari penikmat konten menjadi kreator yang memahami media sebagai panggung cerita, prestasi, dan suara sekolah.</p>
+       <ul class="tl-points">
+        <li>Membandingkan Media Cetak (Mading/Majalah), Media Digital (IG/TikTok/YouTube/Web), dan Media Tatap Muka (Upacara/Pentas Seni).</li>
+        <li>Memahami 4 elemen dasar desain: Tipografi, Warna, Gambar/Ilustrasi, dan Tata Letak (Layout).</li>
+        <li>Aktivitas Detektif Media Sosial ("Sleuth" Instagram): mengamati 2–3 akun sekolah lain (3 hal ditiru &amp; 3 hal dihindari).</li>
+       </ul>
+      </div>
+      <div class="tl-artifact-box">
+       <div>
+        <div class="tl-artifact-label">Produk &amp; Luaran Bab 1</div>
+        <p class="tl-artifact-text">Catatan hasil investigasi media sosial serta 1 lembar Proposal Ide Konten kelompok (Judul, Platform, Target Audiens, Tujuan Utama, Sumber Daya).</p>
+       </div>
+       <div class="tl-metrics-row">
+        <span class="tl-chip">Min. 3 Ide Individu</span> <span class="tl-chip">1 Proposal Kelompok</span>
+       </div>
+      </div>
+     </article>
+     <!-- Fase 2 -->
+     <article class="timeline-step" data-color="cyan">
+      <div class="timeline-node" aria-hidden="true">2</div>
+      <div>
+       <div class="tl-phase-kicker">Fase 02 // Bab 2 — Literasi Visual</div>
+       <h3 class="tl-title">Menjahit "Baju Informasi" dengan Prinsip Desain</h3>
+       <p class="tl-summary">Menguasai roda warna, karakter suara font, dan lima prinsip penataan agar poster pengumuman mudah dibaca dan seimbang.</p>
+       <ul class="tl-points">
+        <li>Meracik skema Monokromatik, Analog, dan Komplementer serta memahami psikologi warna (Merah, Biru, Hijau, Kuning, Hitam, Putih).</li>
+        <li>Menerapkan Aturan Emas Tipografi: maksimal 2–3 jenis font (Serif, Sans-Serif, Display) dengan kontras judul dan isi.</li>
+        <li>Menganalisis poster berhasil vs gagal pada tabel Bedah Poster lalu berlatih di "Playground" Warna &amp; Font.</li>
+       </ul>
+      </div>
+      <div class="tl-artifact-box">
+       <div>
+        <div class="tl-artifact-label">Produk &amp; Luaran Bab 2</div>
+        <p class="tl-artifact-text">Catatan Analisis Poster, latihan 3 palet warna + 3 variasi font, dan Sketsa Desain Poster Pengumuman (manual A4 atau digital) lengkap dengan nama &amp; logo sekolah.</p>
+       </div>
+       <div class="tl-metrics-row">
+        <span class="tl-chip">5 Prinsip Desain</span> <span class="tl-chip">6 Syarat Sketsa</span>
+       </div>
+      </div>
+     </article>
+     <!-- Fase 3 -->
+     <article class="timeline-step" data-color="orange">
+      <div class="timeline-node" aria-hidden="true">3</div>
+      <div>
+       <div class="tl-phase-kicker">Fase 03 // Bab 3 — Produksi Digital</div>
+       <h3 class="tl-title">Praktik Konten Instagram: Dari Ide ke Postingan</h3>
+       <p class="tl-summary">Menerjemahkan sketsa ke kanvas digital beresolusi tepat (Poster atau Carousel) disertai penulisan caption yang memicu interaksi.</p>
+       <ul class="tl-points">
+        <li>Mengatur ukuran presisi: Square 1080×1080 px (1:1), Portrait 1080×1350 px (4:5), atau Story 1080×1920 px (9:16).</li>
+        <li>Menyusun anatomi Poster (Visual Hook, Judul, Info, CTA, Branding) atau Carousel 6 Slide bernaratif.</li>
+        <li>Menulis Caption efektif (Hook -&gt; Isi singkat -&gt; CTA -&gt; 5–15 Hashtag relevan) dan me-review typo bersama teman.</li>
+       </ul>
+      </div>
+      <div class="tl-artifact-box">
+       <div>
+        <div class="tl-artifact-label">Produk &amp; Luaran Bab 3</div>
+        <p class="tl-artifact-text">Minimal 1 file desain Instagram siap publikasi (.JPG/.PNG) dan 1 file teks caption lengkap (.txt/.docx) dalam satu folder.</p>
+       </div>
+       <div class="tl-metrics-row">
+        <span class="tl-chip">4 Tahap Produksi</span> <span class="tl-chip">Pro-Tip 2000×2000 px</span>
+       </div>
+      </div>
+     </article>
+     <!-- Fase 4 -->
+     <article class="timeline-step" data-color="purple">
+      <div class="timeline-node" aria-hidden="true">4</div>
+      <div>
+       <div class="tl-phase-kicker">Fase 04 // Bab 4 — Penyempurnaan</div>
+       <h3 class="tl-title">Mini Proyek, Showcase &amp; Jurnal Refleksi</h3>
+       <p class="tl-summary">Menilai ulang karya dengan "mata baru", mempresentasikan alasan visual di depan kelas, dan membukukan jejak belajar dalam Portofolio Mini.</p>
+       <ul class="tl-points">
+        <li>Sesi Final Polish: diamkan draf beberapa jam/semalam, lakukan Tes 3 Detik, cek keterbacaan, alignment, dan identitas sekolah.</li>
+        <li>Mini Presentasi 1–2 Menit: Perkenalan, Tujuan, Konsep Visual (warna &amp; font), Highlight favorit, dan Penutup terbuka saran.</li>
+        <li>Mengisi 5 pertanyaan jujur Jurnal Refleksi (tantangan, solusi, pembelajaran diri, rencana ulang, rasa bangga).</li>
+       </ul>
+      </div>
+      <div class="tl-artifact-box">
+       <div>
+        <div class="tl-artifact-label">Produk &amp; Luaran Bab 4</div>
+        <p class="tl-artifact-text">File final berformat Nama_Kelas_JudulKonten_VersiAkhir dan bundel Portofolio Mini utuh (Cover hingga Bab 4).</p>
+       </div>
+       <div class="tl-metrics-row">
+        <span class="tl-chip">Tes 3 Detik</span> <span class="tl-chip">Portofolio Mini</span>
+       </div>
+      </div>
+     </article>
+     <!-- Fase 5 -->
+     <article class="timeline-step" data-color="cyan">
+      <div class="timeline-node" aria-hidden="true">5</div>
+      <div>
+       <div class="tl-phase-kicker">Fase 05 // Modul 5 — Dasar Jurnalistik</div>
+       <h3 class="tl-title">Mengenal Berita Nyata &amp; Rumus 5W+1H</h3>
+       <p class="tl-summary">Melatih kepekaan mengamati peristiwa nyata di SMP 2 Semin maupun lingkungan sekitar untuk menulis berita faktual yang bebas opini pribadi.</p>
+       <ul class="tl-points">
+        <li>Memahami perbedaan berita faktual vs cerita biasa serta memilah Fakta (dapat dibuktikan) dari Opini (penilaian pribadi).</li>
+        <li>Menggali informasi lengkap dengan 5W+1H (What, Who, When, Where, Why, How) sebelum mulai menulis.</li>
+        <li>Menjadi "Reporter Kecil" dengan 3 syarat wajib: peristiwa nyata, hasil pengamatan/wawancara sendiri, tanpa menyalin dari internet.</li>
+       </ul>
+      </div>
+      <div class="tl-artifact-box">
+       <div>
+        <div class="tl-artifact-label">Produk &amp; Luaran Modul 5</div>
+        <p class="tl-artifact-text">Laporan berita lapangan orisinal berbasis 5W+1H dari kegiatan sekolah, olahraga, budaya, lingkungan, atau kejadian unik sekitar.</p>
+       </div>
+       <div class="tl-metrics-row">
+        <span class="tl-chip">5W+1H Lengkap</span> <span class="tl-chip">3 Syarat Reporter</span>
+       </div>
+      </div>
+     </article>
+    </div>
+   </section>
+   <!-- 5. Pojok Uji Coba & Kuis Formatif (Quiz & FAQ) -->
+   <section id="uji-coba" class="reveal-item" aria-labelledby="heading-uji-coba">
+    <div class="section-head">
+     <div class="kicker">
+      <span class="kicker-line" aria-hidden="true"></span> <span>Pojok Uji Coba &amp; Evaluasi Mandiri</span>
+     </div>
+     <h2 class="section-title" id="heading-uji-coba">Pojok Uji Coba &amp; Kuis Formatif Interaktif</h2>
+     <p class="section-lede">Latih ketajaman mata redaksi dengan memilah Fakta vs Opini dan menguji kesiapan revisi, lalu buka akordion kuis berwarna-warni di bawahnya untuk mengecek pemahamanmu di setiap modul.</p>
+    </div>
+    <div class="lab-and-quiz-grid">
+     <!-- Mini Uji Coba Interaktif (Modul 5 & Modul 4) -->
+     <div class="mini-lab-grid">
+      <div class="lab-card">
+       <h3 class="lab-title">Uji Coba 1: Detektor Fakta vs Opini (Modul 5)</h3>
+       <p class="lab-desc">Klik klasifikasi yang tepat untuk tiap kalimat liputan di bawah ini agar berita tetap objektif.</p>
+       <div class="fact-item" data-fact-id="f1">
+        <p class="fact-quote">"Pertandingan olahraga antarkelas berlangsung pada Jumat sore di halaman sekolah."</p>
+        <div class="fact-btn-row">
+         <button type="button" class="choice-chip" onclick="checkFact('f1', 'fakta', this)">Fakta</button> <button type="button" class="choice-chip" onclick="checkFact('f1', 'opini', this)">Opini</button>
+        </div>
+        <div class="fact-feedback" id="feedback-f1" aria-live="polite"></div>
+       </div>
+       <div class="fact-item" data-fact-id="f2">
+        <p class="fact-quote">"Pertandingannya sangat seru dan merupakan acara paling keren tahun ini."</p>
+        <div class="fact-btn-row">
+         <button type="button" class="choice-chip" onclick="checkFact('f2', 'fakta', this)">Fakta</button> <button type="button" class="choice-chip" onclick="checkFact('f2', 'opini', this)">Opini</button>
+        </div>
+        <div class="fact-feedback" id="feedback-f2" aria-live="polite"></div>
+       </div>
+       <div class="fact-item" data-fact-id="f3">
+        <p class="fact-quote">"Siswa dibagi menjadi beberapa kelompok untuk membersihkan halaman, taman, dan ruang kelas."</p>
+        <div class="fact-btn-row">
+         <button type="button" class="choice-chip" onclick="checkFact('f3', 'fakta', this)">Fakta</button> <button type="button" class="choice-chip" onclick="checkFact('f3', 'opini', this)">Opini</button>
+        </div>
+        <div class="fact-feedback" id="feedback-f3" aria-live="polite"></div>
+       </div>
+      </div>
+      <div class="lab-card is-orange">
+       <h3 class="lab-title">Uji Coba 2: Ceklist Revisi "Mata Baru" (Modul 4)</h3>
+       <p class="lab-desc">Simulasikan sesi <em>Final Polish</em> sebelum mengunggah desainmu. Centang keempat indikator kualitas dari Bab 4:</p>
+       <div class="revision-checklist" id="revision-checklist">
+        <label class="rev-item"> <input type="checkbox" id="rev-1" onchange="updateRevisionCheck()"> <span><strong>Tes 3 Detik (Pesan Jelas):</strong> Orang yang melihat sekilas selama 3 detik langsung paham isi informasinya.</span> </label> <label class="rev-item"> <input type="checkbox" id="rev-2" onchange="updateRevisionCheck()"> <span><strong>Teks Mudah Dibaca:</strong> Ukuran font pas, kontras warna terjaga (tidak ada teks putih di latar terang), dan bebas typo.</span> </label> <label class="rev-item"> <input type="checkbox" id="rev-3" onchange="updateRevisionCheck()"> <span><strong>Rapi &amp; Seimbang:</strong> Alignment tertata, tidak ada elemen miring tak sengaja atau ruang kosong aneh.</span> </label> <label class="rev-item"> <input type="checkbox" id="rev-4" onchange="updateRevisionCheck()"> <span><strong>Identitas &amp; Nama File:</strong> Memuat logo/warna khas sekolah dan disimpan sebagai Nama_Kelas_JudulKonten_VersiAkhir.</span> </label>
+       </div>
+       <div class="rev-status-banner" id="rev-status-banner" aria-live="polite">Status Draf: 0/4 kriteria terpenuhi. Simpan sejenak lalu periksa dengan mata baru.</div>
+      </div>
+     </div>
+     <!-- Quiz Header Bar -->
+     <div class="quiz-header-bar">
+      <div class="quiz-score-readout">
+       <span class="score-badge" id="quiz-score-badge">Skor Kuis: 0 / 8 Benar</span> <span class="cards-helper" id="quiz-answered-text">Klik pertanyaan akordion di bawah untuk memilih jawaban dan membuka penjelasan.</span>
+      </div>
+      <button type="button" class="btn-reset-inline" id="quiz-reset-btn" onclick="resetQuizProgress(this)">Atur Ulang Kuis</button>
+     </div>
+     <!-- Akordion Kuis Interaktif Berwarna-warni -->
+     <div class="quiz-accordion" id="quiz-accordion-container"></div>
+    </div>
+   </section>
+   <footer class="portal-footer">
+    <div>
+     <strong>Portal Pembelajaran Ekstrakurikuler Media Sekolah</strong> — Disusun terpadu untuk siswa dan pembina.
+    </div>
+    <div class="footer-source">Sumber materi: Modul 1–4 Buku Pegangan Ekstrakurikuler Media Sekolah (Jilid 1) &amp; Modul 5 Materi Berita 5W+1H SMP 2 Semin.</div>
+   </footer>
+  </main>
+  <script data-api-capabilities="CgYBGQQICg4=">(function(){'use strict';/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+var aa=this||self;function ba(a){var b=typeof a;return b!="object"?b:a?Array.isArray(a)?"array":b:"null"}function ca(a){return a};function da(a){aa.setTimeout(()=>{throw a;},0)};var ea,fa;a:{for(var ha=["CLOSURE_FLAGS"],ia=aa,ja=0;ja<ha.length;ja++)if(ia=ia[ha[ja]],ia==null){fa=null;break a}fa=ia}var ka=fa&&fa[748402147];ea=ka!=null?ka:!0;var la=/[-_.]/g,ma={"-":"+",_:"/",".":"="};function na(a){return ma[a]||""}function oa(a){a=la.test(a)?a.replace(la,na):a;a=atob(a);var b=new Uint8Array(a.length);for(let c=0;c<a.length;c++)b[c]=a.charCodeAt(c);return b}var k={};var u=class{constructor(a,b){pa(b);this.h=a;if(a!=null&&a.length===0)throw Error("ByteString should be constructed with non-empty values");}},qa;function pa(a){if(a!==k)throw Error("illegal external caller");};function ra(a,b){a.__closure__error__context__984382||(a.__closure__error__context__984382={});a.__closure__error__context__984382.severity=b};var sa=void 0;function ta(a){a=Error(a);ra(a,"warning");return a}function ua(a,b){if(a!=null){var c=sa??={};var d=c[a]||0;d>=b||(c[a]=d+1,a=Error(),ra(a,"incident"),da(a))}};function v(a,b=!1){return b&&Symbol.for&&a?Symbol.for(a):a!=null?Symbol(a):Symbol()}var va=v(),wa=v(),w=v(),xa=v(),ya=v(),za=v("m_m",!0);var y=v("jas",!0),z,Aa=[];Aa[y]=7;z=Object.freeze(Aa);function A(a){a[y]|=34;return a}function Ba(a){a[y]|=8192;return a}function Ca(a){a[y]|=32;return a}function Da(a,b){2&b&&(a|=2);return a|1};var Ea={};function B(a){return a!=null&&a[za]===Ea}function E(a,b){return b===void 0?a.h!==F&&!!(2&(a.j[y]|0)):!!(2&b)&&a.h!==F}var F={};class Fa{constructor(a,b,c){this.h=a;this.i=b;this.l=c}next(){var a=this.h.next();a.done||(a.value=this.i.call(this.l,a.value));return a}[Symbol.iterator](){return this}}Object.freeze({});
+function Ga(a,b,c){var d=b&128?0:-1,e=a.length,f;if(f=!!e)f=a[e-1],f=f!=null&&typeof f==="object"&&f.constructor===Object;var g=e+(f?-1:0);for(b=b&128?1:0;b<g;b++)c(b-d,a[b]);if(f){a=a[e-1];for(let h in a)!isNaN(h)&&c(+h,a[h])}}var Ha={};function Ia(a){a.ba=!0;return a};var Ja=Ia(a=>typeof a==="number"),Ka=Ia(a=>typeof a==="string");function I(a){if(Ka(a)){if(!/^\s*(?:-?[1-9]\d*|0)?\s*$/.test(a))throw Error(String(a));}else if(Ja(a)&&!Number.isSafeInteger(a))throw Error(String(a));return BigInt(a)}var Na=Ia(a=>a>=La&&a<=Ma),La=BigInt(Number.MIN_SAFE_INTEGER),Ma=BigInt(Number.MAX_SAFE_INTEGER);function Oa(a,b){var c=a<0;c&&(a=0-a);var d=a>>>0;a=(a-d)/4294967296>>>0;c?(c=d,d=~a,c?c=~c+1:d+=1,b=b.call(void 0,c>>>0,d>>>0)):b=b.call(void 0,d,a);return b}function Pa(a,b){var c=b&2147483648;c&&(a=~a+1>>>0,b=~b>>>0,a==0&&(b=b+1>>>0));var d=b*4294967296+(a>>>0);a=Number.isSafeInteger(d)?d:Qa(a,b);return typeof a==="number"?c?-a:a:c?"-"+a:a}function Qa(a,b){b>>>=0;a>>>=0;var c;b<=2097151?c=""+(4294967296*b+a):c=""+(BigInt(b)<<BigInt(32)|BigInt(a));return c}
+function Ra(a,b){return b&2147483648?""+(BigInt(b|0)<<BigInt(32)|BigInt(a>>>0)):Qa(a,b)};var Sa=typeof BigInt==="function"?BigInt.asIntN:void 0,J=Number.isSafeInteger,K=Number.isFinite,Ta=Math.trunc;function Ua(a){if(a==null||typeof a==="number")return a;if(a==="NaN"||a==="Infinity"||a==="-Infinity")return Number(a)}var Va=/^-?([1-9][0-9]*|0)(\.[0-9]+)?$/;function Wa(a){switch(typeof a){case "bigint":return!0;case "number":return K(a);case "string":return Va.test(a);default:return!1}}function Xa(a){if(a!=null){if(!K(a))throw ta("enum");a|=0}return a}
+function Ya(a){return a==null?a:K(a)?a|0:void 0}function Za(a){if(a!=null){if(typeof a!=="number")throw ta("int32");if(!K(a))throw ta("int32");a|=0}return a}function $a(a){if(a==null)return a;if(typeof a==="string"&&a)a=+a;else if(typeof a!=="number")return;return K(a)?a|0:void 0}function ab(a){a=Ta(a);return J(a)?String(a):Oa(a,Ra)}function bb(a){var b=Ta(Number(a));if(J(b))return I(b);b=a.indexOf(".");b!==-1&&(a=a.substring(0,b));return I(Sa(64,BigInt(a)))}
+function cb(a){var b=typeof a;if(a==null)return a;if(b==="bigint")return I(Sa(64,a));if(Wa(a))return b==="string"?bb(a):I(J(a)?a:ab(a))}function db(a){return a==null||typeof a==="string"?a:void 0}function eb(a,b,c,d){if(B(a))return a;if(!Array.isArray(a))return c?d&2?b[va]||(b[va]=fb(b)):new b:void 0;c=a[y]|0;d=c|d&32|d&2;d!==c&&(a[y]=d);return new b(a)}function fb(a){a=new a;A(a.j);return a}function gb(a,b,c){if(b){if(typeof a!=="string")throw Error();}else a=db(a)??(c?"":void 0);return a};function hb(a){return a};var ib={},jb=(()=>class extends Map{constructor(){super()}})();function kb(a){return a}function lb(a){if(a.v&2)throw Error("Cannot mutate an immutable Map");}
+var L=class extends jb{constructor(a,b,c=kb,d=kb){super();this.v=a[y]|0;this.u=b;this.G=c;this.R=this.u?mb:d;for(let e=0;e<a.length;e++){let f=a[e],g=c(f[0],!1,!0),h=f[1];b?h===void 0&&(h=null):h=d(f[1],!1,!0,void 0,void 0,this.v);super.set(g,h)}}L(a){return Ba(Array.from(super.entries(),a))}clear(){lb(this);super.clear()}delete(a){lb(this);return super.delete(this.G(a,!0,!1))}entries(){if(this.u){var a=super.keys();a=new Fa(a,nb,this)}else a=super.entries();return a}values(){if(this.u){var a=super.keys();
+a=new Fa(a,L.prototype.get,this)}else a=super.values();return a}forEach(a,b){this.u?super.forEach((c,d,e)=>{a.call(b,e.get(d),d,e)}):super.forEach(a,b)}set(a,b){lb(this);a=this.G(a,!0,!1);return a==null?this:b==null?(super.delete(a),this):super.set(a,this.R(b,!0,!0,this.u,!1,this.v))}has(a){return super.has(this.G(a,!1,!1))}get(a){a=this.G(a,!1,!1);var b=super.get(a);if(b!==void 0){var c=this.u;return c?(c=this.R(b,!1,!0,c,this.U,this.v),c!==b&&super.set(a,c),c):b}}[Symbol.iterator](){return this.entries()}};
+L.prototype.toJSON=void 0;function mb(a,b,c,d,e,f){a=eb(a,d,c,f);e&&(a=ob(a));return a}function nb(a){return[a,this.get(a)]}var pb;function qb(){return pb||=new L(A([]),void 0,void 0,void 0,ib)};function rb(a){var b=ca(w);return b?a[b]:void 0}function sb(a,b){for(let c in a)!isNaN(c)&&b(a,+c,a[c])}function tb(a){var b=new ub;sb(a,(c,d,e)=>{b[d]=[...e]});b.h=a.h;return b}var ub=class{};function vb(a,b){b<100||ua(xa,1)};function wb(a,b,c,d){var e=d!==void 0;d=!!d;var f=ca(w),g;!e&&f&&(g=a[f])&&sb(g,vb);f=[];var h=a.length;g=4294967295;var m=!1,n=!!(b&64),l=n?b&128?0:-1:void 0;if(!(b&1)){var p=h&&a[h-1];p!=null&&typeof p==="object"&&p.constructor===Object?(h--,g=h):p=void 0;!n||b&128||e||(m=!0,g=(xb??hb)(g-l,l,a,p,void 0)+l)}b=void 0;for(var r=0;r<h;r++){let q=a[r];if(q!=null&&(q=c(q,d))!=null)if(n&&r>=g){let t=r-l;(b??={})[t]=q}else f[r]=q}if(p)for(let q in p){h=p[q];if(h==null||(h=c(h,d))==null)continue;r=+q;let t;
+n&&!Number.isNaN(r)&&(t=r+l)<g?f[t]=h:(b??={})[q]=h}b&&(m?f.push(b):f[g]=b);e&&(c=ca(w))&&(a=rb(a))&&a instanceof ub&&(f[c]=tb(a));return f}function yb(a){a[0]=zb(a[0]);a[1]=zb(a[1]);return a}
+function zb(a){switch(typeof a){case "number":return Number.isFinite(a)?a:""+a;case "bigint":return Na(a)?Number(a):""+a;case "boolean":return a?1:0;case "object":if(Array.isArray(a)){var b=a[y]|0;return a.length===0&&b&1?void 0:wb(a,b,zb)}if(B(a))return Ab(a);if(a instanceof u){b=a.h;if(b==null)a="";else if(typeof b==="string")a=b;else{let c="",d=0,e=b.length-10240;for(;d<e;)c+=String.fromCharCode.apply(null,b.subarray(d,d+=10240));c+=String.fromCharCode.apply(null,d?b.subarray(d):b);b=btoa(c);a=
+a.h=b}return a}if(a instanceof L)return a=a.size!==0?a.L(yb):void 0,a;return}return a}var xb;function Ab(a){a=a.j;return wb(a,a[y]|0,zb)};var Bb,Cb;function Db(a){switch(typeof a){case "boolean":return Bb||=[0,void 0,!0];case "number":return a>0?void 0:a===0?Cb||=[0,void 0]:[-a,void 0];case "string":return[0,a];case "object":return a}}function Eb(a,b){return Fb(a,b[0],b[1])}
+function Fb(a,b,c,d=0){if(a==null){var e=32;c?(a=[c],e|=128):a=[];b&&(e=e&-16760833|(b&1023)<<14)}else{if(!Array.isArray(a))throw Error("narr");e=a[y]|0;if(ea&&1&e)throw Error("rfarr");2048&e&&!(2&e)&&Gb();if(e&256)throw Error("farr");if(e&64)return(e|d)!==e&&(a[y]=e|d),a;if(c&&(e|=128,c!==a[0]))throw Error("mid");a:{c=a;e|=64;var f=c.length;if(f){var g=f-1;let m=c[g];if(m!=null&&typeof m==="object"&&m.constructor===Object){b=e&128?0:-1;g-=b;if(g>=1024)throw Error("pvtlmt");for(var h in m)if(f=+h,
+f<g)c[f+b]=m[h],delete m[h];else break;e=e&-16760833|(g&1023)<<14;break a}}if(b){h=Math.max(b,f-(e&128?0:-1));if(h>1024)throw Error("spvt");e=e&-16760833|(h&1023)<<14}}}a[y]=e|64|d;return a}function Gb(){if(ea)throw Error("carr");ua(ya,5)};function Hb(a,b){if(typeof a!=="object")return a;if(Array.isArray(a)){var c=a[y]|0;return a.length===0&&c&1?void 0:Ib(a,c,b)}if(B(a))return Jb(a);if(a instanceof L){b=a.v;if(b&2)return a;if(!a.size)return;c=A(a.L());if(a.u)for(a=0;a<c.length;a++){let d=c[a],e=d[1];e==null||typeof e!=="object"?e=void 0:B(e)?e=Jb(e):Array.isArray(e)?e=Ib(e,e[y]|0,!!(b&32)):e=void 0;d[1]=e}return c}if(a instanceof u)return a}
+function Ib(a,b,c){if(b&2)return a;!c||4096&b||16&b?a=Kb(a,b,!1,c&&!(b&16)):(a[y]|=34,b&4&&Object.freeze(a));return a}function Lb(a,b,c){a=new a.constructor(b);c&&(a.h=F);a.l=F;return a}function Jb(a){var b=a.j,c=b[y]|0;return E(a,c)?a:Mb(a,b,c)?Lb(a,b):Kb(b,c)}function Kb(a,b,c,d){d??=!!(34&b);a=wb(a,b,Hb,d);d=32;c&&(d|=2);b=b&16769217|d;a[y]=b;return a}function ob(a){var b=a.j,c=b[y]|0;if(E(a,c)){var d;Mb(a,b,c)?d=Lb(a,b,!0):d=new a.constructor(Kb(b,c,!1));a=d}return a}
+function Nb(a){if(a.h!==F)return!1;var b=a.j;b=Kb(b,b[y]|0);b[y]|=2048;a.j=b;a.h=void 0;a.l=void 0;return!0}function Ob(a){if(!Nb(a)&&E(a,a.j[y]|0))throw Error();}function M(a,b){b===void 0&&(b=a[y]|0);b&32&&!(b&4096)&&(a[y]=b|4096)}function Mb(a,b,c){return c&2?!0:c&32&&!(c&4096)?(b[y]=c|2,a.h=F,!0):!1};function N(a,b,c,d){a=O(a.j,b,c,d);if(a!==null)return a}function Pb(a,b,c){return O(a,b,void 0,c)}function O(a,b,c,d){if(b===-1)return null;var e=b+(c?0:-1),f=a.length-1;if(!(f<1+(c?0:-1))){if(e>=f){var g=a[f];if(g!=null&&typeof g==="object"&&g.constructor===Object){c=g[b];var h=!0}else if(e===f)c=g;else return}else c=a[e];if(d&&c!=null){d=d(c);if(d==null)return d;if(!Object.is(d,c))return h?g[b]=d:a[e]=d,d}return c}}function Qb(a,b,c){Ob(a);a=a.j;P(a,a[y]|0,b,c)}
+function P(a,b,c,d,e){var f=c+(e?0:-1),g=a.length-1;if(g>=1+(e?0:-1)&&f>=g){let h=a[g];if(h!=null&&typeof h==="object"&&h.constructor===Object)return h[c]=d,b}if(f<=g)return a[f]=d,b;d!==void 0&&(g=(b??=a[y]|0)>>14&1023||536870912,c>=g?d!=null&&(a[g+(e?0:-1)]={[c]:d}):a[f]=d);return b}function Rb(a){a=O(a.j,2);return B(a)||Array.isArray(a)}
+function Sb(a,b,c,d,e,f,g,h){var m=b,n=Tb(b);n&&f===2&&(a=[...a],m=0,b=Ub(b,d),d=P(c,d,e,a),n=!1);n||(f===1||(f!==4?0:2&b||!(16&b)&&32&d)?(b|=!a.length||g&&!(4096&b)||32&d&&!(4096&b||16&b)?2:256,b!==m&&(a[y]=b),Object.freeze(a)):(h||(b|=16),b!==m&&(a[y]=b)));2&b||!(4096&b||16&b)||M(c,d);return a}function Vb(a,b,c){a=O(a,b,c);return Array.isArray(a)?a:z}function Tb(a){return!!(2&a)&&!!(4&a)||!!(256&a)}
+function Wb(a){var b=Xb;var c=a.j;var d=c[y]|0;var e=E(a,d);a:{!e&&Nb(a)&&(c=a.j,d=c[y]|0);var f=O(c,1);a=!1;if(f==null){if(e){c=qb();break a}f=[]}else if(f.constructor===L)if(f.v&2&&!e)f=f.L();else{c=f;break a}else Array.isArray(f)?a=!!((f[y]|0)&2):f=[];if(e){if(!f.length){c=qb();break a}a||(a=!0,A(f))}else if(a){a=!1;Ba(f);f=[...f];for(let g=0;g<f.length;g++){let h=f[g]=[...f[g]];Array.isArray(h[1])&&(h[1]=A(h[1]))}f=Ba(f)}!a&&d&32&&Ca(f);f=new L(f,b,gb,void 0);d=P(c,d,1,f);a||M(c,d);c=f}!e&&b&&
+(c.U=!0);return c}function Q(a,b,c,d){Ob(a);var e=a.j;P(e,e[y]|0,b,(d==="0"?Number(c)===0:c===d)?void 0:c);return a}function Yb(a,b,c,d){Ob(a);var e=a.j,f=e[y]|0;if(d==null){var g=Zb(e);if($b(g,e,f,c)===b)g.set(c,0);else return a}else{g=Zb(e);let h=$b(g,e,f,c);h!==b&&(h&&(f=P(e,f,h)),g.set(c,b))}P(e,f,b,d);return a}function R(a,b,c){return ac(a.j,b)===c?c:-1}function ac(a,b){return $b(Zb(a),a,void 0,b)}function Zb(a){return a[wa]??(a[wa]=new Map)}
+function $b(a,b,c,d){var e=a.get(d);if(e!=null)return e;e=0;for(let f=0;f<d.length;f++){let g=d[f];O(b,g)!=null&&(e!==0&&(c=P(b,c,e)),e=g)}a.set(d,e);return e}function bc(a,b,c){var d=a[y]|0,e=d&128?Ha:void 0,f=O(a,c,e);if(B(f)){if(!E(f))return Nb(f),f.j;var g=f.j}else Array.isArray(f)&&(g=f,d&2&&A(g));if(g){let h=g[y]|0;h&2&&(g=Kb(g,h))}g=Eb(g,b);g!==f&&P(a,d,c,g,e);return g}
+function cc(a,b,c,d){var e=!1;d=Pb(a,d,f=>{var g=eb(f,c,!1,b);e=g!==f&&g!=null;return g});if(d!=null)return e&&!E(d)&&M(a,b),d}function dc(a){var b=ec;a=a.j;return cc(a,a[y]|0,b,2)||b[va]||(b[va]=fb(b))}function fc(a,b,c){var d=a.j,e=d[y]|0;b=cc(d,e,b,c);if(b==null)return b;e=d[y]|0;if(!E(a,e)){let f=ob(b);f!==b&&(Nb(a)&&(d=a.j,e=d[y]|0),b=f,e=P(d,e,c,b),M(d,e))}return b}
+function hc(a,b,c,d,e,f,g,h){f=f&&f!==4?f!==1&&(a?E(a,c):2&c)?1:f:4;g=!!g||f===3;var m=!!h&&!(a?E(a,c):2&c);(f===2||m)&&a&&Nb(a)&&(b=a.j,c=b[y]|0);a=Vb(b,e);var n=a===z?7:a[y]|0,l=Da(n,c);if(h=!(4&l)){var p=a,r=c;let q=!!(2&l);q&&(r|=2);let t=!q,G=!0,C=0,D=0;for(;C<p.length;C++){let H=eb(p[C],d,!1,r);if(H instanceof d){if(!q){let x=E(H);t&&=!x;G&&=x}p[D++]=H}}D<C&&(p.length=D);l|=4;l=G?l&-4097:l|4096;l=t?l|8:l&-9}l!==n&&(a[y]=l,2&l&&Object.freeze(a));if(m&&!(8&l||!a.length&&(f===1||(f!==4?0:2&l||
+!(16&l)&&32&c)))){Tb(l)&&(a=[...a],l=Ub(l,c),c=P(b,c,e,a));d=a;m=l;for(n=0;n<d.length;n++)p=d[n],l=ob(p),p!==l&&(d[n]=l);m|=8;l=m=d.length?m|4096:m&-4097;a[y]=l}return a=Sb(a,l,b,c,e,f,h,g)}function ic(a,b,c){var d=a.j;return hc(a,d,d[y]|0,b,c,void 0,!1,!0)}function jc(a){a==null&&(a=void 0);return a}function kc(a,b,c){c=jc(c);Qb(a,b,c);c&&!E(c)&&M(a.j);return a}function lc(a,b,c){var d=S;c=jc(c);Yb(a,b,d,c);c&&!E(c)&&M(a.j);return a}function Ub(a,b){return a=(2&b?a|2:a&-3)&-273}
+function mc(a,b,c,d,e,f){Ob(a);var g=a.j;a=hc(a,g,g[y]|0,c,b,2,!0);if(f){if(typeof e!=="number"||e<0||e>a.length)throw Error();}else d=d!=null?d:new c;e!=void 0?a.splice(e,f,d):a.push(d);e=c=a===z?7:a[y]|0;(d=E(d))?(c&=-9,a.length===1&&(c&=-4097)):c|=4096;c!==e&&(a[y]=c);d||M(g)};var T=class{constructor(a,b,c){this.buffer=a;if(c&&!b)throw Error();this.h=b}};
+function nc(a,b){if(typeof a==="string")return new T(oa(a),b);if(Array.isArray(a))return new T(new Uint8Array(a),b);if(a.constructor===Uint8Array)return new T(a,!1);if(a.constructor===ArrayBuffer)return a=new Uint8Array(a),new T(a,!1);if(a.constructor===u)return pa(k),b=a.h,b=b==null||b!=null&&b instanceof Uint8Array?b:typeof b==="string"?oa(b):null,b=(b==null?b:a.h=b)||new Uint8Array(0),new T(b,!0,a);if(a instanceof Uint8Array)return a=a.constructor===Uint8Array?a:new Uint8Array(a.buffer,a.byteOffset,
+a.byteLength),new T(a,!1);throw Error();};function U(a){var b=a.l,c=a.h,d=b[c++],e=d&127;if(d&128&&(d=b[c++],e|=(d&127)<<7,d&128&&(d=b[c++],e|=(d&127)<<14,d&128&&(d=b[c++],e|=(d&127)<<21,d&128&&(d=b[c++],e|=d<<28,d&128&&b[c++]&128&&b[c++]&128&&b[c++]&128&&b[c++]&128&&b[c++]&128)))))throw Error();oc(a,c);return e}function oc(a,b){a.h=b;if(b>a.i)throw Error();}
+var pc=class{constructor(a,b,c,d){this.l=null;this.o=!1;this.h=this.i=this.m=0;this.init(a,b,c,d)}init(a,b,c,{J:d=!1,M:e=!1}={}){this.J=d;this.M=e;a&&(a=nc(a,this.M),this.l=a.buffer,this.o=a.h,this.m=b||0,this.i=c!==void 0?this.m+c:this.l.length,this.h=this.m)}clear(){this.l=null;this.o=!1;this.h=this.i=this.m=0;this.J=!1}},qc=[];var V=0;function rc(a,b,c,d){if(sc.length){let e=sc.pop();tc(e,d);e.h.init(a,b,c,d);return e}return new uc(a,b,c,d)}function tc(a,{N:b=!1}={}){a.N=b}function vc(a){a.h.clear();a.l=-1;a.i=-1;sc.length<100&&sc.push(a)}function wc(a){var b=a.h;if(b.h==b.i)return!1;a.m=a.h.h;var c=U(a.h)>>>0;b=c>>>3;c&=7;if(!(c>=0&&c<=5))throw Error();if(b<1)throw Error();a.l=b;a.i=c;return!0}
+function xc(a){try{switch(a.i){case 0:if(a.i!=0)xc(a);else a:{var b=a.h;let h=b.h;a=h+10;let m=b.l;for(;h<a;)if((m[h++]&128)===0){oc(b,h);break a}throw Error();}break;case 1:var c=a.h;oc(c,c.h+8);break;case 2:if(a.i!=2)xc(a);else{var d=U(a.h)>>>0,e=a.h;oc(e,e.h+d)}break;case 5:var f=a.h;oc(f,f.h+4);break;case 3:yc();let g=a.l;try{do{if(!wc(a))throw Error();if(a.i==4){if(a.l!=g)throw Error();break}xc(a)}while(1)}catch(h){if(h instanceof RangeError)throw new SyntaxError;throw h;}finally{V>0&&V--}break;
+default:throw Error();}}catch(g){if(g instanceof RangeError)throw new SyntaxError;throw g;}}function yc(){if(V>=100)throw new SyntaxError;V++}function zc(a,b,c){var d=a.h.i,e=U(a.h)>>>0;e=a.h.h+e;var f=e-d;f<=0&&(a.h.i=e,c(b,a,void 0,void 0,void 0),f=e-a.h.h);if(f)throw Error();a.h.h=e;a.h.i=d}var uc=class{constructor(a,b,c,d){if(qc.length){let e=qc.pop();e.init(a,b,c,d);a=e}else a=new pc(a,b,c,d);this.h=a;this.m=this.h.h;this.i=this.l=-1;tc(this,d)}},sc=[];function Ac(){var a=class{constructor(){throw Error();}};Object.setPrototypeOf(a,a.prototype);return a}var Bc=Ac(),Cc=Ac();function Dc(a){return JSON.stringify(Ab(a))}var W=class{constructor(a){this.j=Fb(a,void 0,void 0,2048)}toJSON(){return Ab(this)}};W.prototype[za]=Ea;W.prototype.toString=function(){return this.j.toString()};var Ec=class{constructor(a,b){this.h=a;a=ca(Bc);this.i=!!a&&b===a||!1}},Fc=new Ec(function(a,b,c,d,e){if(a.i!==2)return!1;zc(a,bc(b,d,c),e);return!0},Bc),Gc=new Ec(function(a,b,c,d,e){if(a.i!==2)return!1;zc(a,bc(b,d,c),e);return!0},Bc),Hc=Symbol(),Ic=Symbol(),Jc=Symbol(),Kc,Lc;
+function Mc(a){var b=Nc,c=Oc,d=a[Hc];if(d)return d;d={};d.T=a;d.K=Db(a[0]);var e=a[1],f=1;e&&e.constructor===Object&&(d.extensions=e,e=a[++f],typeof e==="function"&&e.length>0&&(d.Y=!0,Kc??=e,Lc??=a[f+1],e=a[f+=2]));for(var g={};e&&Array.isArray(e)&&e.length&&typeof e[0]==="number"&&e[0]>0;){for(var h=0;h<e.length;h++)g[e[h]]=e;e=a[++f]}for(h=1;e!==void 0;){typeof e==="number"&&(h+=e,e=a[++f]);let l;var m=void 0;e instanceof Ec?l=e:(l=Fc,f--);if(l?.i){e=a[++f];m=a;var n=f;typeof e==="function"&&(e=
+e(),m[n]=e);m=e}e=a[++f];n=h+1;typeof e==="number"&&e<0&&(n-=e,e=a[++f]);for(;h<n;h++){let p=g[h];m?c(d,h,l,m,p):b(d,h,l,p)}}return a[Hc]=d};function Nc(a,b,c,d){var e=c.h;a[b]=d?(f,g,h)=>e(f,g,h,d):e}function Oc(a,b,c,d,e){var f=c.h,g,h;a[b]=(m,n,l)=>f(m,n,l,h||=Mc(d).K,g||=Pc(d),e)}
+function Pc(a){var b=a[Ic];if(b!=null)return b;var c=Mc(a);b=c.Y?(d,e)=>Kc(d,e,c):(d,e)=>{a:{yc();try{for(;wc(e)&&e.i!=4;){let G=e.l,C=c[G];if(C==null){let D=c.extensions;if(D){let H=D[G];if(H){let x=Qc(H);x!=null&&(C=c[G]=x)}}}if(C==null||!C(e,d,G)){var f=e;let D=f.m;xc(f);if(f.N)var g=void 0;else{let H=f.h.h-D;f.h.h=D;c:{var h=f.h;f=H;if(f==0){g=qa||=new u(null,k);break c}if(f<0)throw Error();let x=h.h;var m=x+f;if(m>h.i)throw Error();h.h=m;if(h.J&&h.o)var n=h.l.subarray(x,x+f);else{var l=h.l;m=
+x;f=x+f;n=m===f?new Uint8Array(0):l.slice(m,f)}f=n;g=f.length==0?qa||=new u(null,k):new u(f,k)}}f=void 0;m=d;var p=G,r=g;r&&((f=m[w]??(m[w]=new ub))[p]??(f[p]=[])).push(r)}}let t=rb(d);t&&(t.h=c.T[Jc]);var q=!0;break a}catch(t){if(t instanceof RangeError)throw new SyntaxError;throw t;}finally{V>0&&V--}q=void 0}return q};a[Ic]=b;a[Jc]=Rc.bind(a);return b}
+function Rc(a,b,c,d){var e=this[Hc],f=this[Ic],g=Eb(void 0,e.K),h=rb(a);if(h){var m=!1,n=e.extensions;if(n){e=(l,p,r)=>{if(r.length!==0)if(n[p])for(let q of r){l=rc(q);try{m=!0,f(g,l)}finally{vc(l)}}else d?.(a,p,r)};if(b==null)sb(h,e);else if(h!=null){let l=h[b];l&&e(h,b,l)}if(m){let l=a[y]|0;if(l&2&&l&2048&&!c?.da)throw Error();let p=l&128?Ha:void 0,r=(q,t)=>{if(O(a,q,p)!=null)switch(c?.ca){case 1:return;default:throw Error();}t!=null&&(l=P(a,l,q,t,p));delete h[q]};b==null?Ga(g,g[y]|0,(q,t)=>{r(q,
+t)}):r(b,O(g,b,p))}}}}function Qc(a){a=Array.isArray(a)?a[0]instanceof Ec?a:[Gc,a]:[a,void 0];var b=a[0].h;if(a=a[1]){let c=Pc(a),d=Mc(a).K;return(e,f,g)=>b(e,f,g,d,c)}return b};function Sc(a){return b=>{if(b==null||b=="")b=new a;else{b=JSON.parse(b);if(!Array.isArray(b))throw Error("dnarr");b=new a(Ca(b))}return b}};function Tc(a){var b=new Uc,c=Wb(b);for(let d in a){let e=a[d];e!==void 0&&c.set(d,Vc(e))}return b}function Wc(a){var b={};Wb(a).forEach(function(c,d){b[d]=Xc(c)});return b}var Uc=class extends W{},Yc=Sc(Uc);
+function Vc(a){var b=new Xb;switch(ba(a)){case "string":if(a!=null&&typeof a!=="string")throw Error();return Yb(b,3,S,a);case "number":if(a!=null&&typeof a!=="number")throw Error(`Value of float/double field must be a number, found ${typeof a}: ${a}`);return Yb(b,2,S,a);case "boolean":if(a!=null&&typeof a!=="boolean")throw Error(`Expected boolean but got ${ba(a)}: ${a}`);return Yb(b,4,S,a);case "null":return Yb(b,1,S,Xa(0));case "array":let e=new Zc;for(let f=0;f<a.length;f++){var c=e,d=Vc(a[f]);
+mc(c,1,Xb,d)}return lc(b,6,e);case "object":return a=Tc(a),lc(b,5,a);default:throw Error("Unexpected struct type.");}}
+function Xc(a){switch(ac(a.j,S)){case 1:return null;case 2:var b=R(a,S,2);return N(a,b,void 0,Ua)??0;case 3:return b=R(a,S,3),db(N(a,b))??"";case 4:return b=R(a,S,4),a=N(a,b),(a==null||typeof a==="boolean"?a:typeof a==="number"?!!a:void 0)??!1;case 5:return Wc(fc(a,Uc,R(a,S,5)));case 6:b=fc(a,Zc,R(a,S,6));a=[];b=ic(b,Xb,1);for(let c=0;c<b.length;c++)a[c]=Xc(b[c]);return a;default:throw Error("Unexpected struct type");}}var Xb=class extends W{},Zc=class extends W{},S=[1,2,3,4,5,6];var $c=class extends W{getAppState(){return fc(this,Uc,1)}setAppState(a){return kc(this,1,a)}};function ad(a){var b=Number;var c=N(a,1,void 0,cb),d=typeof c;c!=null&&(d==="bigint"?c=String(Sa(64,c)):Wa(c)?d==="string"?(d=Ta(Number(c)),J(d)?c=String(d):(d=c.indexOf("."),d!==-1&&(c=c.substring(0,d)),d=c.length,(c[0]==="-"?d<20||d===20&&c<="-9223372036854775808":d<19||d===19&&c<="9223372036854775807")||(c.length<16?c=Oa(Number(c),Ra):(c=BigInt(c),c=Ra.call(void 0,Number(c&BigInt(4294967295))>>>0,Number(c>>BigInt(32)&BigInt(4294967295))))))):(c=Ta(c),c=J(c)?c:Oa(c,Pa)):c=void 0);b=b(c??"0");a=
+$a(N(a,2))??0;return new Date(b*1E3+a/1E6)}function bd(a,b){Number.isFinite(b)||(b=0);var c=Math.floor(b/1E3);if(c!=null)a:{if(!Wa(c))throw ta("int64");switch(typeof c){case "string":c=bb(c);break a;case "bigint":c=I(Sa(64,c));break a;default:c=I(J(c)?c:ab(c))}}a=Q(a,1,c,"0");Q(a,2,Za((b%1E3+1E3)%1E3*1E6),0)}var ec=class extends W{};var cd=class extends W{i(){return Ya(N(this,1))??0}};var dd=class extends W{};function ed(a){return ic(a,dd,4)}function fd(a){var b=new gd;Ob(b);var c=b.j,d=c[y]|0;if(a==null)P(c,d,4);else{var e=a===z?7:a[y]|0,f=e,g=Tb(e),h=g||Object.isFrozen(a),m=!0,n=!0;for(let p=0;p<a.length;p++){var l=a[p];g||(l=E(l),m&&=!l,n&&=l)}g||(e=m?13:5,e=n?e&-4097:e|4096);h&&e===f||(a=[...a],f=0,e=Ub(e,d));e!==f&&(a[y]=e);d=P(c,d,4,a);2&e||!(4096&e||16&e)||M(c,d)}return b}var gd=class extends W{setScheduledNotificationConfigs(a,b){mc(this,4,dd,b,a,1);return this}},hd=Sc(gd),id=[1,2,3,6];function jd(a){a=a.j;var b=a[y]|0,c=Vb(a,1),d=c===z?7:c[y]|0,e=Da(d,b),f=!(4&e);if(f){let g=0,h=0;for(;g<c.length;g++){let m=Ya(c[g]);m!=null&&(c[h++]=m)}h<g&&(c.length=h);e=(e|4)&-513;e&=-1025;e&=-4097}e!==d&&(c[y]=e,2&e&&Object.freeze(c));return c=Sb(c,e,a,b,1,4,f,!1)}var kd=class extends W{};var ld=function(a,b){return(c,d)=>{a:{let f={M:!0};d&&Object.assign(f,d);c=rc(c,void 0,void 0,f);try{let g=new a,h=g.j;Pc(b)(h,c);var e=g;break a}catch(g){if(g instanceof RangeError)throw new SyntaxError;throw g;}finally{vc(c)}e=void 0}return e}}(kd,[0,new Ec(function(a,b,c){if(a.i!==0&&a.i!==2)return!1;var d=b[y]|0;if(d&2)throw Error();var e=d&128?Ha:void 0,f=Vb(b,c,e),g=f===z?7:f[y]|0,h=Da(g,d);if(2&h||Tb(h)||16&h)h===g||Tb(h)||(f[y]=h),f=[...f],g=0,h=Ub(h,d),P(b,d,c,f,e);h&=-13;h!==g&&(f[y]=h);
+b=f;if(a.i==2)for(c=U(a.h)>>>0,c=a.h.h+c;a.h.h<c;)b.push(U(a.h));else b.push(U(a.h));return!0},Cc)]);/*
+
+
+ Copyright (c) 2015-2018 Google, Inc., Netflix, Inc., Microsoft Corp. and contributors
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+     http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+var md=class extends Error{constructor(a){super(a?`${a.length} errors occurred during unsubscription:
+${a.map((b,c)=>`${c+1}) ${b.toString()}`).join("\n  ")}`:"");this.h=a;Object.setPrototypeOf(this,new.target.prototype);this.name="UnsubscriptionError"}};function nd(a,b){a&&(b=a.indexOf(b),0<=b&&a.splice(b,1))};function X(a){return typeof a==="function"};var Y=class{constructor(a){this.D=a;this.closed=!1;this.l=this.i=null}unsubscribe(){if(!this.closed){this.closed=!0;let c=this.i;if(Array.isArray(c))for(var a of c)a.remove(this);else c?.remove(this);a=this.D;if(X(a))try{a()}catch(e){var b=e instanceof md?e.h:[e]}let d=this.l;if(d){this.l=null;for(let e of d)try{X(e)?e():e.unsubscribe()}catch(f){b=b??[],f instanceof md?b=[...b,...f.h]:b.push(f)}}if(b)throw new md(b);}}add(a){if(a&&a!==this)if(this.closed)X(a)?a():a.unsubscribe();else{if(a instanceof
+Y){if(a.closed||a.H(this))return;a.m(this)}(this.l=this.l??[]).push(a)}}H(a){var b=this.i;return b===a||Array.isArray(b)&&b.includes(a)}m(a){var b=this.i;this.i=Array.isArray(b)?(b.push(a),b):b?[b,a]:a}C(a){var b=this.i;b===a?this.i=null:Array.isArray(b)&&nd(b,a)}remove(a){var b=this.l;b&&nd(b,a);a instanceof Y&&a.C(this)}},od=Y,pd=new Y;pd.closed=!0;od.h=pd;function qd(a){return a instanceof Y||a&&"closed"in a&&X(a.remove)&&X(a.add)&&X(a.unsubscribe)};function rd(a){setTimeout(()=>{throw a;})};var ud=class extends Y{static create(a,b,c){return new sd(a,b,c)}constructor(){super();this.h=!1;this.destination=new td({next:void 0});qd()&&(void 0).add(this)}next(a){this.h||this.I(a)}error(a){this.h||(this.h=!0,this.B(a))}complete(){this.h||(this.h=!0,this.o())}unsubscribe(){this.closed||(this.h=!0,super.unsubscribe())}I(a){this.destination.next(a)}B(a){this.destination.error(a);this.unsubscribe()}o(){this.destination.complete();this.unsubscribe()}};
+class td{constructor(a){this.h=a}next(a){var b=this.h;if(b.next)try{b.next(a)}catch(c){rd(c)}}error(a){var b=this.h;if(b.error)try{b.error(a)}catch(c){rd(c)}else rd(a)}complete(){var a=this.h;if(a.complete)try{a.complete()}catch(b){rd(b)}}}var sd=class extends ud{constructor(a,b,c){super();var d;X(a)||!a?d={next:a??void 0,error:b??void 0,complete:c??void 0}:d=a;this.destination=new td(d)}};var vd=typeof Symbol==="function"&&Symbol.observable||"@@observable";var wd=class{constructor(a){a&&(this.i=a)}subscribe(a,b,c){a=a&&a instanceof ud||a&&X(a.next)&&X(a.error)&&X(a.complete)&&qd(a)?a:new sd(a,b,c);b=this.aa;c=this.source;a.add(b?b.call(a,c):c?this.i(a):this.o(a));return a}o(a){try{return this.i(a)}catch(b){a.error(b)}}forEach(a,b){b=b??void 0??Promise;return new b((c,d)=>{var e=this.subscribe(f=>{try{a(f)}catch(g){d(g),e?.unsubscribe()}},d,c)})}i(a){return this.source?.subscribe(a)}[vd](){return this}};wd.create=a=>new wd(a);var xd=class extends Error{constructor(){super("object unsubscribed");Object.setPrototypeOf(this,new.target.prototype);this.name="ObjectUnsubscribedError"}};var yd=class extends wd{constructor(){super();this.m=[];this.B=this.h=this.closed=!1;this.D=null}l(){if(this.closed)throw new xd;}next(a){this.l();if(!this.h){let b=this.m.slice();for(let c of b)c.next(a)}}error(a){this.l();if(!this.h){this.B=this.h=!0;this.D=a;let b=this.m;for(;b.length;)b.shift().error(a)}}complete(){this.l();if(!this.h){this.h=!0;let a=this.m;for(;a.length;)a.shift().complete()}}unsubscribe(){this.h=this.closed=!0;this.m=null}o(a){this.l();return super.o(a)}i(a){this.l();this.I(a);
+return this.C(a)}C(a){var b=this.h,c=this.m;return this.B||b?Y.h:(c.push(a),new Y(()=>nd(this.m,a)))}I(a){var b=this.D,c=this.h;this.B?a.error(b):c&&a.complete()}};yd.create=(a,b)=>new zd(a,b);var zd=class extends yd{constructor(a,b){super();this.destination=a;this.source=b}next(a){this.destination?.next?.(a)}error(a){this.destination?.error?.(a)}complete(){this.destination?.complete?.()}i(a){return this.source?.subscribe(a)??Y.h}};function Ad(a){var b=a.H;a=a.buffer;b<Infinity&&b<a.length&&a.splice(0,a.length-b)}var Bd=class extends yd{constructor(){super();this.H=1;this.buffer=[];this.H=1}next(a){var b=this.buffer;this.h||b.push(a);Ad(this);super.next(a)}i(a){this.l();Ad(this);var b=this.C(a),c=this.buffer.slice();for(let d=0;d<c.length&&!a.closed;d+=1)a.next(c[d]);this.I(a);return b}};function Cd(a,b,c,d){var e=setTimeout(()=>{d(Error(`callModel timed out after 60000ms for request ID: ${b}`));a.F.delete(b)},6E4);a.F.set(b,{V:c,Z:e})}
+function Dd(a){window.addEventListener("message",b=>{if(b.source===window.parent){var c=b.data;b=c.action;c=c.payload;if(b==="ThemeChange"&&c&&(c==="light"||c==="dark"))a.P.next(c);else if(b==="AppDataChange"&&c)a.S?.next(c);else if(b==="RenderingModeChange"&&c&&(c==="embedded"||c==="standalone"))a.O.next(c);else if(b==="CallModelResponse"&&c){a:{try{var d=JSON.parse(c);if(!d||typeof d!=="object"){var e=null;break a}let f=d.requestId,g=d.text,h=d.isFinal;e=f&&typeof f==="string"&&g&&typeof g==="string"&&
+typeof h==="boolean"?{requestId:f,text:g,isFinal:h}:null;break a}catch(f){e=null;break a}e=void 0}if(e){if(d=a.F.get(e.requestId))d.V(e.text,e.isFinal),e.isFinal&&(clearTimeout(d.Z),a.F.delete(e.requestId))}else console.error("Failed to parse call model response: ",c)}}})}
+function Z(a,b,c,d,e,f){return new Promise((g,h)=>{var m=setTimeout(()=>{window.removeEventListener("message",n);h(Error(e))},d),n=l=>{l.source===window.parent&&l.data.action===c&&(clearTimeout(m),window.removeEventListener("message",n),g(l.data.payload||null))};window.addEventListener("message",n);a.sendMessage(b,f)})}
+function Ed(a){var b=hd(a);a={};var c=fc(b,$c,R(b,id,3))?.getAppState();c&&(a.appState=Wc(c));(b=ed(b))&&b.length>0&&(a.scheduledNotificationConfigs=b.map(d=>{var e={type:Fd(Ya(N(d,3))??0)};$a(N(d,1))!=null&&(e.intervalMinutes=$a(N(d,1))??0);Rb(d)&&(e.createTime=ad(dc(d)));return e}));return a}
+function Gd(a){return(a=ed(hd(a)))&&a.length!==0?{scheduledNotificationConfigs:a.map(b=>{var c={type:Fd(Ya(N(b,3))??0)};$a(N(b,1))!=null&&(c.intervalMinutes=$a(N(b,1))??0);Rb(b)&&(c.createTime=ad(dc(b)));c.schedulingStatus=Hd(fc(b,cd,4)?.i());return c})}:{scheduledNotificationConfigs:[]}}
+class Id{constructor(){this.A=Jd();this.API_VERSION="1.0";this.P=new yd;this.O=new Bd;this.F=new Map;this.X=(b,c,d,e,f)=>{this.notifyAppError(typeof b==="string"?b:f?.message||"Script execution error");return!0};this.W=b=>{b=b.reason;this.notifyAppError(typeof b==="string"?b:b?.message||"Unhandled promise rejection")};this.clientType="notebooklm-web";Dd(this);var a=jd(this.A);a.includes(10)&&(window.onerror=this.X,window.addEventListener("unhandledrejection",this.W));a.includes(6)&&a.includes(2)&&
+(this.openArtifactCustomizationDialogWithInitialPrompt=b=>{b=JSON.stringify(b);this.sendMessage("OpenArtifactCustomizationDialogWithInitialPrompt",b)});a.includes(7)&&(this.updateAppData=async(b,c)=>{try{this.sendMessage("UpdateAppData",JSON.stringify({appData:b,etag:c}))}catch(d){throw Error(`Failed to update app data: ${d}`);}});if(a.includes(8)){let b=new yd;this.addAppDataListener=c=>{b.subscribe(c)};this.S=b}a.includes(3)&&(this.askQuestion=b=>{this.sendMessage("AskQuestion",b)});a.includes(25)&&
+(this.dispatchStreamzEvent=b=>{this.sendMessage("DispatchStreamzEvent",JSON.stringify(b))});a.includes(9)&&(this.setScheduledNotificationConfigs=async b=>{try{let c=b.map(e=>{var f=new dd;f=Q(f,3,Xa(Kd(e.type)),0);e.intervalMinutes!=null&&Qb(f,1,Za(e.intervalMinutes));if(e.schedulingStatus!=null){var g=new cd;g=Q(g,1,Xa(Ld(e.schedulingStatus)),0);kc(f,4,g)}e.createTime!=null&&(g=new ec,bd(g,e.createTime.getTime()),kc(f,2,g));return f}),d=Dc(fd(c));this.sendMessage("SetScheduledNotificationConfigs",
+d)}catch(c){throw c instanceof Error?c:Error(`Error serializing configs: ${c}`);}},this.getArtifactUserState=async()=>{var b=await Z(this,"GetArtifactUserState","GetArtifactUserStateResponse",5E3,"getArtifactUserState timed out after 5000ms");if(b)try{return Ed(b)}catch(c){throw c instanceof Error?c:Error(String(c));}return null});a.includes(11)&&(this.updateScheduledNotificationConfig=async b=>{try{var c=new dd;var d=Q(c,3,Xa(Kd(b.type)),0);b.intervalMinutes!=null&&Qb(d,1,Za(b.intervalMinutes));
+if(b.schedulingStatus!=null){var e=new cd;var f=Q(e,1,Xa(Ld(b.schedulingStatus)),0);kc(d,4,f)}if(b.createTime!=null){let h=new ec;bd(h,b.createTime.getTime());kc(d,2,h)}let g=Dc(d);this.sendMessage("UpdateScheduledNotificationConfig",g)}catch(g){throw g instanceof Error?g:Error(`Error serializing config: ${g}`);}},this.listScheduledNotificationConfigs=async b=>{if(b=await Z(this,"ListScheduledNotificationConfigs","ListScheduledNotificationConfigsResponse",5E3,"listScheduledNotificationConfigs timed out after 5000ms",
+b))try{return Gd(b).scheduledNotificationConfigs??[]}catch(c){throw c instanceof Error?c:Error(String(c));}return[]});a.includes(12)&&(this.getSessionIntent=()=>Z(this,"GetSessionIntent","GetSessionIntentResponse",5E3,"getSessionIntent timed out after 5000ms"));a.includes(13)&&(this.checkNotificationPreference=async b=>{if(b==="unspecified")throw Error("Cannot check notification preference for UNKNOWN notification type.");return await Z(this,"CheckNotificationPreference","CheckNotificationPreferenceResponse",
+15E3,"checkNotificationPreference timed out after 15000ms",b)==="NOTIFICATION_ENABLED"},this.getNotificationPreferenceStatus=async b=>{if(b==="unspecified")throw Error("Cannot get notification preference status for UNKNOWN notification type.");return await Z(this,"GetNotificationPreferenceStatus","GetNotificationPreferenceStatusResponse",15E3,"getNotificationPreferenceStatus timed out after 15000ms",b)==="NOTIFICATION_ENABLED"});a.includes(14)&&(this.callModel=async(b,c)=>new Promise((d,e)=>{var f=
+crypto?.randomUUID?.()||Math.random().toString(36).substring(2),g=0;Cd(this,f,(h,m)=>{if(c&&h){let n=h.slice(g);g=h.length;n&&c(n)}m&&d(h||"")},e);this.sendMessage("CallModel",JSON.stringify({prompt:b,requestId:f}))}))}sendMessage(a,b){window.parent.postMessage({version:this.API_VERSION,action:a,payload:b??""},"*")}hasCapability(a){return a!==0&&jd(this.A).includes(a)}addThemeChangeListener(a,b){this.P.subscribe(a);b&&this.sendMessage("GetTheme","")}addRenderingModeChangeListener(a){this.O.subscribe(a)}notifyAppReady(){jd(this.A).includes(4)&&
+this.sendMessage("AppReady")}notifyAppError(a){jd(this.A).includes(10)&&this.sendMessage("AppError",a)}setAppState(a){try{let b=Tc(a);if(!b)return Promise.reject(Error("Failed to convert state to Struct"));let c=Dc(b);this.sendMessage("SetAppState",c);return Promise.resolve()}catch(b){return Promise.reject(b instanceof Error?b:Error(`Error serializing app state: ${b}`))}}async getAppState(){var a=await Z(this,"GetAppState","GetAppStateResponse",5E3,"getAppState timed out after 5000ms");if(a)try{return Wc(Yc(a))}catch(b){throw b instanceof
+Error?b:Error(String(b));}return null}triggerFileDownload(a){a=JSON.stringify(a);this.sendMessage("TriggerFileDownload",a)}dispatchLogEvent(a){jd(this.A).includes(1)&&this.sendMessage("DispatchLogEvent",a)}}function Kd(a){switch(a){case "study_reminder":return 1;case "fsrs_review_reminder":return 2;default:return 0}}function Fd(a){switch(a){case 1:return"study_reminder";case 2:return"fsrs_review_reminder";default:return"unspecified"}}
+function Hd(a){switch(a){case 1:return"pending";case 2:return"scheduled";case 3:return"failed";case 4:return"disabled";default:return"unspecified"}}function Ld(a){switch(a){case "pending":return 1;case "scheduled":return 2;case "failed":return 3;case "disabled":return 4;default:return 0}}
+function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.getAttribute("data-api-capabilities");if(!a)return new kd;try{let b=atob(a),c=new Uint8Array(b.length);for(a=0;a<b.length;a++)c[a]=b.charCodeAt(a);if(c)return ld(c)}catch(b){console.error("Failed to decode client capabilities:",b)}return new kd};window.notebookAppApi=new class extends Id{};}).call(this);</script>
+  <script>
+    const FLIP_CARDS_DATA = [
+      {
+        id: `c1`,
+        module: `m1`,
+        modLabel: `Modul 1 • Bab 1`,
+        accent: `purple`,
+        icon: `broadcast`,
+        title: `Fungsi & 3 Jenis Media Sekolah`,
+        teaser: `Media sekolah adalah "suara dan wajah kita" untuk menampilkan cerita, prestasi, pengumuman, dan bakat siswa.`,
+        formula: `Cetak • Digital • Tatap Muka`,
+        detail: `Media Cetak (mading, buletin, majalah) terasa resmi dan dapat disimpan, namun butuh biaya cetak serta sulit diperbarui. Media Digital (Instagram, YouTube, TikTok, Website) berjangkauan luas, interaktif, dan hemat biaya, meski butuh kuota dan cepat terasa usang. Media Tatap Muka (upacara, pentas seni, presentasi kelas) memberi koneksi personal dan respon instan, tetapi tidak dapat diulang.`,
+        example: `Contoh situasi: Untuk mengabarkan lomba basket mendadak paling cepat memakai Media Digital (Instagram Story). Untuk memajang foto classmeeting paling epik secara permanen bisa lewat Majalah Sekolah atau Feed Instagram.`,
+        tip: `Tips Pembina: Kenali kekuatan tiap panggung media. Jangan memaksakan pengumuman darurat dicetak di buletin bulanan.`
+      },
+      {
+        id: `c2`,
+        module: `m1`,
+        modLabel: `Modul 1 • Bab 1`,
+        accent: `cyan`,
+        icon: `bulb`,
+        title: `Desain Grafis & Proposal Ide Konten`,
+        teaser: `Desain grafis adalah "baju keren" bagi informasi agar orang berhenti scrolling dan langsung memahami pesanmu.`,
+        formula: `4 Elemen: Font • Warna • Gambar • Layout`,
+        detail: `Desain yang baik menarik perhatian, mempermudah pemahaman, membangun citra sekolah yang konsisten, serta menyampaikan emosi. Sebelum eksekusi, kru membuat Proposal Ide Konten yang merumuskan: Judul Konten, Platform, Target Audiens, Tujuan Utama (menginformasikan/menghibur/menginspirasi/mendidik), dan Sumber Daya yang dibutuhkan.`,
+        example: `Contoh situasi: Alih-alih menulis ide umum "Posting tentang olahraga", buat ide spesifik seperti video TikTok "Tutorial Dance Gerakan Pemanasan ala Tim Basket".`,
+        tip: `Tips Pembina: Jangan takut salah saat curah gagasan. Amati 2–3 akun Instagram sekolah lain ("Sleuth") untuk mencatat 3 hal yang bisa ditiru dan 3 hal yang harus dihindari.`
+      },
+      {
+        id: `c3`,
+        module: `m2`,
+        modLabel: `Modul 2 • Bab 2`,
+        accent: `orange`,
+        icon: `palette`,
+        title: `Roda Warna, Skema & Psikologi Emosi`,
+        teaser: `Warna adalah bahasa emosi yang mampu mengubah suasana desain secara instan sebelum teks sempat dibaca.`,
+        formula: `Monokromatik • Analog • Komplementer`,
+        detail: `Roda warna terdiri dari Primer (Merah, Kuning, Biru), Sekunder (Hijau, Oranye, Ungu), dan Tersier (misal Kuning-Hijau). Skema harmonis terbagi menjadi Monokromatik (1 warna beda kecerahan -> elegan & tenang), Analog (warna bersebelahan -> nyaman & harmonis), dan Komplementer (warna berlawanan -> kontras & menonjol).`,
+        example: `Contoh psikologi warna: Biru memberi kesan tenang, profesional, dan tepercaya; Merah memicu semangat dan peringatan; Hijau melambangkan alam dan kesehatan; Kuning menghadirkan energi dan keceriaan.`,
+        tip: `Tips Pembina: Latih kepekaan dengan membuat 3 kotak palet warna di Canva atau kertas spidol agar kombinasi warnamu selalu selaras.`
+      },
+      {
+        id: `c4`,
+        module: `m2`,
+        modLabel: `Modul 2 • Bab 2`,
+        accent: `purple`,
+        icon: `type`,
+        title: `Tipografi & Aturan Emas Font`,
+        teaser: `Font bukan sekadar huruf—ia adalah karakter suara teksmu: formal klasik, modern bersih, atau artistik.`,
+        formula: `Maksimal 2–3 Font + Kontras + Legibility`,
+        detail: `Tiga kategori utama font adalah Serif (berkaki kecil, klasik & cocok untuk teks panjang cetak seperti Times New Roman), Sans-Serif (tanpa kaki, modern & jelas di layar seperti Arial/Calibri), dan Display/Decorative (unik untuk judul menonjol saja). Aturan emasnya: gunakan maksimal 2–3 font, bedakan ukuran/ketebalan judul dan isi, serta utamakan keterbacaan (legibility).`,
+        example: `Contoh kombinasi: Untuk judul "Pekan Olahraga", pakai font Display yang tegas, lalu pasangkan dengan Sans-Serif yang rapi untuk kalimat "Sekolah Dimulai!" serta detail waktu.`,
+        tip: `Tips Pembina: Jangan pernah mengorbankan keterbacaan demi gaya huruf yang rumit. Teks isi panjang tidak boleh memakai font dekoratif.`
+      },
+      {
+        id: `c5`,
+        module: `m2`,
+        modLabel: `Modul 2 • Bab 2`,
+        accent: `cyan`,
+        icon: `layers`,
+        title: `5 Prinsip Desain: Resep Visual Enak Dilihat`,
+        teaser: `Punya warna dan font bagus saja belum cukup; tata letak membutuhkan lima prinsip pengolah komposisi.`,
+        formula: `Balance • Hierarchy • Contrast • Focus • Unity`,
+        detail: `Keseimbangan (Balance) hadir secara Simetris (formal/stabil), Asimetris (dinamis/modern), atau Radial (memusat). Hierarki membimbing mata dari judul -> sub-judul -> isi teks. Kontras menciptakan perbedaan jelas (terang vs gelap, besar vs kecil). Fokus menentukan satu titik perhatian utama, sedangkan Kesatuan (Unity) menjaga warna dan font tetap konsisten.`,
+        example: `Contoh penerapan pada Sketsa Poster A4: Judul Lomba 17 Agustus dibuat paling besar (Hierarki & Fokus), informasi kapan-di mana lebih kecil, dan logo sekolah hadir untuk menjaga Kesatuan.`,
+        tip: `Tips Pembina: Saat membedah poster gagal di Aktivitas 1, cek apakah semua tulisannya berukuran sama besar—itu tanda hilangnya hierarki.`
+      },
+      {
+        id: `c6`,
+        module: `m3`,
+        modLabel: `Modul 3 • Bab 3`,
+        accent: `orange`,
+        icon: `frame`,
+        title: `Ukuran Kanvas & Format Instagram`,
+        teaser: `Memakai rasio kanvas yang keliru membuat poster sekolah terpotong otomatis atau pecah saat diunggah.`,
+        formula: `1:1 (1080×1080) • 4:5 (1080×1350) • 9:16`,
+        detail: `Postingan Feed Square (1:1, 1080×1080 px) ideal untuk poster, pengumuman, dan foto tunggal. Feed Portrait (4:5, 1080×1350 px) mengambil ruang layar lebih luas sehingga cocok untuk infografis penuh teks. Instagram Story (9:16, 1080×1920 px) dipakai untuk pengumuman cepat, kuis, dan interaksi vertikal.`,
+        example: `Contoh situasi: Untuk Carousel "3 Tips Belajar Efektif Menjelang UTS", pilih ukuran 1080×1350 px agar tiap slide lebih lega dan memenuhi layar ponsel audiens.`,
+        tip: `Pro-Tip Modul 3: Selalu desain pada ukuran lebih besar (misalnya 2000×2000 px) lalu perkecil saat export ke .JPG/.PNG supaya gambar tidak buram.`
+      },
+      {
+        id: `c7`,
+        module: `m3`,
+        modLabel: `Modul 3 • Bab 3`,
+        accent: `purple`,
+        icon: `layout`,
+        title: `Anatomi Carousel 6 Slide & Seni Caption`,
+        teaser: `Visual menarik menghentikan jari orang, tetapi struktur slide dan caption yang baik membuat mereka berinteraksi.`,
+        formula: `Hook → Isi (Body) → CTA → 5–15 Hashtag`,
+        detail: `Struktur Carousel Workshop: Slide 1 Cover (hentikan scroll), Slide 2 Apa Itu?, Slide 3 Manfaat + Ikon, Slide 4 Detail Tanggal/Tempat/Kontak, Slide 5 CTA kuat, Slide 6 Penutup/Logo. Sementara itu, Caption dimulai dengan Hook pemicu rasa penasaran, dilanjutkan Isi berparagraf pendek, Call-to-Action (pertanyaan/ajakan/perintah), dan 5–15 hashtag relevan.`,
+        example: `Contoh CTA efektif: "Kalian sudah siap ikut lomba ini?", "Tag teman yang harus ikutan!", atau "Simpan postingan ini biar ga lupa!" dipadukan #PekanOlahragaSekolah #NamaSekolahKita.`,
+        tip: `Tips Pembina: Jangan buat semua slide carousel berdesain sama persis—beri fungsi berbeda di tiap slide dan tulis caption di catatan sebelum diunggah.`
+      },
+      {
+        id: `c8`,
+        module: `m4`,
+        modLabel: `Modul 4 • Bab 4`,
+        accent: `cyan`,
+        icon: `sparkles`,
+        title: `Seni Revisi & Struktur Presentasi 1–2 Menit`,
+        teaser: `Karya jarang sempurna di percobaan pertama. Revisi berarti kamu peduli pada kualitas pesanmu.`,
+        formula: `Perkenalan → Tujuan → Visual → Highlight → Penutup`,
+        detail: `Sebelum publikasi, simpan draf beberapa jam atau semalam lalu tinjau ulang dengan 4 cek: Pesan jelas dalam 3 detik, teks mudah dibaca, elemen rapi sejajar, serta sesuai identitas sekolah. Saat presentasi di kelas, jelaskan alasan pemilihan warna dan font serta bagian favoritmu dalam durasi 1–2 menit.`,
+        example: `Contoh kalimat Konsep Visual: "Saya menggunakan warna biru karena kesannya tenang dan profesional, serta memilih font Sans-Serif agar mudah dibaca di layar HP."`,
+        tip: `Tips Pembina: Terimalah saran teman dan pembina secara terbuka, dan jangan lupa memberi tepuk tangan apresiasi setiap teman selesai presentasi.`
+      },
+      {
+        id: `c9`,
+        module: `m4`,
+        modLabel: `Modul 4 • Bab 4`,
+        accent: `orange`,
+        icon: `folder`,
+        title: `Final Polish, Jurnal Refleksi & Portofolio Mini`,
+        teaser: `Kumpulkan seluruh jejak belajarmu dari Bab 1 hingga Bab 4 menjadi bukti nyata keterampilan kreatifmu.`,
+        formula: `Nama_Kelas_JudulKonten_VersiAkhir`,
+        detail: `Sesi Final Polish meliputi cek typo, merapikan alignment, mengecek ukuran file, dan menamai ulang file dengan format standar. Portofolio Mini memuat: Cover ("PORTOFOLIO MINI MEDIA SEKOLAH - [NAMA]"), Bab 1 (catatan/ide awal), Bab 2 (sketsa & latihan warna/font), Bab 3 (karya akhir & caption), dan Bab 4 (5 jawaban jujur Jurnal Refleksi).`,
+        example: `Contoh pertanyaan Refleksi: Tantangan terbesar apa yang dihadapi, bagaimana mengatasinya, apa hal baru tentang dirimu, apa yang diubah jika mengulang, dan rasa bangga terbesarmu.`,
+        tip: `Tips Pembina: Nilai di Bab 4 tidak hanya melihat bagusnya gambar, tetapi juga tanggung jawab ketepatan waktu, kejujuran refleksi, dan kepercayaan diri.`
+      },
+      {
+        id: `c10`,
+        module: `m5`,
+        modLabel: `Modul 5 • Jurnalistik`,
+        accent: `purple`,
+        icon: `newspaper`,
+        title: `Rumus Berita 5W+1H & Fakta vs Opini`,
+        teaser: `Berita bukan sekadar cerita pribadi, melainkan informasi peristiwa nyata yang jelas dan dapat dibuktikan.`,
+        formula: `WHAT • WHO • WHEN • WHERE • WHY • HOW`,
+        detail: `Hal sederhana di sekitar sekolah seperti kerja bakti, upacara, lomba antarkelas, atau kegiatan budaya bisa menjadi berita asalkan nyata dan lengkap 5W+1H: What (apa), Who (siapa), When (kapan), Where (di mana), Why (mengapa), dan How (bagaimana). Berita wajib memisahkan Fakta yang dapat dibuktikan dari Opini pribadi.`,
+        example: `Contoh 5W+1H SMP 2 Semin: Siswa dan guru (Who) bersih-bersih lingkungan sekolah (What) pada Jumat pagi (When) di halaman, taman, dan kelas SMP 2 Semin (Where) untuk kenyamanan (Why) dengan dibagi beberapa kelompok (How).`,
+        tip: `3 Syarat Reporter Kecil: (1) Peristiwanya nyata bukan karangan, (2) Info digali sendiri lewat pengamatan/bertanya, (3) Dilarang menyalin berita dari internet.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        theme: `purple`,
+        modTag: `Modul 1 • Bab 1`,
+        question: `Jika sekolah ingin mengumumkan lomba basket mendadak agar langsung diketahui siswa dalam hitungan menit, jenis media sekolah mana yang paling efektif digunakan?`,
+        options: [
+          { key: `A`, text: `Majalah cetak sekolah karena terlihat paling resmi dan berkelas.` },
+          { key: `B`, text: `Media digital seperti Instagram Story karena update cepat, interaktif, dan jangkauannya luas.` },
+          { key: `C`, text: `Buletin cetak bulanan yang ditempel di ruang guru.` }
+        ],
+        correct: `B`,
+        explanation: `Menurut Tabel Jenis Media di Bab 1, Media Digital unggul karena pembaruan informasi sangat cepat, berbiaya hemat, dan menjangkau audiens luas secara instan, sedangkan media cetak lambat diperbarui dan butuh biaya cetak.`
+      },
+      {
+        id: `q2`,
+        theme: `cyan`,
+        modTag: `Modul 1 • Bab 1`,
+        question: `Saat membuat "Kotak Ide" dan Proposal Ide Konten kelompok di Bab 1, komponen mana saja yang wajib dicantumkan?`,
+        options: [
+          { key: `A`, text: `Judul konten, platform, target audiens, tujuan utama, dan sumber daya yang dibutuhkan.` },
+          { key: `B`, text: `Hanya daftar harga kuota internet dan merek aplikasi editing.` },
+          { key: `C`, text: `Nama seluruh siswa di sekolah beserta nilai rapor masing-masing.` }
+        ],
+        correct: `A`,
+        explanation: `Formulir Proposal Ide Konten di Bagian 1.5 Bab 1 secara spesifik memuat lima hal: Judul Konten, Platform, Target Audiens, Tujuan Utama, dan Sumber Daya yang Dibutuhkan.`
+      },
+      {
+        id: `q3`,
+        theme: `orange`,
+        modTag: `Modul 2 • Bab 2`,
+        question: `Desainer ingin membuat poster pengumuman dengan warna yang sangat kontras dan langsung menonjolkan elemen penting. Skema warna apa yang paling tepat dipilih?`,
+        options: [
+          { key: `A`, text: `Skema Monokromatik (satu warna dasar dengan beda tingkat kecerahan).` },
+          { key: `B`, text: `Skema Analog (warna yang letaknya bersebelahan di roda warna).` },
+          { key: `C`, text: `Skema Komplementer (warna yang letaknya berlawanan di roda warna, misalnya biru dan oranye).` }
+        ],
+        correct: `C`,
+        explanation: `Di Bagian 2.2.1 Bab 2 dijelaskan bahwa Skema Komplementer memadukan warna berlawanan pada roda warna untuk menghasilkan kontras kuat dan menonjol, sedangkan Monokromatik berkesan tenang dan Analog terasa nyaman.`
+      },
+      {
+        id: `q4`,
+        theme: `purple`,
+        modTag: `Modul 2 • Bab 2`,
+        question: `Manakah penerapan Aturan Emas Tipografi yang benar saat merancang poster digital pengumuman sekolah?`,
+        options: [
+          { key: `A`, text: `Memakai 5 jenis font dekoratif sekaligus agar poster terlihat ramai dan meriah.` },
+          { key: `B`, text: `Membatasi maksimal 2–3 jenis font, membuat kontras judul vs isi, serta mengutamakan keterbacaan (legibility).` },
+          { key: `C`, text: `Menggunakan ukuran huruf yang sama besar untuk judul, sub-judul, dan isi teks.` }
+        ],
+        correct: `B`,
+        explanation: `Bagian 2.2.1 Bab 2 menegaskan tiga aturan emas tipografi: jangan terlalu banyak font (maksimal 2–3 jenis), ciptakan kontras antara judul (besar/bold) dan isi (kecil/regular), serta pastikan teks mudah dibaca.`
+      },
+      {
+        id: `q5`,
+        theme: `cyan`,
+        modTag: `Modul 3 • Bab 3`,
+        question: `Kamu hendak membuat konten Instagram berupa infografis dengan cukup banyak teks agar tampil lebih besar dan memakan lebih banyak ruang di feed. Ukuran piksel mana yang paling disarankan?`,
+        options: [
+          { key: `A`, text: `1080 × 1350 px (Postingan Feed Portrait rasio 4:5).` },
+          { key: `B`, text: `1080 × 1920 px (rasio 9:16 untuk Feed Square).` },
+          { key: `C`, text: `400 × 400 px agar cepat diunggah.` }
+        ],
+        correct: `A`,
+        explanation: `Tabel Ukuran Kanvas Bab 3 menyebutkan Postingan Feed Portrait (4:5, 1080 × 1350 px) mengambil ruang lebih banyak di feed sehingga cocok untuk poster padat teks atau infografis. Untuk menjaga ketajaman, pro-tip menyarankan desain awal ukuran lebih besar lalu diperkecil saat export.`
+      },
+      {
+        id: `q6`,
+        theme: `orange`,
+        modTag: `Modul 3 • Bab 3`,
+        question: `Dalam menulis caption Instagram yang efektif, urutan struktur dan jumlah hashtag yang dianjurkan dalam Modul 3 adalah...`,
+        options: [
+          { key: `A`, text: `Hashtag dulu di awal, lalu CTA, baru judul foto tanpa hook.` },
+          { key: `B`, text: `Hook (kalimat pertama pemancing) -> Isi singkat -> Call-to-Action (CTA) -> 5–15 hashtag relevan.` },
+          { key: `C`, text: `Tulis satu paragraf panjang tanpa jeda dan sertakan 50 hashtag acak.` }
+        ],
+        correct: `B`,
+        explanation: `Bagian 3.2.3 Bab 3 memaparkan struktur caption efektif: Hook di kalimat pertama, Isi (The Body) dalam paragraf pendek, Call-to-Action untuk mendorong engagement, serta 5–15 hashtag campuran (umum, komunitas, khas sekolah).`
+      },
+      {
+        id: `q7`,
+        theme: `purple`,
+        modTag: `Modul 4 • Bab 4`,
+        question: `Mengapa Bab 4 menyarankan untuk menyimpan draf desain selama beberapa jam atau semalam sebelum melakukan revisi, dan bagaimana format penamaan file versi akhirnya?`,
+        options: [
+          { key: `A`, text: `Agar bisa melihat karya dengan "mata baru" (tes 3 detik, keterbacaan, kerapian, identitas) dan disimpan dengan format Nama_Kelas_JudulKonten_VersiAkhir.` },
+          { key: `B`, text: `Supaya file desain tidak perlu dicek typo lagi dan disimpan dengan nama "baru_fix_banget2.jpg".` },
+          { key: `C`, text: `Karena revisi berarti karya sebelumnya gagal total dan harus diganti topik lain.` }
+        ],
+        correct: `A`,
+        explanation: `Bab 4 (Bagian 4.2.1 & 4.3) menjelaskan bahwa "revisi berarti kamu peduli terhadap kualitas karyamu." Menjeda beberapa jam membantu melihat dengan mata segar, dan hasil final polish disimpan rapi berformat Nama_Kelas_JudulKonten_VersiAkhir.`
+      },
+      {
+        id: `q8`,
+        theme: `cyan`,
+        modTag: `Modul 5 • Berita 5W+1H`,
+        question: `Manakah pernyataan di bawah ini yang memenuhi ketiga syarat tugas "Reporter Kecil" pada Modul 5?`,
+        options: [
+          { key: `A`, text: `Menyalin berita lomba dari situs internet lalu mengganti nama sekolahnya.` },
+          { key: `B`, text: `Membuat cerita fiksi tentang pendaratan alien di lapangan sekolah agar menarik.` },
+          { key: `C`, text: `Meliput kegiatan kerja bakti nyata di lingkungan sekolah melalui pengamatan langsung dan bertanya kepada peserta, lengkap memuat unsur 5W+1H serta memisahkan fakta dari opini.` }
+        ],
+        correct: `C`,
+        explanation: `Bagian 7 Modul 5 menetapkan 3 syarat mutlak reporter kecil: (1) peristiwanya nyata bukan dibuat-buat, (2) informasi diperoleh sendiri dari pengamatan langsung atau bertanya kepada orang yang terlibat, dan (3) tidak menyalin berita dari internet.`
+      }
+    ];
+
+    const FACT_ANSWERS = {
+      f1: {
+        correct: `fakta`,
+        okMsg: `Tepat! Waktu ("Jumat sore") dan tempat ("halaman sekolah") merupakan peristiwa nyata yang dapat dibuktikan.`,
+        errMsg: `Belum tepat. Periksa lagi: waktu dan lokasi pertandingan adalah hal nyata yang dapat dibuktikan, sehingga ini termasuk Fakta.`
+      },
+      f2: {
+        correct: `opini`,
+        okMsg: `Benar! Kata "sangat seru" dan "paling keren" adalah penilaian atau pendapat pribadi penulis (Opini).`,
+        errMsg: `Hati-hati! "Sangat seru" dan "paling keren" merupakan penilaian subjektif seseorang, bukan fakta yang terukur.`
+      },
+      f3: {
+        correct: `fakta`,
+        okMsg: `Benar! Pembagian kelompok dan area yang dibersihkan menjawab unsur HOW berdasarkan pengamatan nyata (Fakta).`,
+        errMsg: `Coba cermati ulang: pembagian kelompok membersihkan halaman, taman, dan kelas adalah kejadian nyata yang bisa diamati langsung (Fakta).`
+      }
+    };
+
+    const APP_STATE = {
+      masteredCards: [],
+      quizAnswers: {},
+      quizExplained: {},
+      factChecks: {},
+      revisionChecks: [false, false, false, false],
+      activeFilter: `all`
+    };
+
+    function getCardIconSvg(iconName) {
+      const icons = {
+        broadcast: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path></svg>`,
+        bulb: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg>`,
+        palette: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>`,
+        type: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>`,
+        layers: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>`,
+        frame: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`,
+        layout: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>`,
+        sparkles: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path></svg>`,
+        folder: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`,
+        newspaper: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>`
+      };
+      return icons[iconName] || icons.sparkles;
+    }
+
+    function renderFlipCards() {
+      const container = document.getElementById(`flip-cards-container`);
+      if (!container) return;
+
+      container.innerHTML = FLIP_CARDS_DATA.map((card) => {
+        const isMastered = APP_STATE.masteredCards.includes(card.id);
+        const isHidden = APP_STATE.activeFilter !== `all` && APP_STATE.activeFilter !== card.module;
+        const wrapClass = isHidden ? `flip-card-wrap is-hidden` : `flip-card-wrap`;
+        const masteredText = isMastered ? `Dikuasai` : `Belum ditandai`;
+        const masteredClass = isMastered ? `mastered-badge is-done` : `mastered-badge`;
+        const btnMasterClass = isMastered ? `btn-mini is-mastered` : `btn-mini`;
+        const btnMasterLabel = isMastered ? `Sudah Dikuasai` : `Tandai Dikuasai`;
+
+        return `
+          <div class="${wrapClass}" data-module="${card.module}" data-accent="${card.accent}">
+            <div class="flip-card" id="card-${card.id}" tabindex="0" role="button" aria-pressed="false" aria-label="Kartu ${card.title}. Tekan untuk membalik." onclick="toggleCardFlip('${card.id}', event)" onkeydown="handleCardKey(event, '${card.id}')">
+              <div class="flip-face flip-front">
+                <div class="card-top-meta">
+                  <span class="mod-pill">${card.modLabel}</span>
+                  <span class="${masteredClass}" id="badge-${card.id}">${masteredText}</span>
+                </div>
+                <div class="card-front-body">
+                  <div class="card-icon-box">${getCardIconSvg(card.icon)}</div>
+                  <h3 class="card-title">${card.title}</h3>
+                  <p class="card-teaser">${card.teaser}</p>
+                  <div><span class="card-formula-chip">${card.formula}</span></div>
+                </div>
+                <div class="card-footer-cue">
+                  <span>Klik untuk penjelasan &amp; contoh</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="flip-face flip-back">
+                <div class="back-section">
+                  <span class="back-label">Penjelasan Rinci</span>
+                  <p class="back-text">${card.detail}</p>
+                </div>
+                <div class="back-section">
+                  <span class="back-label is-purple">Contoh Situasi Nyata</span>
+                  <p class="back-text">${card.example}</p>
+                </div>
+                <div class="back-tip-box">
+                  <span class="back-label is-orange">Catatan Pembina</span><br>
+                  ${card.tip}
+                </div>
+                <div class="back-actions">
+                  <button type="button" class="${btnMasterClass}" id="master-btn-${card.id}" onclick="toggleMasterCard('${card.id}', event)">${btnMasterLabel}</button>
+                  <button type="button" class="btn-mini" onclick="flipBackCard('${card.id}', event)">Balik ke Depan</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderQuizAccordion() {
+      const container = document.getElementById(`quiz-accordion-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_DATA.map((item, idx) => {
+        const chosen = APP_STATE.quizAnswers[item.id] || null;
+        const isExplained = Boolean(APP_STATE.quizExplained[item.id]);
+        const isCorrect = chosen === item.correct;
+        let statusText = `Belum dijawab`;
+        let statusClass = `quiz-q-status`;
+        if (chosen) {
+          statusText = isCorrect ? `Jawaban Benar` : `Perlu Cek Ulang`;
+          statusClass = isCorrect ? `quiz-q-status is-done` : `quiz-q-status`;
+        }
+
+        const optionsHtml = item.options.map((opt) => {
+          let btnCls = `quiz-opt-btn`;
+          if (chosen) {
+            if (opt.key === item.correct && (chosen === item.correct || isExplained)) {
+              btnCls += ` is-correct`;
+            } else if (opt.key === chosen && chosen !== item.correct) {
+              btnCls += ` is-wrong`;
+            }
+          }
+          return `
+            <button type="button" class="${btnCls}" onclick="selectQuizOption('${item.id}', '${opt.key}')">
+              <span class="opt-letter">${opt.key}.</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const explainClass = isExplained ? `quiz-explain-box is-visible` : `quiz-explain-box`;
+
+        return `
+          <article class="quiz-item" id="quiz-item-${item.id}" data-theme="${item.theme}">
+            <button type="button" class="quiz-trigger" id="quiz-trigger-${item.id}" aria-expanded="false" aria-controls="quiz-panel-${item.id}" onclick="toggleQuizItem('${item.id}')">
+              <div class="quiz-q-left">
+                <div class="quiz-q-meta">
+                  <span class="quiz-q-tag">Soal ${idx + 1} • ${item.modTag}</span>
+                  <span class="${statusClass}" id="quiz-status-${item.id}">${statusText}</span>
+                </div>
+                <span class="quiz-q-text">${item.question}</span>
+              </div>
+              <svg class="quiz-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="quiz-panel" id="quiz-panel-${item.id}" role="region" aria-labelledby="quiz-trigger-${item.id}">
+              <div class="quiz-options-grid">${optionsHtml}</div>
+              <div class="quiz-reveal-row">
+                <button type="button" class="btn-mini" onclick="toggleQuizExplanation('${item.id}')">
+                  ${isExplained ? `Sembunyikan Pembahasan` : `Buka Jawaban & Penjelasan`}
+                </button>
+              </div>
+              <div class="${explainClass}" id="quiz-explain-${item.id}">
+                <div class="quiz-explain-title">Kunci Jawaban: ${item.correct}</div>
+                <p class="quiz-explain-text">${item.explanation}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleMobileNav() {
+      const list = document.getElementById(`nav-links-list`);
+      const btn = document.getElementById(`nav-toggle-btn`);
+      if (!list || !btn) return;
+      const open = list.classList.toggle(`is-mobile-open`);
+      btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+    }
+
+    function toggleCardFlip(cardId, evt) {
+      if (evt && evt.target && evt.target.closest(`button`)) return;
+      const card = document.getElementById(`card-${cardId}`);
+      if (!card) return;
+      const flipped = card.classList.toggle(`is-flipped`);
+      card.setAttribute(`aria-pressed`, flipped ? `true` : `false`);
+    }
+
+    function flipBackCard(cardId, evt) {
+      if (evt) evt.stopPropagation();
+      const card = document.getElementById(`card-${cardId}`);
+      if (!card) return;
+      card.classList.remove(`is-flipped`);
+      card.setAttribute(`aria-pressed`, `false`);
+    }
+
+    function handleCardKey(evt, cardId) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        if (evt.target && evt.target.tagName === `BUTTON`) return;
+        evt.preventDefault();
+        toggleCardFlip(cardId, evt);
+      }
+    }
+
+    function toggleMasterCard(cardId, evt) {
+      if (evt) evt.stopPropagation();
+      const idx = APP_STATE.masteredCards.indexOf(cardId);
+      if (idx === -1) {
+        APP_STATE.masteredCards.push(cardId);
+      } else {
+        APP_STATE.masteredCards.splice(idx, 1);
+      }
+      const isDone = APP_STATE.masteredCards.includes(cardId);
+      const badge = document.getElementById(`badge-${cardId}`);
+      const btn = document.getElementById(`master-btn-${cardId}`);
+      if (badge) {
+        badge.textContent = isDone ? `Dikuasai` : `Belum ditandai`;
+        badge.classList.toggle(`is-done`, isDone);
+      }
+      if (btn) {
+        btn.textContent = isDone ? `Sudah Dikuasai` : `Tandai Dikuasai`;
+        btn.classList.toggle(`is-mastered`, isDone);
+      }
+      updateAllCounters();
+      persistState();
+    }
+
+    function filterCards(moduleKey, clickedBtn) {
+      APP_STATE.activeFilter = moduleKey;
+      const buttons = document.querySelectorAll(`.filter-btn`);
+      buttons.forEach((b) => b.classList.remove(`is-active`));
+      if (clickedBtn) clickedBtn.classList.add(`is-active`);
+
+      const wraps = document.querySelectorAll(`.flip-card-wrap`);
+      wraps.forEach((wrap) => {
+        const mod = wrap.getAttribute(`data-module`);
+        const show = moduleKey === `all` || mod === moduleKey;
+        wrap.classList.toggle(`is-hidden`, !show);
+      });
+      persistState();
+    }
+
+    function toggleQuizItem(quizId) {
+      const item = document.getElementById(`quiz-item-${quizId}`);
+      const trigger = document.getElementById(`quiz-trigger-${quizId}`);
+      if (!item || !trigger) return;
+      const isOpen = item.classList.toggle(`is-open`);
+      trigger.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+    }
+
+    function selectQuizOption(quizId, optKey) {
+      APP_STATE.quizAnswers[quizId] = optKey;
+      APP_STATE.quizExplained[quizId] = true;
+
+      const wasOpen = document.getElementById(`quiz-item-${quizId}`)?.classList.contains(`is-open`);
+      renderQuizAccordion();
+      if (wasOpen) {
+        const item = document.getElementById(`quiz-item-${quizId}`);
+        const trigger = document.getElementById(`quiz-trigger-${quizId}`);
+        if (item) item.classList.add(`is-open`);
+        if (trigger) trigger.setAttribute(`aria-expanded`, `true`);
+      }
+      updateAllCounters();
+      persistState();
+    }
+
+    function toggleQuizExplanation(quizId) {
+      APP_STATE.quizExplained[quizId] = !APP_STATE.quizExplained[quizId];
+      const wasOpen = document.getElementById(`quiz-item-${quizId}`)?.classList.contains(`is-open`);
+      renderQuizAccordion();
+      if (wasOpen) {
+        const item = document.getElementById(`quiz-item-${quizId}`);
+        const trigger = document.getElementById(`quiz-trigger-${quizId}`);
+        if (item) item.classList.add(`is-open`);
+        if (trigger) trigger.setAttribute(`aria-expanded`, `true`);
+      }
+      persistState();
+    }
+
+    function resetQuizProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Atur Ulang Kuis`;
+      }
+      APP_STATE.quizAnswers = {};
+      APP_STATE.quizExplained = {};
+      renderQuizAccordion();
+      updateAllCounters();
+      persistState();
+    }
+
+    function checkFact(factId, chosenType, btnEl) {
+      const rule = FACT_ANSWERS[factId];
+      if (!rule) return;
+      APP_STATE.factChecks[factId] = chosenType;
+      applyFactUi(factId, chosenType);
+      persistState();
+    }
+
+    function applyFactUi(factId, chosenType) {
+      const rule = FACT_ANSWERS[factId];
+      const item = document.querySelector(`.fact-item[data-fact-id="${factId}"]`);
+      const fb = document.getElementById(`feedback-${factId}`);
+      if (!rule || !item || !fb) return;
+
+      const btns = item.querySelectorAll(`.choice-chip`);
+      btns.forEach((b) => {
+        b.classList.remove(`is-correct`, `is-wrong`);
+        const isFactBtn = b.textContent.trim().toLowerCase() === chosenType;
+        if (isFactBtn) {
+          b.classList.add(chosenType === rule.correct ? `is-correct` : `is-wrong`);
+        }
+      });
+
+      const isOk = chosenType === rule.correct;
+      fb.textContent = isOk ? rule.okMsg : rule.errMsg;
+      fb.classList.remove(`is-ok`, `is-err`);
+      fb.classList.add(isOk ? `is-ok` : `is-err`);
+    }
+
+    function updateRevisionCheck() {
+      const checks = [
+        document.getElementById(`rev-1`)?.checked || false,
+        document.getElementById(`rev-2`)?.checked || false,
+        document.getElementById(`rev-3`)?.checked || false,
+        document.getElementById(`rev-4`)?.checked || false
+      ];
+      APP_STATE.revisionChecks = checks;
+      renderRevisionBanner();
+      persistState();
+    }
+
+    function renderRevisionBanner() {
+      const banner = document.getElementById(`rev-status-banner`);
+      if (!banner) return;
+      const doneCount = APP_STATE.revisionChecks.filter(Boolean).length;
+      if (doneCount === 4) {
+        banner.textContent = `Status Draf: 4/4 kriteria terpenuhi! Karya siap dipresentasikan dan masuk Portofolio Mini.`;
+        banner.classList.add(`is-ready`);
+      } else {
+        banner.textContent = `Status Draf: ${doneCount}/4 kriteria terpenuhi. Simpan sejenak lalu periksa dengan mata baru.`;
+        banner.classList.remove(`is-ready`);
+      }
+    }
+
+    function updateAllCounters() {
+      const masteredCount = APP_STATE.masteredCards.length;
+      const cardsCounter = document.getElementById(`cards-counter-text`);
+      if (cardsCounter) {
+        cardsCounter.textContent = `${masteredCount} dari ${FLIP_CARDS_DATA.length} kartu ditandai dikuasai`;
+      }
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_DATA.forEach((q) => {
+        const ans = APP_STATE.quizAnswers[q.id];
+        if (ans) {
+          answeredCount += 1;
+          if (ans === q.correct) correctCount += 1;
+        }
+      });
+
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      if (scoreBadge) {
+        scoreBadge.textContent = `Skor Kuis: ${correctCount} / ${QUIZ_DATA.length} Benar`;
+      }
+
+      const globalText = document.getElementById(`global-progress-text`);
+      if (globalText) {
+        const totalDone = masteredCount + answeredCount;
+        const totalItems = FLIP_CARDS_DATA.length + QUIZ_DATA.length;
+        globalText.textContent = `Progres: ${totalDone}/${totalItems}`;
+      }
+    }
+
+    function updateTimelineScrollGlow() {
+      const container = document.getElementById(`timeline-container`);
+      const glowBar = document.getElementById(`timeline-glow-bar`);
+      if (!container || !glowBar) return;
+
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startOffset = vh * 0.72;
+      const totalDist = rect.height;
+      const traveled = startOffset - rect.top;
+      const pct = Math.max(0, Math.min(100, (traveled / Math.max(totalDist, 1)) * 100));
+      glowBar.style.height = `${pct.toFixed(1)}%`;
+
+      const steps = container.querySelectorAll(`.timeline-step`);
+      steps.forEach((step) => {
+        const sRect = step.getBoundingClientRect();
+        if (sRect.top < vh * 0.78) {
+          step.classList.add(`is-lit`);
+        } else {
+          step.classList.remove(`is-lit`);
+        }
+      });
+    }
+
+    function setupObserversAndScrollSpy() {
+      const reveals = document.querySelectorAll(`.reveal-item`);
+      if (`IntersectionObserver` in window) {
+        const revealObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach((el) => revealObs.observe(el));
+
+        const sections = [
+          document.getElementById(`pengenalan`),
+          document.getElementById(`kartu-3d`),
+          document.getElementById(`linimasa`),
+          document.getElementById(`uji-coba`)
+        ].filter(Boolean);
+
+        const navObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              document.querySelectorAll(`.nav-link`).forEach((lnk) => {
+                lnk.classList.toggle(`is-active`, lnk.getAttribute(`data-nav`) === id);
+              });
+            }
+          });
+        }, { rootMargin: `-25% 0px -60% 0px` });
+        sections.forEach((sec) => navObs.observe(sec));
+      } else {
+        reveals.forEach((el) => el.classList.add(`is-visible`));
+      }
+
+      document.querySelectorAll(`.nav-link`).forEach((lnk) => {
+        lnk.addEventListener(`click`, () => {
+          const list = document.getElementById(`nav-links-list`);
+          const btn = document.getElementById(`nav-toggle-btn`);
+          if (list && list.classList.contains(`is-mobile-open`)) {
+            list.classList.remove(`is-mobile-open`);
+            if (btn) btn.setAttribute(`aria-expanded`, `false`);
+          }
+        });
+      });
+
+      window.addEventListener(`scroll`, updateTimelineScrollGlow, { passive: true });
+      window.addEventListener(`resize`, updateTimelineScrollGlow, { passive: true });
+      updateTimelineScrollGlow();
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            masteredCards: APP_STATE.masteredCards,
+            quizAnswers: APP_STATE.quizAnswers,
+            quizExplained: APP_STATE.quizExplained,
+            factChecks: APP_STATE.factChecks,
+            revisionChecks: APP_STATE.revisionChecks,
+            activeFilter: APP_STATE.activeFilter
+          });
+        }
+      } catch (e) {
+        // Ignore persistence error in non-shim preview
+      }
+    }
+
+    async function restoreState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.masteredCards)) APP_STATE.masteredCards = saved.masteredCards;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) APP_STATE.quizAnswers = saved.quizAnswers;
+            if (saved.quizExplained && typeof saved.quizExplained === `object`) APP_STATE.quizExplained = saved.quizExplained;
+            if (saved.factChecks && typeof saved.factChecks === `object`) APP_STATE.factChecks = saved.factChecks;
+            if (Array.isArray(saved.revisionChecks) && saved.revisionChecks.length === 4) {
+              APP_STATE.revisionChecks = saved.revisionChecks;
+            }
+            if (typeof saved.activeFilter === `string`) APP_STATE.activeFilter = saved.activeFilter;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+    }
+
+    async function initPortal() {
+      await restoreState();
+      renderFlipCards();
+      renderQuizAccordion();
+
+      // Restore filter button highlight
+      const filterBtn = document.querySelector(`.filter-btn[data-filter="${APP_STATE.activeFilter}"]`);
+      if (filterBtn) {
+        document.querySelectorAll(`.filter-btn`).forEach((b) => b.classList.remove(`is-active`));
+        filterBtn.classList.add(`is-active`);
+      }
+
+      // Restore Fact checks UI
+      Object.keys(APP_STATE.factChecks).forEach((fid) => {
+        applyFactUi(fid, APP_STATE.factChecks[fid]);
+      });
+
+      // Restore Revision checkboxes UI
+      APP_STATE.revisionChecks.forEach((checked, idx) => {
+        const cb = document.getElementById(`rev-${idx + 1}`);
+        if (cb) cb.checked = Boolean(checked);
+      });
+      renderRevisionBanner();
+
+      updateAllCounters();
+      setupObserversAndScrollSpy();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initPortal);
+  </script>
+ </body>
+</html>
