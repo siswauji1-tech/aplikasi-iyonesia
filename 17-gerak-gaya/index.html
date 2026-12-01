@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petualangan Gerak &amp; Gaya — IPA Kelas VII</title>
+<style>
+:root{
+  --primary:#8b5cf6; --primary-2:#6366f1;
+  --accent:#f59e0b;
+  --success:#10b981; --danger:#f43f5e;
+  --text:#0f172a; --muted:#64748b;
+  --radius:22px;
+  --shadow-md:0 16px 40px rgba(0,0,0,.18);
+  --shadow-lg:0 28px 70px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;min-height:100%;}
+body{
+  font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+  color:var(--text);min-height:100vh;
+  background:linear-gradient(-45deg,#1e1b4b,#312e81,#4c1d95,#1e1b4b);
+  background-size:400% 400%;animation:bgShift 18s ease infinite;overflow-x:hidden;
+}
+@keyframes bgShift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+body::before,body::after{
+  content:'';position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;
+  pointer-events:none;z-index:0;
+}
+body::before{width:520px;height:520px;background:#8b5cf6;top:-220px;left:-220px;animation:float1 22s ease-in-out infinite;}
+body::after{width:620px;height:620px;background:#f59e0b;bottom:-320px;right:-320px;animation:float1 28s ease-in-out infinite reverse;}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(90px,-90px) scale(1.1);}}
+.hidden{display:none !important;}
+.app{position:relative;z-index:1;max-width:1920px;margin:0 auto;padding:14px 18px 36px;}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.10);backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:var(--radius);padding:10px 20px;margin-bottom:14px;
+  box-shadow:var(--shadow-md);
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-icon{font-size:1.8rem;filter:drop-shadow(0 4px 10px rgba(245,158,11,.5));}
+.brand-title{
+  font-size:1.25rem;font-weight:900;color:#fff;letter-spacing:-.02em;
+  background:linear-gradient(90deg,#fff,#fbbf24);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.brand-sub{font-size:.8rem;color:rgba(255,255,255,.7);font-weight:600;}
+.top-actions{display:flex;gap:8px;}
+.icon-btn{
+  width:52px;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.12);backdrop-filter:blur(12px);
+  font-size:1.3rem;cursor:pointer;color:#fff;transition:.15s;
+  display:flex;align-items:center;justify-content:center;
+}
+.icon-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-2px);}
+
+.screen{animation:fadeUp .4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+.setup-card{
+  background:rgba(255,255,255,.97);backdrop-filter:blur(24px);
+  border-radius:32px;padding:34px 40px;box-shadow:var(--shadow-lg);
+  max-width:1200px;margin:0 auto;
+}
+.setup-hero{text-align:center;margin-bottom:28px;}
+.setup-hero h1{
+  font-size:2.4rem;font-weight:900;letter-spacing:-.03em;margin:0 0 8px;
+  background:linear-gradient(135deg,#4c1d95,#6366f1,#f59e0b);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.setup-hero p{font-size:1rem;color:var(--muted);max-width:640px;margin:0 auto;line-height:1.5;}
+.row{margin:20px 0;}
+.row > label{
+  display:block;font-weight:800;margin-bottom:10px;
+  font-size:.95rem;color:#1e1b4b;text-transform:uppercase;letter-spacing:.05em;
+}
+.pills{display:flex;gap:10px;flex-wrap:wrap;}
+.pill{
+  min-height:54px;min-width:66px;padding:10px 22px;border-radius:16px;
+  border:2px solid #e2e8f0;background:#f8fafc;
+  font-size:1.05rem;font-weight:800;cursor:pointer;
+  font-family:inherit;color:#1e1b4b;transition:.18s;
+}
+.pill:hover{border-color:#a5b4fc;background:#eef2ff;}
+.pill.active{
+  background:linear-gradient(135deg,#8b5cf6,#6366f1);border-color:transparent;color:#fff;
+  box-shadow:0 8px 22px rgba(139,92,246,.4);
+}
+.sulit-info{font-size:.85rem;color:var(--muted);margin:8px 0 0;font-weight:600;}
+.player-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;}
+.pform{background:linear-gradient(135deg,#f8fafc,#eef2ff);border-radius:18px;padding:14px;border:2px solid #e2e8f0;}
+.pform-head{font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px;color:#4c1d95;font-size:.95rem;}
+.pform-head .num{width:30px;height:30px;border-radius:9px;background:#8b5cf6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+.inp{
+  width:100%;min-height:50px;padding:10px 14px;font-size:.98rem;font-family:inherit;
+  border:2px solid #e2e8f0;border-radius:12px;margin-bottom:8px;background:#fff;
+  color:var(--text);transition:.15s;
+}
+.inp:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.15);}
+.inp:last-child{margin-bottom:0;}
+.center{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.btn-primary{
+  min-height:60px;padding:14px 36px;font-size:1.1rem;font-weight:900;
+  font-family:inherit;border:none;border-radius:16px;cursor:pointer;color:#fff;
+  background:linear-gradient(135deg,#8b5cf6,#6366f1);
+  box-shadow:0 12px 30px rgba(99,102,241,.45);
+  transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(99,102,241,.55);}
+.btn-secondary{
+  min-height:56px;padding:12px 26px;font-size:1rem;font-weight:800;
+  font-family:inherit;border:2px solid #cbd5e1;border-radius:16px;
+  background:#fff;cursor:pointer;color:#1e1b4b;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-secondary:hover{border-color:#8b5cf6;background:#f5f3ff;transform:translateY(-2px);}
+
+/* SPLIT-SCREEN */
+.panels{display:grid;gap:12px;}
+.panels[data-n="1"]{grid-template-columns:1fr;max-width:1000px;margin:0 auto;}
+.panels[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));}
+.panels[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr));}
+.panels[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr));}
+@media(max-width:1000px){
+  .panels[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .panels[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:680px){
+  .panels[data-n="2"],.panels[data-n="3"],.panels[data-n="4"]{grid-template-columns:1fr;}
+}
+
+.panel{
+  background:rgba(255,255,255,.97);border-radius:22px;box-shadow:var(--shadow-md);
+  overflow:hidden;display:flex;flex-direction:column;
+  animation:panelIn .45s cubic-bezier(.22,.9,.3,1.2);
+  border:2px solid rgba(255,255,255,.6);min-height:0;
+}
+@keyframes panelIn{from{opacity:0;transform:translateY(20px) scale(.96);}to{opacity:1;transform:none;}}
+.panel-header{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:linear-gradient(135deg,#4c1d95,#6366f1);color:#fff;
+}
+.panel-avatar{
+  width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.2);
+  backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1rem;border:1px solid rgba(255,255,255,.35);flex-shrink:0;
+}
+.panel-info{flex:1;min-width:0;}
+.panel-name{font-weight:900;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.panel-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.85);}
+.panel-meta .p-streak{color:#fbbf24;}
+.panel-body{flex:1;padding:10px 12px;display:flex;flex-direction:column;min-height:0;}
+
+.state-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 8px;flex:1;}
+.state-emoji{font-size:3.4rem;margin-bottom:8px;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.state-title{font-size:1.2rem;font-weight:900;margin-bottom:6px;}
+.state-sub{font-size:.9rem;color:var(--muted);line-height:1.5;}
+.state-buttons{display:flex;flex-direction:column;gap:8px;margin-top:14px;width:100%;}
+.btn-revive{
+  min-height:48px;padding:10px 18px;font-size:.92rem;font-weight:900;
+  font-family:inherit;border:none;border-radius:12px;color:#fff;
+  background:linear-gradient(135deg,#10b981,#059669);
+  box-shadow:0 6px 16px rgba(16,185,129,.4);
+  cursor:pointer;transition:.15s;
+}
+.btn-revive:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(16,185,129,.5);}
+.btn-end{
+  min-height:42px;padding:8px 14px;font-size:.82rem;font-weight:800;
+  font-family:inherit;border:2px solid #cbd5e1;border-radius:12px;
+  background:#fff;color:#64748b;cursor:pointer;transition:.15s;
+}
+.btn-end:hover{border-color:#f43f5e;color:#f43f5e;}
+
+/* MAP VIEW */
+.map-view{display:flex;flex-direction:column;flex:1;gap:10px;min-height:0;}
+.map-header{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.map-title{font-size:1.05rem;font-weight:900;color:#1e1b4b;display:flex;align-items:center;gap:6px;}
+.map-sub{font-size:.78rem;color:var(--muted);font-weight:600;line-height:1.3;}
+.island-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex-shrink:0;}
+.panels[data-n="1"] .island-grid{grid-template-columns:repeat(6,1fr);gap:10px;}
+.island-card{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:8px 4px;border-radius:12px;border:2px solid #e2e8f0;
+  background:#f8fafc;cursor:pointer;transition:.18s;
+  font-family:inherit;gap:2px;min-height:72px;color:var(--text);
+}
+.island-card:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.1);}
+.island-card:disabled{cursor:not-allowed;opacity:.55;filter:grayscale(.7);}
+.island-card.completed{background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-color:#10b981;}
+.island-card.unlocked{background:linear-gradient(135deg,#eef2ff,#e0e7ff);border-color:#8b5cf6;}
+.island-card.unlocked:hover{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(139,92,246,.25);}
+.island-card.locked{background:#f1f5f9;border-color:#cbd5e1;}
+.island-card.current{box-shadow:0 0 0 3px rgba(245,158,11,.5);animation:currentPulse 2s ease-in-out infinite;}
+@keyframes currentPulse{0%,100%{box-shadow:0 0 0 3px rgba(245,158,11,.5);}50%{box-shadow:0 0 0 6px rgba(245,158,11,.3);}}
+.island-icon{font-size:1.5rem;line-height:1;}
+.island-num{font-size:.62rem;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.04em;margin-top:1px;}
+.island-label{font-size:.72rem;font-weight:800;color:#1e1b4b;text-align:center;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.panels[data-n="1"] .island-icon{font-size:2.2rem;}
+.panels[data-n="1"] .island-label{font-size:.85rem;}
+.panels[data-n="1"] .island-num{font-size:.7rem;}
+.panels[data-n="1"] .island-card{min-height:100px;padding:12px 6px;}
+.map-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:.7rem;color:var(--muted);font-weight:600;justify-content:center;padding:4px 0;}
+.map-legend span{white-space:nowrap;}
+.map-stats{background:linear-gradient(135deg,#fef3c7,#fde68a);border-left:4px solid #f59e0b;border-radius:10px;padding:8px 12px;font-size:.8rem;font-weight:700;color:#78350f;}
+.map-stats b{color:#b45309;}
+.map-actions{display:flex;gap:8px;margin-top:auto;padding-top:6px;}
+.map-actions > button{flex:1;}
+
+/* STORY VIEW */
+.story-view{display:flex;flex-direction:column;flex:1;gap:8px;min-height:0;}
+.story-top{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.btn-back{
+  min-height:36px;padding:6px 12px;font-size:.78rem;font-weight:800;
+  font-family:inherit;border:2px solid #cbd5e1;border-radius:10px;
+  background:#fff;color:#4c1d95;cursor:pointer;transition:.15s;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.btn-back:hover{background:#f5f3ff;border-color:#8b5cf6;}
+.story-badge{
+  background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;
+  padding:4px 10px;border-radius:8px;font-size:.68rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;margin-left:auto;
+}
+.story-progress-bar{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden;flex-shrink:0;}
+.story-progress-fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#f59e0b);border-radius:3px;transition:width .4s ease;}
+.story-visual{
+  height:80px;border-radius:14px;background:linear-gradient(135deg,#fef3c7,#fce7f3);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  border:1px solid #e2e8f0;flex-shrink:0;overflow:hidden;
+}
+.panels[data-n="1"] .story-visual{height:130px;gap:16px;}
+.story-visual .em{font-size:40px;display:inline-block;}
+.panels[data-n="1"] .story-visual .em{font-size:64px;}
+.story-title{font-size:.98rem;font-weight:900;color:#1e1b4b;flex-shrink:0;line-height:1.25;}
+.panels[data-n="1"] .story-title{font-size:1.3rem;}
+.story-dialogue{
+  display:flex;gap:8px;background:#f8fafc;border-radius:12px;padding:10px;
+  border:1px solid #e2e8f0;flex:1;min-height:0;overflow-y:auto;
+}
+.story-avatar{
+  font-size:1.4rem;flex-shrink:0;width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,#fef3c7,#fde68a);
+  display:flex;align-items:center;justify-content:center;border:2px solid #f59e0b;
+}
+.story-text{flex:1;min-width:0;}
+.story-speaker{font-size:.68rem;font-weight:800;color:#92400e;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+.story-text p{margin:0 0 5px;font-size:.82rem;line-height:1.5;color:#334155;}
+.story-text p:last-child{margin-bottom:0;}
+.panels[data-n="1"] .story-text p{font-size:.98rem;}
+.story-text b{color:#1e1b4b;}
+.story-poin{background:linear-gradient(135deg,#eff6ff,#eef2ff);border-left:4px solid #6366f1;border-radius:10px;padding:8px 12px;font-size:.78rem;line-height:1.45;color:#1e1b4b;flex-shrink:0;}
+.story-poin b{color:#4c1d95;}
+.story-nav{display:flex;gap:6px;flex-shrink:0;padding-top:2px;}
+.story-nav > button{flex:1;min-height:44px;font-size:.88rem;padding:8px 12px;}
+
+/* QUESTION VIEW */
+.question-view{display:flex;flex-direction:column;flex:1;gap:6px;min-height:0;}
+.q-progress{display:flex;align-items:center;justify-content:space-between;font-size:.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;flex-shrink:0;gap:6px;}
+.q-badge{background:#eef2ff;color:#4c1d95;padding:3px 8px;border-radius:6px;}
+.q-level{color:#8b5cf6;}
+.q-visual{
+  position:relative;height:72px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,#e0f2fe,#f5f3ff);
+  display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e2e8f0;
+  flex-shrink:0;
+}
+.panels[data-n="1"] .q-visual{height:150px;gap:16px;}
+.q-visual .em{font-size:36px;display:inline-block;}
+.panels[data-n="1"] .q-visual .em{font-size:60px;}
+.q-text{font-size:.92rem;font-weight:800;line-height:1.3;color:#1e1b4b;margin:2px 0;flex-shrink:0;}
+.panels[data-n="1"] .q-text{font-size:1.25rem;}
+.q-options{display:flex;flex-direction:column;gap:5px;}
+.opt{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:44px;
+  border:2px solid #e2e8f0;border-radius:11px;background:#fff;
+  font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;
+  color:var(--text);text-align:left;transition:.15s;
+}
+.panels[data-n="1"] .opt{font-size:1rem;min-height:58px;padding:10px 16px;gap:12px;}
+.opt:hover:not(:disabled){border-color:#a5b4fc;background:#f5f3ff;transform:translateY(-1px);}
+.opt:disabled{cursor:default;}
+.opt-correct{background:linear-gradient(135deg,#dcfce7,#bbf7d0) !important;border-color:#10b981 !important;color:#065f46;animation:popIn .35s cubic-bezier(.22,.9,.3,1.3);}
+.opt-wrong{background:linear-gradient(135deg,#fee2e2,#fecaca) !important;border-color:#f43f5e !important;color:#991b1b;animation:shake .4s;}
+.opt-hidden{opacity:.25;text-decoration:line-through;}
+@keyframes popIn{0%{transform:scale(.94);}60%{transform:scale(1.04);}100%{transform:scale(1);}}
+@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-6px);}40%,80%{transform:translateX(6px);}}
+.hint-box{background:linear-gradient(135deg,#fef3c7,#fde68a);border-left:4px solid #f59e0b;border-radius:9px;padding:7px 10px;font-size:.78rem;line-height:1.4;color:#78350f;animation:fadeUp .3s;}
+.feedback{padding:8px 10px;border-radius:9px;font-size:.78rem;line-height:1.4;animation:fadeUp .3s;}
+.feedback-ok{background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-left:4px solid #10b981;color:#065f46;}
+.feedback-no{background:linear-gradient(135deg,#fee2e2,#fecaca);border-left:4px solid #f43f5e;color:#991b1b;}
+.feedback-title{font-weight:900;font-size:.88rem;margin-bottom:2px;}
+.feedback-text{color:#334155;}
+.q-actions{display:flex;gap:6px;margin-top:auto;padding-top:4px;}
+.q-actions > button{flex:1;}
+.btn-hint{
+  min-height:44px;padding:8px 12px;font-size:.82rem;font-weight:800;
+  font-family:inherit;border:2px solid #f59e0b;border-radius:11px;
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#92400e;
+  cursor:pointer;transition:.15s;
+}
+.btn-hint:hover:not(:disabled){background:#fef3c7;transform:translateY(-1px);}
+.btn-hint:disabled{opacity:.45;cursor:not-allowed;}
+.btn-next{
+  min-height:46px;padding:8px 16px;font-size:.88rem;font-weight:900;
+  font-family:inherit;border:none;border-radius:11px;
+  background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;
+  cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(99,102,241,.4);
+}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(99,102,241,.5);}
+
+/* ANIMASI */
+.anim-apung{animation:floatEmoji 3s ease-in-out infinite;}
+@keyframes floatEmoji{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.anim-bola{animation:rollBola 2.4s ease-in-out infinite alternate;}
+@keyframes rollBola{from{transform:translateX(-55px) rotate(0deg);}to{transform:translateX(55px) rotate(720deg);}}
+.panels[data-n="1"] .anim-bola{animation:rollBola1 2.4s ease-in-out infinite alternate;}
+@keyframes rollBola1{from{transform:translateX(-110px) rotate(0deg);}to{transform:translateX(110px) rotate(720deg);}}
+.ayun-arm{position:relative;width:4px;height:50px;background:#94a3b8;border-radius:3px;transform-origin:top center;animation:ayun 1.9s ease-in-out infinite alternate;top:-8px;}
+.panels[data-n="1"] .ayun-arm{height:80px;}
+.ayun-arm::after{content:"🔴";position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:26px;}
+.panels[data-n="1"] .ayun-arm::after{font-size:38px;bottom:-32px;}
+@keyframes ayun{from{transform:rotate(-28deg);}to{transform:rotate(28deg);}}
+.lingkaran{width:60px;height:60px;border:3px dashed #8b5cf6;border-radius:50%;animation:putar 3s linear infinite;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.panels[data-n="1"] .lingkaran{width:90px;height:90px;font-size:40px;}
+@keyframes putar{to{transform:rotate(360deg);}}
+.anim-tarik{animation:tarik 2.2s ease-in-out infinite;}
+@keyframes tarik{0%,100%{transform:translateX(0);}50%{transform:translateX(-22px) rotate(-8deg);}}
+.anim-getar{animation:getar .55s ease-in-out infinite;}
+@keyframes getar{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.anim-roket{animation:terbang 2.2s ease-in-out infinite;}
+@keyframes terbang{0%{transform:translateY(20px) rotate(-10deg);}60%{transform:translateY(-20px) rotate(-10deg);}100%{transform:translateY(20px) rotate(-10deg);}}
+.anim-mobil{animation:rollBola 3s ease-in-out infinite alternate;}
+.grafik{width:130px;height:65px;}
+.panels[data-n="1"] .grafik{width:280px;height:140px;}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;background:rgba(10,10,30,.72);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  z-index:100;animation:fadeUp .25s ease;overflow-y:auto;
+}
+.modal-card{
+  background:rgba(255,255,255,.99);border-radius:26px;padding:30px 34px;
+  max-width:960px;width:100%;max-height:92vh;overflow-y:auto;
+  box-shadow:var(--shadow-lg);animation:panelIn .4s cubic-bezier(.22,.9,.3,1.2);
+}
+.modal-card h2{
+  font-size:1.6rem;font-weight:900;letter-spacing:-.02em;margin:0 0 12px;
+  background:linear-gradient(135deg,#4c1d95,#8b5cf6);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.modal-card h3{font-size:1.05rem;font-weight:900;margin:18px 0 8px;color:#1e1b4b;}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;justify-content:center;}
+
+.table-wrap{overflow-x:auto;margin:14px 0;border-radius:14px;border:1px solid #e2e8f0;}
+.tabel{width:100%;border-collapse:collapse;font-size:.92rem;min-width:540px;}
+.tabel th{background:linear-gradient(135deg,#4c1d95,#6366f1);color:#fff;padding:11px 13px;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;}
+.tabel td{padding:11px 13px;border-bottom:1px solid #f1f5f9;}
+.tabel tr:nth-child(even) td{background:#f8fafc;}
+.hasil-list{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.hasil-row{
+  display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;
+  background:linear-gradient(135deg,#f8fafc,#eef2ff);border-radius:14px;padding:12px 16px;
+  border:1px solid #e2e8f0;
+}
+.hasil-row .medal{font-size:1.8rem;text-align:center;}
+.hasil-nama{font-weight:800;font-size:.98rem;}
+.hasil-nama .kecil{font-size:.78rem;color:var(--muted);font-weight:600;margin-top:2px;}
+.hasil-skor{
+  font-size:1.3rem;font-weight:900;
+  background:linear-gradient(135deg,#8b5cf6,#6366f1);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.kecil{font-size:.82rem;color:var(--muted);line-height:1.5;}
+
+/* ==== FITUR BARU: Google Sheets Sync ==== */
+.setup-step{
+  background:linear-gradient(135deg,#f8fafc,#eef2ff);
+  border-left:4px solid #6366f1;border-radius:12px;
+  padding:10px 14px;margin:8px 0;font-size:.85rem;line-height:1.55;
+  color:#334155;
+}
+.setup-step b{color:#1e1b4b;}
+.setup-step a{color:#6366f1;font-weight:800;}
+.code-wrap{position:relative;margin-top:10px;}
+.code-block{
+  background:#0f172a;color:#e2e8f0;border-radius:12px;
+  padding:14px 16px;padding-top:46px;
+  font-family:'Courier New',Consolas,monospace;font-size:.72rem;line-height:1.55;
+  overflow-x:auto;max-height:280px;overflow-y:auto;white-space:pre;
+}
+.code-copy{
+  position:absolute;top:8px;right:8px;
+  padding:6px 12px;font-size:.75rem;font-weight:800;
+  background:#8b5cf6;color:#fff;border:none;border-radius:8px;
+  cursor:pointer;transition:.15s;z-index:2;
+}
+.code-copy:hover{background:#7c3aed;transform:translateY(-1px);}
+.conn-badge{
+  display:inline-block;padding:4px 12px;border-radius:8px;
+  font-size:.78rem;font-weight:800;margin-left:8px;vertical-align:middle;
+}
+.conn-ok{background:#dcfce7;color:#065f46;}
+.conn-off{background:#fee2e2;color:#991b1b;}
+.online-row{
+  display:grid;grid-template-columns:44px 1fr 90px 110px;
+  gap:8px;padding:10px 12px;border-bottom:1px solid #f1f5f9;font-size:.88rem;
+  align-items:center;
+}
+.online-row:nth-child(even){background:#f8fafc;}
+.online-rank{font-weight:900;color:#8b5cf6;text-align:center;font-size:1rem;}
+.online-date{font-size:.72rem;color:#94a3b8;text-align:right;}
+.loading-box{padding:30px;text-align:center;color:var(--muted);}
+.error-box{
+  padding:16px;background:#fee2e2;border-left:4px solid #f43f5e;
+  border-radius:10px;color:#991b1b;font-size:.88rem;line-height:1.5;
+}
+
+@media(max-width:700px){
+  .setup-card{padding:22px 18px;}
+  .setup-hero h1{font-size:1.8rem;}
+  .modal-card{padding:22px 18px;}
+  .online-row{grid-template-columns:32px 1fr 70px;font-size:.8rem;}
+  .online-date{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar hidden" id="topbar">
+    <div class="brand">
+      <span class="brand-icon">🏝️</span>
+      <div>
+        <div class="brand-title">Petualangan Gerak &amp; Gaya</div>
+        <div class="brand-sub">IPA Kelas VII · 6 Pulau Teka-teki</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSound" title="Suara">🔊</button>
+      <button class="icon-btn" id="btnGuru" title="Panel Guru">👩‍🏫</button>
+    </div>
+  </header>
+
+  <section id="screenSetup" class="screen">
+    <div class="setup-card">
+      <div class="setup-hero">
+        <h1>🏝️ Petualangan Gerak &amp; Gaya</h1>
+        <p>Jelajahi <b>6 pulau teka-teki</b> bersama Kak Nara. Pilih pulau yang sudah terbuka di <b>peta perjalanan</b> — progresmu tersimpan otomatis. Kumpulkan poin, jaga 3 nyawa, dan jadilah penjelajah IPA terbaik!</p>
+      </div>
+      <div class="row">
+        <label>👥 Jumlah Pemain</label>
+        <div class="pills" id="pillPemain">
+          <button class="pill active" data-n="1">1</button>
+          <button class="pill" data-n="2">2</button>
+          <button class="pill" data-n="3">3</button>
+          <button class="pill" data-n="4">4</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>🎚️ Tingkat Kesulitan</label>
+        <div class="pills" id="pillSulit">
+          <button class="pill active" data-d="mudah">🙂 Mudah</button>
+          <button class="pill" data-d="sedang">😐 Sedang</button>
+          <button class="pill" data-d="sulit">😤 Sulit</button>
+        </div>
+        <p class="sulit-info" id="sulitInfo">Mudah: kotak “Ingat” selalu tampil + petunjuk gratis.</p>
+      </div>
+      <div class="row">
+        <label>📝 Data Pemain</label>
+        <div class="player-grid" id="playerForms"></div>
+      </div>
+      <div class="center" style="margin-top:26px;">
+        <button class="btn-primary" id="btnMulai">🚀 Mulai Petualangan</button>
+        <button class="btn-secondary" id="btnPapan">🏆 Papan Peringkat</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenGame" class="screen hidden">
+    <div class="panels" id="panels"></div>
+  </section>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-card" id="modalCard"></div></div>
+
+<script>
+/* ============================================================================
+   BAGIAN 1 — DATA LEVEL & SCENE CERITA
+   ============================================================================ */
+const LEVELS = [
+  {
+    nama: "Pulau Gerak", sub: "Jenis Gerak & Jenis Gaya",
+    scenes: [
+      { title:"Selamat Datang di Pulau Gerak", speaker:"Kak Nara", visual:"island",
+        story:`<p>Perahumu merapat di dermaga kayu. Seorang perempuan ramah bertopi jerami menyambutmu dengan senyum lebar.</p>
+          <p><i>"Hai, penjelajah! Namaku <b>Kak Nara</b>, penjaga Pulau Gerak. Di pulau ini kamu akan melihat banyak benda bergerak — ada yang lurus, berputar, dan bolak-balik. Tapi sebelum itu, kamu harus tahu dulu: apa itu gerak, dan apa itu gaya?"</i></p>`,
+        poin:`<b>Gerak</b> = perubahan posisi benda terhadap titik acuan. <b>Gaya</b> = dorongan atau tarikan.` },
+      { title:"Bola Merah Menggelinding", speaker:"Kak Nara", visual:"bola",
+        story:`<p>Kak Nara mengambil bola merah dari keranjang. <i>"Ayo perhatikan!"</i></p>
+          <p>Ia meletakkan bola di jalan tanah, lalu mendorongnya pelan. Bola menggelinding lurus ke depan — tidak berbelok, tidak berputar di tempat.</p>
+          <p><i>"Lintasan bola ini seperti garis lurus. Benda yang bergerak seperti ini disebut mengalami <b>gerak lurus</b>."</i></p>`,
+        poin:`<b>Gerak lurus</b> = benda bergerak mengikuti lintasan garis lurus.` },
+      { title:"Bandul Jam Tua", speaker:"Kak Nara", visual:"bandul",
+        story:`<p>Di dinding pondok, ada jam tua yang berdetak. Bandulnya berayun ke kiri... lalu ke kanan... ke kiri lagi... teratur.</p>
+          <p><i>"Ini disebut gerak <b>bolak-balik</b> atau <b>getaran</b>. Benda bergerak melewati titik seimbang, lalu kembali, berkali-kali. Contoh lainnya: senar gitar yang dipetik, atau pegas yang ditarik."</i></p>`,
+        poin:`<b>Gerak bolak-balik (getaran)</b> = gerak melewati titik seimbang, bolak-balik secara teratur.` },
+      { title:"Roda yang Berputar", speaker:"Kak Nara", visual:"lingkaran",
+        story:`<p>Kak Nara menunjuk sepeda di halaman. Roda sepeda berputar mengelilingi porosnya.</p>
+          <p><i>"Roda ini bergerak <b>melingkar</b>. Lintasannya berupa lingkaran penuh. Ada banyak contoh lain: bumi mengelilingi matahari, atau kipas angin yang berputar."</i></p>`,
+        poin:`<b>Gerak melingkar</b> = gerak mengelilingi suatu titik pusat dengan lintasan berbentuk lingkaran.` },
+      { title:"Magnet Ajaib", speaker:"Kak Nara", visual:"magnet",
+        story:`<p>Kak Nara mengeluarkan magnet dan sebuah paku. Ia mendekatkan magnet ke paku dari jarak 3 cm.</p>
+          <p>Paku bergetar... lalu <b>TARIK!</b> Paku menempel ke magnet.</p>
+          <p><i>"Lihat, paku tertarik tanpa magnet menyentuhnya. Ini <b>gaya tak sentuh</b>. Contoh lain: gravitasi bumi yang menarik kita ke bawah, dan gaya listrik."</i></p>`,
+        poin:`<b>Gaya tak sentuh</b> = gaya yang bekerja tanpa kontak langsung (magnet, gravitasi).` },
+      { title:"Rem Sepeda", speaker:"Kak Nara", visual:"sepeda",
+        story:`<p>Kak Nara mengayuh sepeda, lalu menekan rem. Karet rem menekan pelek roda. Sepeda melambat, lalu berhenti.</p>
+          <p><i>"Karet dan besi bergesekan. Gesekan inilah yang memperlambat sepeda. Ini contoh <b>gaya sentuh</b>. Gaya otot saat kita mendorong juga gaya sentuh, karena harus ada kontak."</i></p>`,
+        poin:`<b>Gaya sentuh</b> = gaya yang butuh kontak langsung (otot, gesek).` }
+    ],
+    soal: [
+      { visual:"bola", tanya:"Rani menggelindingkan bola lurus ke depan. Gerak bola itu termasuk…",
+        opsi:["Gerak melingkar","Gerak lurus","Gerak bolak-balik","Gerak berputar di tempat"], benar:1,
+        bahas:"Bola berpindah mengikuti garis lurus, jadi geraknya disebut gerak lurus.",
+        hint:"Perhatikan bentuk lintasan bola: lurus atau melengkung?" },
+      { visual:"bandul", tanya:"Bandul jam dinding berayun ke kiri dan ke kanan secara teratur. Gerak itu disebut…",
+        opsi:["Gerak lurus","Gerak melingkar","Gerak bolak-balik (getaran)","Gerak jatuh bebas"], benar:2,
+        bahas:"Benda yang bergerak bolak-balik melewati titik seimbang disebut getaran (gerak bolak-balik).",
+        hint:"Benda itu kembali ke posisi semula berkali-kali." },
+      { visual:"magnet", tanya:"Magnet menarik paku dari jarak 3 cm tanpa menyentuhnya. Gaya magnet termasuk…",
+        opsi:["Gaya sentuh","Gaya tak sentuh","Gaya gesek","Gaya otot"], benar:1,
+        bahas:"Gaya tak sentuh bekerja tanpa kontak langsung. Contohnya gaya magnet dan gravitasi.",
+        hint:"Apakah magnet perlu menyentuh paku agar paku tertarik?" },
+      { visual:"sepeda", tanya:"Saat karet rem menekan pelek sepeda, sepeda menjadi lambat. Gaya yang bekerja adalah…",
+        opsi:["Gaya magnet","Gaya gravitasi","Gaya gesek","Gaya listrik"], benar:2,
+        bahas:"Gaya gesek muncul ketika dua permukaan saling bersentuhan dan menghambat gerak. Rem memakai gaya gesek.",
+        hint:"Dua permukaan saling bergesekan dan menahan gerak." }
+    ]
+  },
+  {
+    nama: "Pulau Jarak", sub: "Jarak, Perpindahan, Kelajuan, Kecepatan",
+    scenes: [
+      { title:"Pulau Jarak", speaker:"Kak Nara", visual:"island",
+        story:`<p>Kapal membawamu ke Pulau Jarak. Kak Nara sudah menunggu di dermaga.</p>
+          <p><i>"Hari ini kita belajar tentang <b>jarak</b> dan <b>perpindahan</b>. Banyak murid tertukar dua hal ini, padahal artinya sangat berbeda. Siap?"</i></p>`,
+        poin:`Jarak dan perpindahan itu berbeda! Mari kita buktikan dengan jalan-jalan.` },
+      { title:"Jalan Berbelok", speaker:"Kak Nara", visual:"jalan",
+        story:`<p>Kak Nara mengajakmu berjalan mengelilingi pulau. <i>"Kita berjalan <b>3 meter ke timur</b>, lalu berbelok <b>4 meter ke utara</b>."</i></p>
+          <p>Setelah sampai, ia bertanya: <i>"Berapa jarak yang kita tempuh? Berapa perpindahan kita?"</i></p>
+          <p><b>Jarak</b> = total langkah = 3 + 4 = <b>7 meter</b>.</p>
+          <p><b>Perpindahan</b> = jarak dari titik awal ke titik akhir. Karena membentuk segitiga siku-siku, perpindahannya = √(3² + 4²) = √25 = <b>5 meter</b>.</p>`,
+        poin:`<b>Jarak</b> = total lintasan. <b>Perpindahan</b> = posisi akhir − posisi awal (beserta arah).` },
+      { title:"Pulang Pergi", speaker:"Kak Nara", visual:"jalan",
+        story:`<p>Kak Nara bercerita tentang Andi. <i>"Andi berjalan <b>4 meter ke timur</b>, lalu berbalik <b>4 meter ke barat</b>, sampai kembali ke titik awal. Coba tebak: berapa jaraknya? Berapa perpindahannya?"</i></p>
+          <p><b>Jarak</b> = 4 + 4 = <b>8 meter</b>.</p>
+          <p><b>Perpindahan</b> = <b>0 meter</b>, karena posisi akhir sama dengan posisi awal.</p>
+          <p><i>"Lihat, perpindahan bisa nol walaupun kita sudah berjalan jauh!"</i></p>`,
+        poin:`Perpindahan bisa <b>nol</b> walaupun jarak tidak nol. Jarak tidak pernah negatif.` },
+      { title:"Kelajuan vs Kecepatan", speaker:"Kak Nara", visual:"sepeda",
+        story:`<p><i>"Budi bersepeda menempuh <b>120 meter dalam 20 detik</b>. Kelajuan = jarak ÷ waktu = 120 ÷ 20 = <b>6 m/s</b>."</i></p>
+          <p><i>"Tapi kalau Budi bersepeda <b>90 meter ke utara</b> dalam 15 detik, itu namanya <b>kecepatan</b>: 90 ÷ 15 = 6 m/s <b>ke utara</b>. Ada arahnya!"</i></p>`,
+        poin:`<b>Kelajuan</b> = jarak ÷ waktu (tanpa arah). <b>Kecepatan</b> = perpindahan ÷ waktu (dengan arah).` }
+    ],
+    soal: [
+      { visual:"jalan", tanya:"Andi berjalan 4 m ke timur, lalu berbalik 4 m ke barat sampai kembali ke titik awal. Jarak dan perpindahannya adalah…",
+        opsi:["Jarak 8 m, perpindahan 8 m","Jarak 8 m, perpindahan 0 m","Jarak 0 m, perpindahan 8 m","Jarak 4 m, perpindahan 4 m"], benar:1,
+        bahas:"Jarak menjumlah semua langkah: 4 + 4 = 8 m. Perpindahan hanya melihat posisi akhir: kembali ke awal, jadi 0 m.",
+        hint:"Jarak menghitung semua langkah. Perpindahan hanya melihat posisi awal dan akhir." },
+      { visual:"mobil", tanya:"Perbedaan kelajuan dan kecepatan yang paling tepat adalah…",
+        opsi:["Kelajuan punya arah, kecepatan tidak","Kecepatan punya arah, kelajuan tidak","Keduanya sama saja","Kelajuan selalu lebih besar"], benar:1,
+        bahas:"Kelajuan adalah besaran skalar (tanpa arah). Kecepatan adalah besaran vektor (punya arah).",
+        hint:"Ingat kata kunci “arah”." },
+      { visual:"sepeda", tanya:"Budi bersepeda menempuh jarak 120 m dalam 20 sekon. Kelajuan Budi adalah…",
+        opsi:["4 m/s","6 m/s","8 m/s","2,4 m/s"], benar:1,
+        bahas:"Kelajuan = jarak ÷ waktu = 120 m ÷ 20 s = 6 m/s.",
+        hint:"Bagi jarak dengan waktu." },
+      { visual:"mobil", tanya:"Mobil bergerak 90 m ke utara dalam 15 sekon. Kecepatan mobil adalah…",
+        opsi:["6 m/s ke utara","1350 m/s ke utara","0,17 m/s ke utara","6 m/s ke selatan"], benar:0,
+        bahas:"Kecepatan = perpindahan ÷ waktu = 90 m ÷ 15 s = 6 m/s, arahnya ke utara.",
+        hint:"Hasil bagi 90 dan 15, lalu sertakan arahnya." }
+    ]
+  },
+  {
+    nama: "Pulau Grafik", sub: "Percepatan, GLB, GLBB, Grafik",
+    scenes: [
+      { title:"Pulau Grafik", speaker:"Kak Nara", visual:"island",
+        story:`<p>Di tengah Pulau Grafik berdiri menara jam raksasa. Kak Nara menyambutmu.</p>
+          <p><i>"Hari ini kita belajar membaca gerak melalui <b>grafik</b>. Ada grafik jarak–waktu, ada juga grafik kecepatan–waktu. Ayo kita mulai!"</i></p>`,
+        poin:`Grafik membantu kita memahami gerak tanpa harus melihat langsung.` },
+      { title:"Motor yang Melaju", speaker:"Kak Nara", visual:"mobil",
+        story:`<p>Kak Nara menyalakan motor. Mula-mula diam, lalu dalam <b>6 detik</b> kecepatannya menjadi <b>12 m/s</b>.</p>
+          <p><i>"Berapa percepatannya? Percepatan = (12 − 0) ÷ 6 = <b>2 m/s²</b>. Artinya kecepatan bertambah <b>2 m/s setiap detik</b>."</i></p>`,
+        poin:`<b>Percepatan</b> = (v akhir − v awal) ÷ waktu. Satuannya m/s².` },
+      { title:"GLB — Gerak Lurus Beraturan", speaker:"Kak Nara", visual:"grafikNaik",
+        story:`<p>Kak Nara menunjukkan sebuah grafik. <i>"Kalau grafik jarak–waktu berupa garis lurus miring, artinya benda bergerak dengan <b>kecepatan tetap</b>. Namanya <b>GLB: Gerak Lurus Beraturan</b>. Contohnya: mobil di jalan tol yang melaju konstan."</i></p>
+          <p><i>"Pada GLB, percepatannya <b>nol</b>. Grafik kecepatan–waktu-nya berupa garis datar."</i></p>`,
+        poin:`<b>GLB</b> = kecepatan tetap, percepatan nol. Grafik jarak–waktu: garis lurus miring.` },
+      { title:"GLBB — Gerak Lurus Berubah Beraturan", speaker:"Kak Nara", visual:"grafikLengkung",
+        story:`<p><i>"Sekarang lihat grafik ini. Garisnya <b>melengkung ke atas</b>. Artinya kecepatannya berubah — makin lama makin cepat. Ini namanya <b>GLBB: Gerak Lurus Berubah Beraturan</b>."</i></p>
+          <p><i>"Pada GLBB, percepatannya <b>tetap</b> (tidak nol). Bisa dipercepat (makin cepat) atau diperlambat (makin lambat)."</i></p>`,
+        poin:`<b>GLBB</b> = kecepatan berubah secara teratur, percepatan tetap.` },
+      { title:"Membaca Grafik", speaker:"Kak Nara", visual:"grafikDatar",
+        story:`<p>Kak Nara memberi tiga contoh grafik.</p>
+          <p><i>"Grafik jarak–waktu <b>garis datar</b>? Berarti benda <b>diam</b>. Grafik kecepatan–waktu <b>garis datar</b>? Berarti kecepatannya <b>tetap</b>, percepatannya nol."</i></p>
+          <p><i>"Selalu perhatikan jenis grafiknya sebelum membaca!"</i></p>`,
+        poin:`Perhatikan jenis grafik: <b>jarak–waktu</b> atau <b>kecepatan–waktu</b>.` }
+    ],
+    soal: [
+      { visual:"mobil", tanya:"Sepeda motor mula-mula diam, lalu bergerak dengan kecepatan 12 m/s dalam 6 sekon. Percepatannya adalah…",
+        opsi:["2 m/s²","6 m/s²","72 m/s²","0,5 m/s²"], benar:0,
+        bahas:"a = (12 − 0) ÷ 6 = 2 m/s². Artinya kecepatan bertambah 2 m/s setiap sekon.",
+        hint:"a = (kecepatan akhir − kecepatan awal) ÷ waktu." },
+      { visual:"grafikDatar", tanya:"Grafik jarak–waktu berupa garis datar (horizontal). Artinya benda…",
+        opsi:["bergerak makin cepat","diam (tidak berpindah)","bergerak bolak-balik","bergerak makin lambat"], benar:1,
+        bahas:"Pada grafik jarak–waktu, garis datar berarti jarak tidak bertambah. Jadi benda diam.",
+        hint:"Jarak tidak berubah walaupun waktu terus bertambah." },
+      { visual:"grafikNaik", tanya:"Grafik jarak–waktu berupa garis lurus miring ke atas. Artinya benda bergerak…",
+        opsi:["dengan kecepatan tetap (GLB)","dengan percepatan makin besar","semakin lambat","tidak bergerak"], benar:0,
+        bahas:"Garis lurus pada grafik jarak–waktu berarti jarak bertambah dengan laju tetap, yaitu GLB (kecepatan tetap).",
+        hint:"Kemiringan garis tetap = pertambahan jarak per sekon tetap." },
+      { visual:"grafikV", tanya:"Grafik kecepatan–waktu berupa garis datar. Artinya…",
+        opsi:["benda diam","kecepatan tetap, percepatan nol","percepatan makin besar","benda berbalik arah"], benar:1,
+        bahas:"Kecepatan yang tidak berubah berarti percepatannya nol (a = 0). Benda bergerak lurus beraturan.",
+        hint:"Kalau kecepatan tidak berubah, berapa percepatannya?" }
+    ]
+  },
+  {
+    nama: "Pulau Newton", sub: "Hukum Newton I, II, dan III",
+    scenes: [
+      { title:"Pulau Newton", speaker:"Kak Nara", visual:"island",
+        story:`<p>Kak Nara membawamu ke pulau yang ada patung apel raksasa.</p>
+          <p><i>"Ini Pulau Newton, dinamai dari <b>Sir Isaac Newton</b>, ilmuwan yang menemukan tiga hukum gerak. Ketiga hukum ini menjelaskan hampir semua gerak di sekitar kita!"</i></p>`,
+        poin:`Newton menemukan tiga hukum dasar gerak yang masih dipakai hingga kini.` },
+      { title:"Newton I — Kelembaman", speaker:"Kak Nara", visual:"mobil",
+        story:`<p>Kak Nara menaikkan mobil mainan. Di belakangnya ada boneka penumpang. Mobil melaju, lalu tiba-tiba mengerem. <b>Boneka terlempar ke depan!</b></p>
+          <p><i>"Lihat, boneka cenderung terus bergerak maju. Ini disebut <b>kelembaman</b> — Hukum I Newton."</i></p>
+          <p><i>"Benda yang diam cenderung tetap diam. Benda yang bergerak cenderung tetap bergerak. Itulah mengapa kita butuh sabuk pengaman!"</i></p>`,
+        poin:`<b>Hukum I Newton (Kelembaman):</b> benda mempertahankan keadaannya.` },
+      { title:"Newton II — F = m × a", speaker:"Kak Nara", visual:"kotak",
+        story:`<p>Kak Nara mendorong kotak bermassa <b>4 kg</b> dengan gaya <b>20 N</b>. Kotak melesat!</p>
+          <p><i>"Berapa percepatannya? a = F ÷ m = 20 ÷ 4 = <b>5 m/s²</b>."</i></p>
+          <p><i>"Semakin besar gaya, semakin besar percepatan. Semakin besar massa, semakin kecil percepatan. Ini <b>Hukum II Newton</b>."</i></p>`,
+        poin:`<b>Hukum II Newton:</b> F = m × a.` },
+      { title:"Newton III — Aksi-Reaksi", speaker:"Kak Nara", visual:"roket",
+        story:`<p>Kak Nara menyalakan roket mainan. Gas menyembur ke bawah, roket meluncur ke atas!</p>
+          <p><i>"Setiap aksi menimbulkan reaksi yang <b>sama besar</b>, <b>berlawanan arah</b>. Gas didorong ke bawah, roket terdorong ke atas. Ini <b>Hukum III Newton</b>."</i></p>
+          <p><i>"Contoh lain: saat kamu mendorong dinding, dinding mendorongmu kembali."</i></p>`,
+        poin:`<b>Hukum III Newton:</b> aksi = reaksi, sama besar, berlawanan arah.` }
+    ],
+    soal: [
+      { visual:"mobil", tanya:"Saat mobil mengerem mendadak, penumpang terdorong ke depan. Peristiwa ini sesuai dengan…",
+        opsi:["Hukum Newton I (kelembaman)","Hukum Newton II","Hukum Newton III","Hukum Archimedes"], benar:0,
+        bahas:"Tubuh penumpang cenderung mempertahankan gerak ke depan. Sifat ini disebut kelembaman (Hukum Newton I).",
+        hint:"Benda cenderung mempertahankan keadaan geraknya." },
+      { visual:"kotak", tanya:"Balok bermassa 4 kg didorong dengan gaya 20 N pada lantai tanpa gesekan. Percepatan balok adalah…",
+        opsi:["0,2 m/s²","5 m/s²","24 m/s²","80 m/s²"], benar:1,
+        bahas:"F = m × a, maka a = F ÷ m = 20 N ÷ 4 kg = 5 m/s².",
+        hint:"Gunakan a = F ÷ m." },
+      { visual:"roket", tanya:"Roket menyemburkan gas panas ke bawah, dan gas itu mendorong roket ke atas. Ini contoh…",
+        opsi:["Hukum Newton I","Hukum Newton II","Hukum Newton III (aksi–reaksi)","Gaya gesek"], benar:2,
+        bahas:"Aksi: gas didorong ke bawah. Reaksi: roket terdorong ke atas. Ini Hukum Newton III.",
+        hint:"Ada pasangan aksi dan reaksi." },
+      { visual:"kotak", tanya:"Hukum Newton I juga sering disebut sebagai hukum…",
+        opsi:["kekekalan energi","kelembaman (inersia)","aksi–reaksi","gravitasi"], benar:1,
+        bahas:"Hukum Newton I disebut juga hukum kelembaman (inersia), karena benda malas mengubah keadaannya.",
+        hint:"Kata kuncinya: benda “malas” berubah keadaan." }
+    ]
+  },
+  {
+    nama: "Pulau Gaya", sub: "Resultan Gaya",
+    scenes: [
+      { title:"Pulau Gaya", speaker:"Kak Nara", visual:"island",
+        story:`<p>Kak Nara menyambutmu di pulau yang penuh peti besar.</p>
+          <p><i>"Hari ini kita belajar tentang <b>resultan gaya</b> — gabungan dari beberapa gaya yang bekerja pada benda. Bisa searah, bisa berlawanan arah."</i></p>`,
+        poin:`<b>Resultan gaya</b> = gabungan semua gaya yang bekerja pada benda.` },
+      { title:"Gaya Searah", speaker:"Kak Nara", visual:"kotak",
+        story:`<p>Kamu dan Kak Nara mendorong peti ke kanan, masing-masing <b>40 N</b> dan <b>60 N</b>. Peti meluncur cepat!</p>
+          <p><i>"Kalau gaya searah, tinggal dijumlahkan. Resultan = 40 + 60 = <b>100 N ke kanan</b>."</i></p>`,
+        poin:`<b>Gaya searah:</b> resultan = jumlah gaya.` },
+      { title:"Gaya Berlawanan", speaker:"Kak Nara", visual:"kotak",
+        story:`<p>Kali ini, peti didorong <b>80 N ke kanan</b>, tapi ada angin kencang <b>30 N ke kiri</b>.</p>
+          <p><i>"Gaya berlawanan dikurangkan. Resultan = 80 − 30 = <b>50 N ke kanan</b>. Arah mengikuti gaya yang lebih besar."</i></p>`,
+        poin:`<b>Gaya berlawanan:</b> resultan = selisih gaya, arah mengikuti gaya yang lebih besar.` },
+      { title:"Resultan Nol", speaker:"Kak Nara", visual:"kotak",
+        story:`<p>Dua anak mendorong peti <b>50 N ke kanan</b>, dua anak lain mendorong <b>50 N ke kiri</b>. Peti tidak bergerak!</p>
+          <p><i>"Resultan = 50 − 50 = <b>0</b>. Namanya gaya seimbang. Benda tetap diam, atau tetap bergerak lurus beraturan."</i></p>`,
+        poin:`<b>Resultan nol:</b> benda diam atau bergerak lurus beraturan (GLB).` },
+      { title:"Contoh Campuran", speaker:"Kak Nara", visual:"kotak",
+        story:`<p>Tiga gaya bekerja pada kotak: <b>12 N ke kanan</b>, <b>5 N ke kiri</b>, dan <b>3 N ke kiri</b>.</p>
+          <p><i>"Jumlahkan dulu yang searah. Ke kiri = 5 + 3 = 8 N. Resultan = 12 − 8 = <b>4 N ke kanan</b>."</i></p>`,
+        poin:`Jumlahkan gaya searah dulu, lalu kurangkan yang berlawanan.` }
+    ],
+    soal: [
+      { visual:"kotak", tanya:"Dua anak mendorong meja ke arah yang sama dengan gaya 10 N dan 15 N. Resultan gayanya adalah…",
+        opsi:["5 N","25 N","150 N","0 N"], benar:1,
+        bahas:"Gaya searah dijumlahkan: 10 N + 15 N = 25 N, arahnya sama dengan kedua gaya.",
+        hint:"Kalau arahnya sama, gayanya dijumlahkan." },
+      { visual:"kotak", tanya:"Gaya 20 N ke kanan dan 8 N ke kiri bekerja pada sebuah kotak. Resultan gayanya adalah…",
+        opsi:["28 N ke kanan","12 N ke kanan","12 N ke kiri","0 N"], benar:1,
+        bahas:"Gaya berlawanan dikurangkan: 20 − 8 = 12 N, arahnya mengikuti gaya yang lebih besar yaitu ke kanan.",
+        hint:"Kurangkan gaya yang berlawanan arah, arah ikut gaya terbesar." },
+      { visual:"kotak", tanya:"Dua gaya sama besar bekerja berlawanan arah pada benda yang sedang diam. Benda akan…",
+        opsi:["bergerak makin cepat","tetap diam karena resultan gaya nol","bergerak melingkar","berubah massa"], benar:1,
+        bahas:"Resultan gaya nol membuat benda tetap diam (atau tetap bergerak lurus beraturan jika sudah bergerak).",
+        hint:"Berapa hasil pengurangan dua gaya yang sama besar?" },
+      { visual:"kotak", tanya:"Sebuah kotak didorong 30 N ke kanan dan ditahan 30 N ke kiri. Resultan gayanya adalah…",
+        opsi:["60 N","30 N","0 N","15 N"], benar:2,
+        bahas:"30 N − 30 N = 0 N. Gaya-gayanya seimbang, jadi resultan gaya nol.",
+        hint:"Gaya sama besar dan berlawanan arah akan saling menghilangkan." },
+      { visual:"kotak", tanya:"Tiga gaya bekerja pada kotak: 12 N ke kanan, 5 N ke kiri, dan 3 N ke kiri. Resultan gayanya adalah…",
+        opsi:["4 N ke kanan","20 N ke kanan","10 N ke kiri","4 N ke kiri"], benar:0,
+        bahas:"Jumlah gaya ke kiri = 5 + 3 = 8 N. Resultan = 12 − 8 = 4 N ke kanan.",
+        hint:"Jumlahkan dulu gaya yang searah, lalu kurangkan yang berlawanan." }
+    ]
+  },
+  {
+    nama: "Pulau Teknologi", sub: "Penerapan Gerak & Gaya dalam Teknologi",
+    scenes: [
+      { title:"Pulau Teknologi", speaker:"Kak Nara", visual:"island",
+        story:`<p>Pulau terakhir! Di sini berdiri kota kecil yang penuh teknologi. Kak Nara tersenyum.</p>
+          <p><i>"Kita sudah belajar gerak dan gaya. Sekarang saatnya melihat bagaimana keduanya dipakai dalam teknologi sehari-hari."</i></p>`,
+        poin:`Teknologi memanfaatkan gerak dan gaya.` },
+      { title:"Sabuk Pengaman", speaker:"Kak Nara", visual:"mobil",
+        story:`<p>Kak Nara membawamu ke bengkel. <i>"Coba perhatikan sabuk pengaman di mobil. Saat mobil mengerem mendadak, tubuhmu cenderung terus bergerak maju karena <b>kelembaman</b>. Sabuk pengaman menahan tubuhmu agar tidak terlempar."</i></p>
+          <p><i>"Jadi, sabuk pengaman adalah penerapan <b>Hukum I Newton</b>."</i></p>`,
+        poin:`Sabuk pengaman = penerapan Hukum I Newton.` },
+      { title:"Rem dan Gaya Gesek", speaker:"Kak Nara", visual:"sepeda",
+        story:`<p>Mekanik sedang memperbaiki rem. <i>"Karet rem menekan pelek, menimbulkan <b>gesekan</b> besar. Tanpa gesekan, kendaraan tidak bisa berhenti. Gaya gesek juga membuat sepatu kita mencengkeram lantai."</i></p>`,
+        poin:`Rem = penerapan gaya gesek.` },
+      { title:"Roket Luar Angkasa", speaker:"Kak Nara", visual:"roket",
+        story:`<p>Di layar TV, roket diluncurkan. Gas panas menyembur ke bawah, roket meluncur ke atas.</p>
+          <p><i>"Ini <b>Hukum III Newton</b>, aksi–reaksi. Gas didorong ke bawah, roket terdorong ke atas."</i></p>`,
+        poin:`Roket = penerapan Hukum III Newton.` },
+      { title:"Truk vs Mobil", speaker:"Kak Nara", visual:"truk",
+        story:`<p>Di jalan, truk besar dan mobil kecil melaju. <i>"Kalau diberi gaya yang sama, mana yang lebih cepat?"</i></p>
+          <p><i>"Menurut <b>Hukum II</b>, a = F ÷ m. Massa mobil lebih kecil, jadi percepatannya lebih besar. <b>Mobil lebih cepat!</b>"</i></p>`,
+        poin:`Hukum II Newton: percepatan berbanding terbalik dengan massa.` }
+    ],
+    soal: [
+      { visual:"mobil", tanya:"Sabuk pengaman pada mobil melindungi penumpang saat mobil mengerem mendadak. Alasan yang paling tepat adalah…",
+        opsi:["Mengurangi gaya gravitasi bumi","Menahan tubuh agar tidak terus bergerak maju karena kelembaman","Menambah percepatan mobil","Menghilangkan gaya gesek pada ban"], benar:1,
+        bahas:"Tubuh cenderung terus bergerak maju saat mobil berhenti (Hukum Newton I). Sabuk pengaman menahan tubuh agar aman.",
+        hint:"Ingat Hukum Newton I tentang kelembaman." },
+      { visual:"sepeda", tanya:"Rem sepeda bekerja dengan menekan karet ke pelek roda. Gaya yang memperlambat sepeda adalah…",
+        opsi:["gaya magnet","gaya gesek","gaya gravitasi","gaya listrik"], benar:1,
+        bahas:"Karet rem dan pelek saling bergesekan. Gaya gesek inilah yang memperlambat dan menghentikan sepeda.",
+        hint:"Dua permukaan saling bersentuhan dan menahan gerak." },
+      { visual:"roket", tanya:"Roket dapat meluncur ke atas karena gas panas menyembur ke bawah. Hukum yang menjelaskan peristiwa ini adalah…",
+        opsi:["Hukum Newton I","Hukum Newton II","Hukum Newton III","Hukum Archimedes"], benar:2,
+        bahas:"Aksi: gas didorong ke bawah. Reaksi: roket terdorong ke atas dengan gaya yang sama besar. Ini Hukum Newton III.",
+        hint:"Cari pasangan aksi dan reaksi." },
+      { visual:"sepatu", tanya:"Sepatu bola diberi pul (karet) di bagian bawah. Tujuannya agar…",
+        opsi:["gaya gesek bertambah sehingga tidak mudah tergelincir","gaya gravitasi berkurang","gaya magnet bertambah","massa pemain berkurang"], benar:0,
+        bahas:"Permukaan karet memperbesar gaya gesek dengan lapangan, sehingga pemain tidak mudah tergelincir.",
+        hint:"Permukaan kasar/karet membuat gesekan makin besar." },
+      { visual:"truk", tanya:"Truk bermassa 2000 kg dan mobil bermassa 1000 kg diberi gaya dorong yang sama besar. Pernyataan yang benar adalah…",
+        opsi:["Truk lebih cepat karena lebih berat","Mobil lebih cepat karena massanya lebih kecil (a = F ÷ m)","Keduanya bergerak sama cepat","Truk tidak bergerak sama sekali"], benar:1,
+        bahas:"Menurut Hukum Newton II, a = F ÷ m. Dengan gaya sama, massa lebih kecil menghasilkan percepatan lebih besar.",
+        hint:"Gunakan F = m × a. Massa lebih kecil, percepatan lebih besar." }
+    ]
+  }
+];
+
+/* ============================================================================
+   BAGIAN 2 — VISUAL
+   ============================================================================ */
+const SVG_AXIS = `
+  <line x1="20" y1="55" x2="130" y2="55" stroke="#334155" stroke-width="1.2"/>
+  <line x1="20" y1="55" x2="20" y2="8" stroke="#334155" stroke-width="1.2"/>
+  <polygon points="130,55 125,52 125,58" fill="#334155"/>
+  <polygon points="20,8 17,13 23,13" fill="#334155"/>`;
+const VIS = {
+  island:'<span class="em anim-apung">🏝️</span>',
+  bola:'<span class="em anim-bola">⚽</span>',
+  jalan:'<span class="em anim-bola">🚶</span>',
+  bandul:'<div class="ayun-arm"></div>',
+  lingkaran:'<div class="lingkaran">⭕</div>',
+  magnet:'<span class="em">🧲</span><span class="em anim-tarik">📎</span>',
+  sepeda:'<span class="em anim-getar">🚲</span><span class="em">💨</span>',
+  mobil:'<span class="em anim-mobil">🚗</span>',
+  kotak:'<span class="em">📦</span><span class="em anim-tarik">👉</span>',
+  roket:'<span class="em anim-roket">🚀</span>',
+  sepatu:'<span class="em">👟</span><span class="em anim-getar">⚽</span>',
+  truk:'<span class="em">🚚</span><span class="em">🚗</span>',
+  grafikDatar:`<svg class="grafik" viewBox="0 0 140 70">${SVG_AXIS}
+      <polyline points="24,40 126,40" stroke="#2563eb" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="60" y="68" font-size="8" fill="#334155">waktu</text>
+      <text x="2" y="14" font-size="8" fill="#334155">jarak</text></svg>`,
+  grafikNaik:`<svg class="grafik" viewBox="0 0 140 70">${SVG_AXIS}
+      <polyline points="24,50 126,12" stroke="#2563eb" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="60" y="68" font-size="8" fill="#334155">waktu</text>
+      <text x="2" y="14" font-size="8" fill="#334155">jarak</text></svg>`,
+  grafikLengkung:`<svg class="grafik" viewBox="0 0 140 70">${SVG_AXIS}
+      <path d="M 24 50 Q 70 46 126 12" stroke="#8b5cf6" stroke-width="3" fill="none"/>
+      <text x="60" y="68" font-size="8" fill="#334155">waktu</text>
+      <text x="2" y="14" font-size="8" fill="#334155">jarak</text></svg>`,
+  grafikV:`<svg class="grafik" viewBox="0 0 140 70">${SVG_AXIS}
+      <polyline points="24,30 126,30" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="60" y="68" font-size="8" fill="#334155">waktu</text>
+      <text x="2" y="14" font-size="8" fill="#334155">v</text></svg>`
+};
+
+/* ============================================================================
+   BAGIAN 3 — SUARA
+   ============================================================================ */
+let audioCtx = null, muted = false;
+function initAudio(){
+  if(!audioCtx){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) audioCtx = new AC();
+    }catch(e){ audioCtx = null; }
+  }
+  if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+function tone(freq, delay, dur, type, vol){
+  if(muted || !audioCtx) return;
+  const t0 = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq, t0);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.linearRampToValueAtTime(vol || 0.16, t0 + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.start(t0); osc.stop(t0 + dur + 0.03);
+}
+const SFX = {
+  correct(){ [660,880,1320].forEach((f,i)=>tone(f,i*0.09,0.18,"sine",0.15)); },
+  wrong(){ tone(220,0,0.22,"sawtooth",0.12); tone(150,0.16,0.3,"sawtooth",0.12); },
+  levelup(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*0.12,0.24,"triangle",0.15)); },
+  revive(){ [523,659,880,1047,1319].forEach((f,i)=>tone(f,i*0.09,0.22,"sine",0.16)); },
+  gameover(){ [440,370,294,196].forEach((f,i)=>tone(f,i*0.19,0.34,"sine",0.15)); },
+  click(){ tone(760,0,0.05,"square",0.05); }
+};
+
+/* ============================================================================
+   BAGIAN 4 — KONFIGURASI & STATE
+   ============================================================================ */
+const KEY_LB = "ipa_gerakgaya_leaderboard";
+const KEY_LOG = "ipa_gerakgaya_log";
+const KEY_PROGRESS = "ipa_gerakgaya_progress";
+const KEY_SHEETS_URL = "ipa_gerakgaya_sheets_url";
+
+/* Kata sandi guru — jangan ditampilkan di UI.
+   Ganti nilai di bawah jika ingin sandi berbeda. */
+const TEACHER_PASSWORD = "guru123";
+
+const state = { numPlayers:1, difficulty:"mudah", players:[], gameStarted:false };
+
+class Player {
+  constructor(id, nama, kelas){
+    this.id=id; this.nama=nama; this.kelas=kelas;
+    this.score=0; this.lives=3; this.streak=0;
+    this.alive=true; this.done=false;
+    this.benar=0; this.salah=0;
+    this.maxUnlocked = 0;
+    this.completed = [false,false,false,false,false,false];
+    this.finishedThisSession = [false,false,false,false,false,false];
+    this.viewState="map";
+    this.currentLevel=0;
+    this.storyScene=0;
+    this.soalIndex=0;
+    this.answered=false; this.selectedOption=-1;
+    this.hintUsed=0; this.hiddenOption=-1; this.questionStart=0;
+  }
+  get level(){ return LEVELS[this.currentLevel]; }
+  get soal(){ return this.level.soal[this.soalIndex]; }
+  get scene(){ return this.level.scenes[this.storyScene]; }
+  get finished(){
+    if(this.done) return true;
+    if(!this.alive && state.numPlayers === 1) return true;
+    return false;
+  }
+  get currentIsland(){
+    for(let i=0; i<LEVELS.length; i++) if(!this.completed[i]) return i;
+    return -1;
+  }
+}
+
+/* ============================================================================
+   BAGIAN 5 — UTILITAS
+   ============================================================================ */
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function bacaLS(k,fb){ try{ return JSON.parse(localStorage.getItem(k)||JSON.stringify(fb)); }catch(e){ return fb; } }
+function tulisLS(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ console.warn(e); return false; } }
+function unduhBerkas(nama,isi,mime){
+  const blob=new Blob([isi],{type:mime}), url=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url; a.download=nama;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function keCSV(baris){ return baris.map(r=>r.map(v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`).join(",")).join("\n"); }
+function shortLevelName(lv){ return lv.nama.replace(/^Pulau\s+/i, "").split("(")[0].trim(); }
+function playerKey(p){ return (p.nama+"|"+p.kelas).toLowerCase().trim(); }
+function loadProgress(p){
+  const all = bacaLS(KEY_PROGRESS, {});
+  const saved = all[playerKey(p)];
+  if(saved && typeof saved.maxUnlocked === "number" && Array.isArray(saved.completed)){
+    p.maxUnlocked = Math.min(5, Math.max(0, saved.maxUnlocked));
+    p.completed = saved.completed.slice(0,6).map(x=>!!x);
+    while(p.completed.length < 6) p.completed.push(false);
+    return true;
+  }
+  return false;
+}
+function saveProgress(p){
+  const all = bacaLS(KEY_PROGRESS, {});
+  all[playerKey(p)] = { maxUnlocked:p.maxUnlocked, completed:p.completed };
+  tulisLS(KEY_PROGRESS, all);
+}
+
+/* ============================================================================
+   BAGIAN 6 — GOOGLE SHEETS SYNC
+   ============================================================================
+   Alur:
+   - Guru membuka Google Sheet baru.
+   - Extensions > Apps Script, paste kode di bawah.
+   - Deploy sebagai Web App (akses: "Anyone").
+   - Salin URL Web App, tempel di Panel Guru.
+   - Setiap pemain selesai/akhiri sesi, skor otomatis terkirim ke Sheets.
+   ============================================================================ */
+const APPS_SCRIPT_CODE = [
+'// ==== Google Apps Script untuk Petualangan Gerak & Gaya ====',
+'// Tempel kode ini di Extensions > Apps Script pada Google Sheet Anda.',
+'// Lalu Deploy > New deployment > Web App > Anyone.',
+'',
+'const SHEET_NAME = "Skor";',
+'const HEADERS = ["Waktu", "Nama", "Kelas", "Skor", "Pulau Selesai", "Kesulitan", "Benar", "Salah"];',
+'',
+'function getSheet_() {',
+'  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+'  let sheet = ss.getSheetByName(SHEET_NAME);',
+'  if (!sheet) sheet = ss.insertSheet(SHEET_NAME);',
+'  if (sheet.getLastRow() === 0) {',
+'    sheet.appendRow(HEADERS);',
+'    sheet.getRange(1, 1, 1, HEADERS.length)',
+'         .setFontWeight("bold")',
+'         .setBackground("#e0e7ff");',
+'    sheet.setFrozenRows(1);',
+'  }',
+'  return sheet;',
+'}',
+'',
+'function doPost(e) {',
+'  try {',
+'    const sheet = getSheet_();',
+'    const d = JSON.parse(e.postData.contents);',
+'    sheet.appendRow([',
+'      new Date(),',
+'      String(d.nama || ""),',
+'      String(d.kelas || ""),',
+'      Number(d.skor) || 0,',
+'      Number(d.pulauSelesai) || 0,',
+'      String(d.kesulitan || ""),',
+'      Number(d.benar) || 0,',
+'      Number(d.salah) || 0',
+'    ]);',
+'    return ContentService',
+'      .createTextOutput(JSON.stringify({ ok: true }))',
+'      .setMimeType(ContentService.MimeType.JSON);',
+'  } catch (err) {',
+'    return ContentService',
+'      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))',
+'      .setMimeType(ContentService.MimeType.JSON);',
+'  }',
+'}',
+'',
+'function doGet(e) {',
+'  try {',
+'    const sheet = getSheet_();',
+'    const values = sheet.getDataRange().getValues();',
+'    if (values.length <= 1) {',
+'      return ContentService',
+'        .createTextOutput(JSON.stringify([]))',
+'        .setMimeType(ContentService.MimeType.JSON);',
+'    }',
+'    const headers = values[0];',
+'    const rows = values.slice(1).map(function (r) {',
+'      const obj = {};',
+'      for (let i = 0; i < headers.length; i++) {',
+'        obj[headers[i]] = r[i] instanceof Date ? r[i].toISOString() : r[i];',
+'      }',
+'      return obj;',
+'    });',
+'    return ContentService',
+'      .createTextOutput(JSON.stringify(rows))',
+'      .setMimeType(ContentService.MimeType.JSON);',
+'  } catch (err) {',
+'    return ContentService',
+'      .createTextOutput(JSON.stringify({ error: String(err) }))',
+'      .setMimeType(ContentService.MimeType.JSON);',
+'  }',
+'}'
+].join("\n");
+
+function getSheetsUrl(){
+  try { return localStorage.getItem(KEY_SHEETS_URL) || ""; }
+  catch(e){ return ""; }
+}
+function setSheetsUrl(url){
+  try {
+    if(url) localStorage.setItem(KEY_SHEETS_URL, url);
+    else localStorage.removeItem(KEY_SHEETS_URL);
+    return true;
+  } catch(e){ return false; }
+}
+
+/* Kirim satu baris skor pemain ke Google Sheets (jika URL sudah diatur) */
+function kirimSkorKeSheets(p){
+  const url = getSheetsUrl();
+  if(!url) return;
+  const payload = {
+    nama: p.nama,
+    kelas: p.kelas,
+    skor: p.score,
+    pulauSelesai: p.completed.filter(x=>x).length,
+    kesulitan: state.difficulty,
+    benar: p.benar,
+    salah: p.salah
+  };
+  try {
+    /* mode:no-cors diperlukan untuk Apps Script Web App karena redirect.
+       text/plain menghindari CORS preflight. Body tetap JSON. */
+    fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).catch(err => console.warn("[Sheets] gagal kirim:", err));
+  } catch(e){ console.warn("[Sheets]", e); }
+}
+
+/* Wrapper: dipanggil ketika pemain benar-benar selesai (done) */
+function notifyPlayerFinished(p){ kirimSkorKeSheets(p); }
+
+/* ============================================================================
+   BAGIAN 7 — MODAL
+   ============================================================================ */
+function openModal(html, after){
+  $("modalCard").innerHTML = html;
+  $("modal").classList.remove("hidden");
+  const tutup = $("mClose");
+  if(tutup) tutup.onclick = closeModal;
+  if(typeof after === "function") after();
+}
+function closeModal(){ $("modal").classList.add("hidden"); }
+
+/* ============================================================================
+   BAGIAN 8 — SETUP
+   ============================================================================ */
+function renderPlayerForms(){
+  const c = $("playerForms"); c.innerHTML = "";
+  for(let i=0; i<state.numPlayers; i++){
+    const d=document.createElement("div"); d.className="pform";
+    d.innerHTML=`<div class="pform-head"><span class="num">${i+1}</span> Pemain ${i+1}</div>
+      <input class="inp" id="nama${i}" type="text" maxlength="24" placeholder="Nama lengkap">
+      <input class="inp" id="kelas${i}" type="text" maxlength="12" placeholder="Kelas (contoh: VII A)">`;
+    c.appendChild(d);
+  }
+}
+function pilihJumlahPemain(n){
+  state.numPlayers = n;
+  [...$("pillPemain").children].forEach(b=>b.classList.toggle("active",+b.dataset.n===n));
+  renderPlayerForms(); SFX.click();
+}
+function pilihKesulitan(d){
+  state.difficulty = d;
+  [...$("pillSulit").children].forEach(b=>b.classList.toggle("active",b.dataset.d===d));
+  const info = {
+    mudah:"Mudah: kotak “Ingat” selalu tampil + petunjuk gratis.",
+    sedang:"Sedang: petunjuk tersedia, tetapi memotong 20 poin.",
+    sulit:"Sulit: tanpa petunjuk, tetapi poin dasar paling besar (160)."
+  };
+  $("sulitInfo").textContent = info[d]; SFX.click();
+}
+
+/* ============================================================================
+   BAGIAN 9 — MULAI PERMAINAN
+   ============================================================================ */
+function mulaiPermainan(){
+  initAudio();
+  const ps=[];
+  for(let i=0; i<state.numPlayers; i++){
+    const nama = ($("nama"+i).value||"").trim() || ("Pemain "+(i+1));
+    const kelas = ($("kelas"+i).value||"").trim() || "-";
+    const p = new Player(i, nama, kelas);
+    loadProgress(p);
+    ps.push(p);
+  }
+  state.players = ps; state.gameStarted = true;
+  $("screenSetup").classList.add("hidden");
+  $("topbar").classList.remove("hidden");
+  $("screenGame").classList.remove("hidden");
+  const container = $("panels");
+  container.dataset.n = String(state.numPlayers);
+  container.innerHTML = "";
+  ps.forEach(p => container.appendChild(buatPanel(p)));
+  ps.forEach(p => refreshPanel(p));
+}
+
+function buatPanel(p){
+  const el = document.createElement("div");
+  el.className = "panel"; el.id = "panel-"+p.id;
+  el.innerHTML = `
+    <div class="panel-header">
+      <div class="panel-avatar">${p.id+1}</div>
+      <div class="panel-info">
+        <div class="panel-name">${esc(p.nama)}</div>
+        <div class="panel-meta">
+          <span class="p-kelas">${esc(p.kelas)}</span>
+          <span class="p-score">⭐ 0</span>
+          <span class="p-lives">❤️❤️❤️</span>
+          <span class="p-streak"></span>
+        </div>
+      </div>
+    </div>
+    <div class="panel-body"></div>`;
+  return el;
+}
+function updatePanelHeader(p){
+  const el = $("panel-"+p.id); if(!el) return;
+  el.querySelector(".p-score").textContent = "⭐ " + p.score;
+  el.querySelector(".p-lives").innerHTML = "❤️".repeat(p.lives) + "🖤".repeat(Math.max(0,3-p.lives));
+  el.querySelector(".p-streak").textContent = p.streak>=2 ? "🔥"+p.streak : "";
+}
+function updatePanelBody(p){
+  const el = $("panel-"+p.id); if(!el) return;
+  el.querySelector(".panel-body").innerHTML = renderPanelBody(p);
+}
+function refreshPanel(p){ updatePanelHeader(p); updatePanelBody(p); }
+
+/* ============================================================================
+   BAGIAN 10 — RENDER PANEL
+   ============================================================================ */
+function renderPanelBody(p){
+  if(p.done){
+    return `<div class="state-screen">
+      <div class="state-emoji">🎉</div>
+      <div class="state-title">Petualangan Selesai!</div>
+      <div class="state-sub">Skor akhir: <b>${p.score}</b></div>
+      <div class="state-sub" style="margin-top:4px;">✅ ${p.benar} benar · ❌ ${p.salah} salah</div>
+      <div class="state-sub" style="margin-top:6px;">🏝️ ${p.completed.filter(x=>x).length}/6 pulau</div>
+    </div>`;
+  }
+  if(!p.alive){
+    if(state.numPlayers === 1){
+      return `<div class="state-screen">
+        <div class="state-emoji">💀</div>
+        <div class="state-title">Nyawa Habis</div>
+        <div class="state-sub">Skor akhir: <b>${p.score}</b></div>
+        <div class="state-sub" style="margin-top:6px;">Jangan menyerah — coba lagi ya!</div>
+      </div>`;
+    }
+    return `<div class="state-screen">
+      <div class="state-emoji">💀</div>
+      <div class="state-title">Nyawa Habis!</div>
+      <div class="state-sub">Skor sementara: <b>${p.score}</b></div>
+      <div class="state-sub" style="margin-top:4px;">Skor & progresmu tetap tersimpan.</div>
+      <div class="state-buttons">
+        <button class="btn-revive" onclick="revivePlayer(${p.id})">🔄 Coba Lagi (3 Nyawa)</button>
+        <button class="btn-end" onclick="akhiriSesi(${p.id})">🏁 Akhiri Sesi</button>
+      </div>
+    </div>`;
+  }
+  if(p.viewState === "story") return renderStoryView(p);
+  if(p.viewState === "question") return renderQuestionView(p);
+  return renderMapView(p);
+}
+
+/* ============================================================================
+   BAGIAN 11 — MAP VIEW
+   ============================================================================ */
+function renderMapView(p){
+  const cur = p.currentIsland;
+  const islands = LEVELS.map((lv, i) => {
+    const isCompleted = p.completed[i];
+    const isUnlocked = i <= p.maxUnlocked;
+    const isCurrent = (i === cur);
+    let cls = "island-card ";
+    let icon, disabled = "";
+    if(isCompleted){ cls += "completed"; icon = "✓"; }
+    else if(isUnlocked){ cls += "unlocked"; icon = "🌴"; if(isCurrent) cls += " current"; }
+    else { cls += "locked"; icon = "🔒"; disabled = "disabled"; }
+    return `<button class="${cls}" ${disabled} onclick="startLevel(${p.id}, ${i})">
+      <div class="island-icon">${icon}</div>
+      <div class="island-num">Pulau ${i+1}</div>
+      <div class="island-label">${esc(shortLevelName(lv))}</div>
+    </button>`;
+  }).join("");
+
+  const savedAny = p.maxUnlocked > 0 || p.completed.some(x=>x);
+  const totalDone = p.completed.filter(x=>x).length;
+  const statHTML = savedAny
+    ? `<div class="map-stats">📍 Progres tersimpan: <b>${totalDone}/6 pulau</b> selesai${cur >= 0 ? ` · Lanjut di <b>Pulau ${cur+1}</b>` : " · Semua pulau telah dijelajahi!"}</div>`
+    : "";
+
+  return `
+    <div class="map-view">
+      <div class="map-header"><div class="map-title">🗺️ Peta Petualangan</div></div>
+      <div class="map-sub">Klik pulau yang <b>sudah terbuka</b> untuk mulai belajar. Pulau baru terbuka setelah pulau sebelumnya selesai.</div>
+      ${statHTML}
+      <div class="island-grid">${islands}</div>
+      <div class="map-legend"><span>✓ Selesai</span><span>🌴 Terbuka</span><span>🔒 Terkunci</span></div>
+      <div class="map-actions">
+        <button class="btn-secondary" style="min-height:44px;font-size:.82rem;padding:8px 12px;" onclick="akhiriSesi(${p.id})">🏁 Akhiri Sesi</button>
+      </div>
+    </div>`;
+}
+
+function startLevel(pid, levelIdx){
+  const p = state.players[pid];
+  if(!p || !p.alive || p.done) return;
+  if(levelIdx > p.maxUnlocked) return;
+  p.currentLevel = levelIdx;
+  p.storyScene = 0;
+  p.soalIndex = 0;
+  p.answered = false; p.selectedOption = -1;
+  p.hintUsed = 0; p.hiddenOption = -1;
+  p.viewState = "story";
+  p.questionStart = Date.now();
+  SFX.click();
+  refreshPanel(p);
+}
+
+/* ============================================================================
+   BAGIAN 12 — STORY VIEW
+   ============================================================================ */
+function renderStoryView(p){
+  const lv = p.level;
+  const sc = p.scene;
+  const total = lv.scenes.length;
+  const isLast = p.storyScene === total - 1;
+  const isFirst = p.storyScene === 0;
+  const pct = ((p.storyScene + 1) / total) * 100;
+  return `
+    <div class="story-view">
+      <div class="story-top">
+        <button class="btn-back" onclick="kembaliKePeta(${p.id})">← Peta</button>
+        <span class="story-badge">Pulau ${p.currentLevel+1} · Bab ${p.storyScene+1}/${total}</span>
+      </div>
+      <div class="story-progress-bar"><div class="story-progress-fill" style="width:${pct}%"></div></div>
+      <div class="story-visual">${VIS[sc.visual] || VIS.bola}</div>
+      <h3 class="story-title">${esc(sc.title)}</h3>
+      <div class="story-dialogue">
+        <div class="story-avatar">🧭</div>
+        <div class="story-text">
+          <div class="story-speaker">${esc(sc.speaker||"Kak Nara")}</div>
+          ${sc.story}
+        </div>
+      </div>
+      <div class="story-poin">💡 <b>Poin Penting:</b> ${sc.poin}</div>
+      <div class="story-nav">
+        ${!isFirst ? `<button class="btn-secondary" onclick="prevScene(${p.id})">← Sebelumnya</button>` : `<div></div>`}
+        ${isLast
+          ? `<button class="btn-primary" style="min-height:44px;font-size:.88rem;padding:8px 12px;" onclick="startQuestions(${p.id})">🚀 Mulai Soal</button>`
+          : `<button class="btn-next" onclick="nextScene(${p.id})">Selanjutnya →</button>`}
+      </div>
+    </div>`;
+}
+function nextScene(pid){
+  const p = state.players[pid]; if(!p) return;
+  if(p.storyScene < p.level.scenes.length - 1){ p.storyScene++; SFX.click(); refreshPanel(p); }
+}
+function prevScene(pid){
+  const p = state.players[pid]; if(!p) return;
+  if(p.storyScene > 0){ p.storyScene--; SFX.click(); refreshPanel(p); }
+}
+function startQuestions(pid){
+  const p = state.players[pid]; if(!p) return;
+  p.viewState = "question";
+  p.answered = false; p.selectedOption = -1;
+  p.hintUsed = 0; p.hiddenOption = -1;
+  p.questionStart = Date.now();
+  SFX.click();
+  refreshPanel(p);
+}
+function kembaliKePeta(pid){
+  const p = state.players[pid]; if(!p) return;
+  p.viewState = "map";
+  p.answered = false; p.selectedOption = -1;
+  p.hintUsed = 0; p.hiddenOption = -1;
+  SFX.click();
+  refreshPanel(p);
+}
+
+/* ============================================================================
+   BAGIAN 13 — QUESTION VIEW
+   ============================================================================ */
+function renderQuestionView(p){
+  const lv = p.level;
+  const soal = lv.soal[p.soalIndex];
+  const answered = p.answered;
+  const benar = answered && p.selectedOption === soal.benar;
+
+  let opts = "";
+  soal.opsi.forEach((opt,i) => {
+    let cls = "opt", dis = answered;
+    if(answered){
+      if(i === soal.benar) cls += " opt-correct";
+      else if(i === p.selectedOption) cls += " opt-wrong";
+      else if(i === p.hiddenOption) cls += " opt-hidden";
+    } else if(i === p.hiddenOption){
+      cls += " opt-hidden"; dis = true;
+    }
+    opts += `<button class="${cls}" ${dis?"disabled":""} onclick="answerQuestion(${p.id},${i})">${"ABCD"[i]}. ${esc(opt)}</button>`;
+  });
+
+  let hintHTML = "";
+  if(p.hintUsed > 0 && !answered){
+    hintHTML = `<div class="hint-box">💡 <b>Petunjuk:</b> ${esc(soal.hint)}</div>`;
+  }
+  let fbHTML = "";
+  if(answered){
+    fbHTML = `<div class="feedback ${benar?"feedback-ok":"feedback-no"}">
+      <div class="feedback-title">${benar?"✅ Benar!":"❌ Belum tepat"}</div>
+      <div class="feedback-text">${esc(soal.bahas)}</div>
+      ${!benar?`<div class="feedback-text" style="margin-top:4px;"><b>Jawaban benar:</b> ${esc(soal.opsi[soal.benar])}</div>`:""}
+    </div>`;
+  }
+
+  const hintDis = p.hintUsed > 0 || state.difficulty === "sulit";
+  const hintLbl = state.difficulty === "sedang" ? "💡 Petunjuk (−20)" : "💡 Petunjuk";
+  const actionBtn = answered
+    ? `<button class="btn-next" onclick="nextQuestion(${p.id})">Lanjut ➡️</button>`
+    : `<button class="btn-hint" ${hintDis?"disabled":""} onclick="useHint(${p.id})">${hintLbl}</button>
+       <button class="btn-next" disabled style="opacity:.45;">Pilih jawaban</button>`;
+
+  return `
+    <div class="question-view">
+      <div class="q-progress">
+        <button class="btn-back" onclick="kembaliKePeta(${p.id})">← Peta</button>
+        <span class="q-badge">Soal ${p.soalIndex+1} / ${lv.soal.length}</span>
+        <span class="q-level">Lv ${p.currentLevel+1}</span>
+      </div>
+      <div class="q-visual">${VIS[soal.visual]||VIS.bola}</div>
+      <div class="q-text">${esc(soal.tanya)}</div>
+      ${hintHTML}
+      <div class="q-options">${opts}</div>
+      ${fbHTML}
+      <div class="q-actions">${actionBtn}</div>
+    </div>`;
+}
+
+/* ============================================================================
+   BAGIAN 14 — JAWAB, LANJUT, SELESAI
+   ============================================================================ */
+function answerQuestion(pid, idx){
+  const p = state.players[pid];
+  if(!p || p.answered || !p.alive || p.done) return;
+  p.answered = true; p.selectedOption = idx;
+  const benar = idx === p.soal.benar;
+  const detik = Math.max(1, Math.round((Date.now()-p.questionStart)/1000));
+  let poin = 0, bonus = 0;
+  if(benar){
+    p.streak++; p.benar++;
+    const dasar = {mudah:100,sedang:130,sulit:160}[state.difficulty];
+    bonus = Math.min(Math.max(p.streak-1,0),5)*20;
+    poin = dasar + bonus;
+    p.score += poin; SFX.correct();
+  } else {
+    p.streak=0; p.salah++; p.lives--;
+    if(p.lives<=0){ p.lives=0; p.alive=false; }
+    SFX.wrong();
+  }
+  catatJawaban({
+    waktu:new Date().toISOString(), nama:p.nama, kelas:p.kelas,
+    level:p.currentLevel+1, levelNama:p.level.sub,
+    soalKe:p.soalIndex+1, pertanyaan:p.soal.tanya,
+    jawabanDipilih:p.soal.opsi[idx], jawabanBenar:p.soal.opsi[p.soal.benar],
+    benar, detik, poin, kesulitan:state.difficulty
+  });
+  refreshPanel(p);
+  checkAllDone();
+}
+
+function nextQuestion(pid){
+  const p = state.players[pid];
+  if(!p || !p.alive || p.done) return;
+  p.answered=false; p.selectedOption=-1;
+  p.hintUsed=0; p.hiddenOption=-1;
+  p.soalIndex++;
+  if(p.soalIndex >= p.level.soal.length){
+    completeCurrentLevel(p);
+    refreshPanel(p);
+    checkAllDone();
+    return;
+  }
+  p.questionStart = Date.now();
+  refreshPanel(p);
+}
+
+function completeCurrentLevel(p){
+  const idx = p.currentLevel;
+  p.completed[idx] = true;
+  p.finishedThisSession[idx] = true;
+  if(idx + 1 > p.maxUnlocked && idx + 1 < LEVELS.length){
+    p.maxUnlocked = idx + 1;
+  }
+  saveProgress(p);
+
+  if(p.finishedThisSession.every(x=>x)){
+    p.done = true;
+    notifyPlayerFinished(p);   /* ← kirim ke Google Sheets */
+    SFX.levelup();
+    return;
+  }
+  p.viewState = "map";
+  p.answered = false; p.selectedOption = -1;
+  p.hintUsed = 0; p.hiddenOption = -1;
+  SFX.levelup();
+}
+
+function useHint(pid){
+  const p = state.players[pid];
+  if(!p || p.answered || p.hintUsed>0 || state.difficulty==="sulit") return;
+  if(state.difficulty==="sedang") p.score = Math.max(0, p.score-20);
+  p.hintUsed = 1;
+  const salahList = p.soal.opsi.map((_,i)=>i).filter(i=>i!==p.soal.benar);
+  p.hiddenOption = salahList[Math.floor(Math.random()*salahList.length)];
+  SFX.click(); refreshPanel(p);
+}
+
+/* ============================================================================
+   BAGIAN 15 — REVIVE & AKHIRI SESI
+   ============================================================================ */
+function revivePlayer(pid){
+  const p = state.players[pid];
+  if(!p || p.alive || p.done) return;
+  p.alive = true;
+  p.lives = 3;
+  p.streak = 0;
+  p.viewState = "map";
+  p.answered = false; p.selectedOption = -1;
+  p.hintUsed = 0; p.hiddenOption = -1;
+  SFX.revive();
+  refreshPanel(p);
+}
+
+function akhiriSesi(pid){
+  const p = state.players[pid];
+  if(!p || p.done) return;
+  if(!confirm("Akhiri sesi " + p.nama + " sekarang? Skor akhir akan disimpan.")) return;
+  p.done = true;
+  p.alive = false;
+  saveProgress(p);
+  notifyPlayerFinished(p);   /* ← kirim ke Google Sheets */
+  refreshPanel(p);
+  checkAllDone();
+}
+
+function checkAllDone(){
+  if(!state.players.length) return;
+  if(state.players.every(p=>p.finished)){
+    setTimeout(()=>tampilkanHasilAkhir(), 900);
+  }
+}
+
+/* ============================================================================
+   BAGIAN 16 — REKAMAN & PAPAN PERINGKAT (LOKAL)
+   ============================================================================ */
+function catatJawaban(r){
+  const log = bacaLS(KEY_LOG, []); log.push(r); tulisLS(KEY_LOG, log);
+}
+function simpanKePapanPeringkat(){
+  const lb = bacaLS(KEY_LB, []);
+  const tanggal = new Date().toLocaleString("id-ID");
+  state.players.forEach(p=>{
+    lb.push({nama:p.nama, kelas:p.kelas, skor:p.score, tanggal, mode:state.difficulty, pulauSelesai:p.completed.filter(x=>x).length});
+  });
+  lb.sort((a,b)=>b.skor-a.skor);
+  tulisLS(KEY_LB, lb.slice(0,100));
+}
+function tampilkanPapanPeringkat(){
+  const lb = bacaLS(KEY_LB, []);
+  let isi = "";
+  if(!lb.length){
+    isi = `<tr><td colspan="6" style="text-align:center;padding:24px;">Belum ada skor. Ayo bermain dulu! 🎮</td></tr>`;
+  } else {
+    isi = lb.map((r,i)=>`<tr><td><b>${i+1}</b></td><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td><b>${r.skor}</b></td><td>${r.pulauSelesai||0}/6</td><td class="kecil">${esc(r.tanggal)}</td></tr>`).join("");
+  }
+  openModal(`<h2>🏆 Papan Peringkat (Perangkat Ini)</h2>
+    <p class="kecil">Skor dari perangkat/browser ini saja. Untuk melihat skor seluruh siswa, gunakan <b>🌐 Peringkat Online</b> di panel guru (setelah dihubungkan ke Google Sheets).</p>
+    <div class="table-wrap"><table class="tabel">
+      <thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Skor</th><th>Pulau</th><th>Tanggal</th></tr></thead>
+      <tbody>${isi}</tbody></table></div>
+    <div class="modal-actions"><button class="btn-primary" id="mClose">Tutup</button></div>`);
+}
+
+/* ============================================================================
+   BAGIAN 17 — ONLINE LEADERBOARD (Google Sheets GET)
+   ============================================================================ */
+function tampilkanOnlineLeaderboard(){
+  const url = getSheetsUrl();
+  if(!url){
+    alert("Google Sheets belum terhubung. Atur URL terlebih dahulu di Panel Guru.");
+    return;
+  }
+  openModal(`
+    <h2>🌐 Peringkat Online</h2>
+    <p class="kecil">Mengambil data dari Google Sheets...</p>
+    <div id="onlineBody" class="loading-box">⏳ Memuat data...</div>`,
+    () => {
+      /* fetch GET ke Apps Script */
+      fetch(url, { method: "GET" })
+        .then(r => r.json())
+        .then(data => {
+          if(!Array.isArray(data) || data.length === 0){
+            $("onlineBody").innerHTML = `<p class="kecil" style="text-align:center;padding:20px;">Belum ada data skor di Google Sheets.</p>
+              <div class="modal-actions"><button class="btn-primary" id="mClose">Tutup</button></div>`;
+            bindCloseOnline();
+            return;
+          }
+          /* urutkan berdasarkan Skor menurun */
+          const arr = data.slice().sort((a,b) => (Number(b.Skor)||0) - (Number(a.Skor)||0));
+          const rows = arr.slice(0, 200).map((r,i) => {
+            const tgl = r.Waktu ? new Date(r.Waktu).toLocaleString("id-ID") : "-";
+            return `<div class="online-row">
+              <div class="online-rank">${i+1}</div>
+              <div><b>${esc(r.Nama)}</b> <span style="color:#94a3b8;font-size:.75rem;">${esc(r.Kelas)}</span></div>
+              <div style="text-align:right;font-weight:900;color:#8b5cf6;font-size:1rem;">${Number(r.Skor)||0}</div>
+              <div class="online-date">${esc(r["Pulau Selesai"])}/6 · ${esc(tgl)}</div>
+            </div>`;
+          }).join("");
+          $("onlineBody").innerHTML = `
+            <p class="kecil">Total <b>${data.length}</b> baris skor dari Google Sheets (menampilkan 200 teratas).</p>
+            <div style="background:#fff;border-radius:12px;border:1px solid #e2e8f0;max-height:60vh;overflow-y:auto;">${rows}</div>
+            <div class="modal-actions">
+              <button class="btn-primary" id="btnRefreshOnline">🔄 Muat Ulang</button>
+              <button class="btn-secondary" id="mClose">Tutup</button>
+            </div>`;
+          $("btnRefreshOnline").onclick = tampilkanOnlineLeaderboard;
+          bindCloseOnline();
+        })
+        .catch(err => {
+          $("onlineBody").innerHTML = `<div class="error-box">
+              ⚠️ Gagal memuat data dari Google Sheets.<br>
+              Pesan galat: ${esc(String(err))}<br><br>
+              Kemungkinan penyebab:
+              <ul style="margin:8px 0 0 20px;padding:0;">
+                <li>URL Web App salah (pastikan diakhiri <code>/exec</code>)</li>
+                <li>Deployment belum diatur akses <b>Anyone</b></li>
+                <li>Koneksi internet terputus</li>
+              </ul></div>
+            <div class="modal-actions"><button class="btn-primary" id="mClose">Tutup</button></div>`;
+          bindCloseOnline();
+        });
+    });
+}
+function bindCloseOnline(){
+  const c = $("mClose");
+  if(c) c.onclick = closeModal;
+}
+
+/* ============================================================================
+   BAGIAN 18 — HASIL AKHIR
+   ============================================================================ */
+function tampilkanHasilAkhir(){
+  simpanKePapanPeringkat();
+  const urut = [...state.players].sort((a,b)=>b.score-a.score);
+  const medali = ["🥇","🥈","🥉","🎖️"];
+  const rows = urut.map((p,i)=>`
+    <div class="hasil-row">
+      <div class="medal">${medali[i]||"🎖️"}</div>
+      <div class="hasil-nama">${esc(p.nama)}
+        <div class="kecil">${esc(p.kelas)} · ✅ ${p.benar} benar · ❌ ${p.salah} salah · 🏝️ ${p.completed.filter(x=>x).length}/6 pulau</div>
+      </div>
+      <div class="hasil-skor">${p.score}</div>
+    </div>`).join("");
+  const isOnline = !!getSheetsUrl();
+  openModal(`<h2>🎉 Petualangan Selesai!</h2>
+    <p class="kecil">Berikut peringkat akhir. ${isOnline
+      ? "Skor sudah terkirim otomatis ke Google Sheets."
+      : "Skor tersimpan di perangkat ini. Hubungkan Google Sheets di panel guru agar seluruh siswa terdata."}</p>
+    <div class="hasil-list">${rows}</div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="btnAgain">🔄 Main Lagi</button>
+      <button class="btn-secondary" id="btnLB">🏆 Papan Peringkat</button>
+      ${isOnline ? `<button class="btn-secondary" id="btnOnline">🌐 Online</button>` : ""}
+    </div>`,
+    ()=>{
+      $("btnAgain").onclick = ()=>{ closeModal(); kembaliKeSetup(); };
+      $("btnLB").onclick = tampilkanPapanPeringkat;
+      if(isOnline && $("btnOnline")) $("btnOnline").onclick = tampilkanOnlineLeaderboard;
+    });
+  SFX.levelup();
+}
+function kembaliKeSetup(){
+  state.players = []; state.gameStarted = false;
+  $("topbar").classList.add("hidden");
+  $("screenGame").classList.add("hidden");
+  $("screenSetup").classList.remove("hidden");
+  renderPlayerForms();
+}
+
+/* ============================================================================
+   BAGIAN 19 — PANEL GURU
+   ============================================================================ */
+let teacherUnlocked = false;
+function bukaPanelGuru(){
+  if(teacherUnlocked){ menuGuru(); return; }
+  openModal(`<h2>👩‍🏫 Panel Guru</h2>
+    <p class="kecil">Masukkan kata sandi untuk membuka panel guru.</p>
+    <input type="password" id="inpPwd" class="inp" placeholder="Kata sandi" style="margin-top:12px;">
+    <div class="modal-actions">
+      <button class="btn-primary" id="btnPwd">Buka</button>
+      <button class="btn-secondary" id="mClose">Batal</button>
+    </div>`,
+    ()=>{
+      const coba = ()=>{
+        if(($("inpPwd").value||"").trim() === TEACHER_PASSWORD){
+          teacherUnlocked = true; SFX.correct(); menuGuru();
+        } else {
+          SFX.wrong();
+          $("inpPwd").style.borderColor = "#f43f5e";
+          $("inpPwd").value = "";
+          $("inpPwd").placeholder = "Kata sandi salah, coba lagi";
+        }
+      };
+      $("btnPwd").onclick = coba;
+      $("inpPwd").addEventListener("keydown", e=>{ if(e.key==="Enter") coba(); });
+      $("inpPwd").focus();
+    });
+}
+
+function menuGuru(){
+  const log = bacaLS(KEY_LOG, []), lb = bacaLS(KEY_LB, []);
+  const prog = bacaLS(KEY_PROGRESS, {});
+  const progCount = Object.keys(prog).length;
+  const sheetsUrl = getSheetsUrl();
+  const isConnected = !!sheetsUrl;
+
+  openModal(`<h2>👩‍🏫 Panel Guru</h2>
+    <p class="kecil">
+      Data lokal perangkat ini: <b>${log.length}</b> rekaman jawaban ·
+      <b>${lb.length}</b> baris skor · <b>${progCount}</b> progres pemain.
+    </p>
+
+    <h3>📊 Koneksi Google Sheets
+      <span class="conn-badge ${isConnected ? "conn-ok" : "conn-off"}">
+        ${isConnected ? "✓ Terhubung" : "○ Belum terhubung"}
+      </span>
+    </h3>
+    <p class="kecil" style="margin-bottom:8px;">
+      Hubungkan game ke Google Sheets agar skor siswa dari <b>semua perangkat</b> terkumpul di satu tempat.
+      Ikuti langkah berikut satu kali saja:
+    </p>
+    <div class="setup-step">
+      <b>Langkah 1.</b> Buka <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> untuk membuat Google Sheet baru.
+    </div>
+    <div class="setup-step">
+      <b>Langkah 2.</b> Klik menu <b>Extensions → Apps Script</b>.
+    </div>
+    <div class="setup-step">
+      <b>Langkah 3.</b> Hapus semua kode default, lalu <b>paste</b> kode di bawah ini. Klik tombol <b>📋 Salin Kode</b> untuk menyalinnya.
+      <div class="code-wrap">
+        <button class="code-copy" id="btnCopyScript">📋 Salin Kode</button>
+        <pre class="code-block" id="scriptCode"></pre>
+      </div>
+    </div>
+    <div class="setup-step">
+      <b>Langkah 4.</b> Klik <b>Deploy → New deployment → Web App</b>.<br>
+      Atur: <b>Execute as</b> = <b>Me</b> · <b>Who has access</b> = <b>Anyone</b>. Klik Deploy.
+    </div>
+    <div class="setup-step">
+      <b>Langkah 5.</b> Salin <b>Web App URL</b> yang muncul (diakhiri <code>/exec</code>), lalu paste di bawah ini:
+    </div>
+    <input type="text" id="inpSheetsUrl" class="inp" placeholder="https://script.google.com/macros/s/..../exec" value="${esc(sheetsUrl)}">
+    <div class="modal-actions" style="justify-content:flex-start;margin-top:6px;">
+      <button class="btn-primary" id="btnSaveUrl">💾 Simpan URL</button>
+      ${isConnected ? `<button class="btn-secondary" id="btnClearUrl">🗑️ Putuskan Koneksi</button>` : ""}
+      ${isConnected ? `<button class="btn-secondary" id="btnOnline">🌐 Lihat Peringkat Online</button>` : ""}
+    </div>
+
+    <h3 style="margin-top:24px;">🛠️ Alat Data Lokal</h3>
+    <div class="modal-actions" style="justify-content:flex-start;">
+      <button class="btn-secondary" id="btnCsv">⬇️ Unduh Rekaman (CSV)</button>
+      <button class="btn-secondary" id="btnJson">⬇️ Unduh Rekaman (JSON)</button>
+      <button class="btn-secondary" id="btnProg">📋 Lihat Progres Pemain</button>
+      <button class="btn-secondary" id="btnHapusLog">🗑️ Hapus Semua Rekaman</button>
+      <button class="btn-secondary" id="btnResetLb">🧹 Reset Papan Peringkat</button>
+      <button class="btn-secondary" id="btnResetProg">♻️ Reset Semua Progres</button>
+    </div>
+
+    <div class="modal-actions"><button class="btn-primary" id="mClose">Tutup</button></div>`,
+    ()=>{
+      /* Render kode Apps Script ke <pre> (textContent, aman dari HTML) */
+      const pre = $("scriptCode");
+      if(pre) pre.textContent = APPS_SCRIPT_CODE;
+
+      /* Salin kode */
+      $("btnCopyScript").onclick = () => {
+        const doCopy = () => {
+          try { navigator.clipboard.writeText(APPS_SCRIPT_CODE); return true; }
+          catch(e){ return false; }
+        };
+        const ok = doCopy();
+        const btn = $("btnCopyScript");
+        if(ok || !navigator.clipboard){
+          /* Fallback: select + execCommand */
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = APPS_SCRIPT_CODE;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch(e){}
+        }
+        btn.textContent = "✓ Tersalin!";
+        setTimeout(()=>{ btn.textContent = "📋 Salin Kode"; }, 1500);
+      };
+
+      /* Simpan URL */
+      $("btnSaveUrl").onclick = () => {
+        const u = ($("inpSheetsUrl").value||"").trim();
+        if(!u){ alert("URL kosong. Tempel URL Web App dari Google Apps Script."); return; }
+        if(!/^https?:\/\//i.test(u)){ alert("URL harus dimulai dengan https://"); return; }
+        setSheetsUrl(u);
+        SFX.correct();
+        alert("URL tersimpan ✓\nSkor siswa akan otomatis terkirim ke Google Sheets.");
+        menuGuru();
+      };
+
+      /* Putuskan koneksi */
+      const btnClear = $("btnClearUrl");
+      if(btnClear) btnClear.onclick = () => {
+        if(confirm("Putuskan koneksi Google Sheets? Skor ke depannya hanya tersimpan lokal.")){
+          setSheetsUrl(""); alert("Koneksi diputus."); menuGuru();
+        }
+      };
+
+      /* Online leaderboard */
+      const btnOnline = $("btnOnline");
+      if(btnOnline) btnOnline.onclick = tampilkanOnlineLeaderboard;
+
+      /* Ekspor CSV */
+      $("btnCsv").onclick = () => {
+        const data = bacaLS(KEY_LOG, []);
+        if(!data.length){ alert("Belum ada rekaman."); return; }
+        const header = ["waktu","nama","kelas","level","levelNama","soalKe","pertanyaan","jawabanDipilih","jawabanBenar","benar","detik","poin","kesulitan"];
+        unduhBerkas("rekaman-gerak-gaya.csv","\uFEFF"+keCSV([header].concat(data.map(r=>header.map(h=>r[h])))),"text/csv;charset=utf-8;");
+      };
+      /* Ekspor JSON */
+      $("btnJson").onclick = () => {
+        const data = bacaLS(KEY_LOG, []);
+        if(!data.length){ alert("Belum ada rekaman."); return; }
+        unduhBerkas("rekaman-gerak-gaya.json", JSON.stringify(data,null,2),"application/json");
+      };
+      /* Lihat progres */
+      $("btnProg").onclick = () => {
+        const p = bacaLS(KEY_PROGRESS, {});
+        const keys = Object.keys(p);
+        let rows = keys.length ? keys.map(k=>{
+          const v = p[k];
+          return `<tr><td>${esc(k)}</td><td>${v.maxUnlocked+1}</td><td>${v.completed.filter(x=>x).length}/6</td></tr>`;
+        }).join("") : `<tr><td colspan="3" style="text-align:center;padding:16px;">Belum ada progres tersimpan.</td></tr>`;
+        openModal(`<h2>📋 Progres Pemain</h2>
+          <div class="table-wrap"><table class="tabel">
+            <thead><tr><th>Pemain (nama|kelas)</th><th>Pulau Terbuka</th><th>Selesai</th></tr></thead>
+            <tbody>${rows}</tbody></table></div>
+          <div class="modal-actions"><button class="btn-primary" id="mClose">Tutup</button></div>`);
+      };
+      /* Hapus rekaman */
+      $("btnHapusLog").onclick = () => {
+        if(confirm("Hapus SEMUA rekaman jawaban?")){ tulisLS(KEY_LOG, []); alert("Rekaman dihapus."); menuGuru(); }
+      };
+      /* Reset papan peringkat */
+      $("btnResetLb").onclick = () => {
+        if(confirm("Reset papan peringkat lokal?")){ tulisLS(KEY_LB, []); alert("Papan peringkat dikosongkan."); menuGuru(); }
+      };
+      /* Reset progres */
+      $("btnResetProg").onclick = () => {
+        if(confirm("Reset SEMUA progres pemain?")){ tulisLS(KEY_PROGRESS, {}); alert("Semua progres direset."); menuGuru(); }
+      };
+    });
+}
+
+/* ============================================================================
+   BAGIAN 20 — EVENT & INISIALISASI
+   ============================================================================ */
+document.addEventListener("pointerdown", initAudio);
+[...$("pillPemain").children].forEach(b => b.onclick = ()=>pilihJumlahPemain(+b.dataset.n));
+[...$("pillSulit").children].forEach(b => b.onclick = ()=>pilihKesulitan(b.dataset.d));
+$("btnMulai").onclick = mulaiPermainan;
+$("btnPapan").onclick = tampilkanPapanPeringkat;
+$("btnGuru").onclick = bukaPanelGuru;
+$("btnSound").onclick = ()=>{
+  muted = !muted;
+  $("btnSound").textContent = muted ? "🔇" : "🔊";
+  $("btnSound").title = muted ? "Suara mati" : "Suara nyala";
+  if(!muted){ initAudio(); SFX.click(); }
+};
+renderPlayerForms();
+pilihKesulitan("mudah");
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+</script>
+</body>
+</html>
