@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Interaktif Rantai Makanan - PID</title>
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --danger: #c62828;
+            --warning: #f9a825;
+            --bg: #f1f8e9;
+            --card-bg: #ffffff;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none; /* Mencegah seleksi teks saat di layar sentuh */
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        p.subtitle {
+            margin: 5px 0 0;
+            color: #666;
+        }
+
+        /* Area Utama Game */
+        #game-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        /* Kartu Komponen */
+        .ecosystem-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* Gambar rata bawah */
+            gap: 40px;
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .entity-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px;
+            width: 180px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, opacity 0.5s;
+            position: relative;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .entity-card:hover {
+            transform: translateY(-5px);
+            border-color: #81c784;
+        }
+
+        .entity-card.extinct {
+            opacity: 0.5;
+            filter: grayscale(100%);
+            pointer-events: none;
+        }
+
+        .entity-card.extinct::after {
+            content: "❌ PUNAH";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            border: 3px solid red;
+            color: red;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 5px 10px;
+            background: rgba(255,255,255,0.8);
+        }
+
+        .icon-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-container svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .population-bar {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .population-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 50%;
+            transition: width 1s ease-in-out, background-color 0.5s;
+        }
+
+        .entity-label {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 5px;
+            color: var(--text);
+        }
+
+        .entity-role {
+            font-size: 0.8rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Panah Penghubung */
+        .arrows-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Panel Kontrol Bawah */
+        #control-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .control-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-danger:hover { background: #b71c1c; }
+        
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #1b5e20; }
+
+        .btn-reset { background: #607d8b; color: white; }
+        .btn-reset:hover { background: #455a64; }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            resize: none;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .status-box {
+            background: #e8f5e9;
+            border-left: 5px solid var(--primary);
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.95rem;
+            display: none; /* Hidden by default */
+        }
+        
+        .status-box.visible {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Overlay Hasil Simulasi */
+        #result-overlay {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transform: translateX(350px);
+            transition: transform 0.3s ease-out;
+            z-index: 100;
+        }
+
+        #result-overlay.show {
+            transform: translateX(0);
+        }
+
+        .result-item {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .result-item:last-child { border-bottom: none; }
+        
+        .badge {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        .badge.up { background: green; }
+        .badge.down { background: red; }
+        .badge.same { background: gray; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsif untuk layar kecil/tablet portrait */
+        @media (max-width: 768px) {
+            .ecosystem-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            #control-panel {
+                flex-direction: column;
+            }
+            .arrows-layer {
+                display: none; /* Sembunyikan panah di portrait karena susunan vertikal */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 Simulasi Keseimbangan Alam</h1>
+    <p class="subtitle">Klik tombol "Hapus" pada makhluk hidup untuk melihat dampaknya.</p>
+</header>
+
+<main id="game-area">
+    <canvas id="arrowCanvas" class="arrows-layer"></canvas>
+    
+    <div class="ecosystem-row">
+        <!-- Produsen -->
+        <div class="entity-card" id="card-grass" onclick="toggleEntity('grass')">
+            <div class="icon-container">
+                <!-- SVG Grass -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 19v-4"/><path d="M19 19v-4"/><path d="M2 21h20"/><path d="M8 12l4-7 4 7"/></svg>
+            </div>
+            <div class="entity-label">Rumput</div>
+            <div class="entity-role">Produsen</div>
+            <div class="population-bar"><div class="population-fill" id="bar-grass" style="width: 80%"></div></div>
+            <button class="btn btn-danger" style="margin-top:10px; font-size:0.8rem; padding: 5px 10px;" onclick="event.stopPropagation(); removeEntity('grass')">🚫 Hapus Rumput</button>
+        </div>
+
+        <!-- Konsumen Primer -->
+        <div class="entity-card" id="card-rabbit" onclick="toggleEntity('rabbit')">
+            <div class="icon-container">
+                <!-- SVG Rabbit -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#f9a825" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v2a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M12 11a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3Z"/><path d="M9 11v-1a3 3 0 0 0-6 0v3a3 3 0 0 0 6 0"/><path d="M15 11v-1a3 3 0 0 1 6 0v3a3 3 0 0 1-6 0"/></svg>
+            </div>
+            <div class="entity-label">Kelinci</div>
+            <div class="entity-role">Konsumen I</div>
+            <div class="population-bar"><div class="population-fill" id="bar-rabbit" style="width: 50%"></div></div>
+            <button class="btn btn-danger" style="margin-top:10px; font-size:0.8rem; padding: 5px 10px;" onclick="event.stopPropagation(); removeEntity('rabbit')">🚫 Hapus Kelinci</button>
+        </div>
+
+        <!-- Konsumen Sekunder -->
+        <div class="entity-card" id="card-eagle" onclick="toggleEntity('eagle')">
+            <div class="icon-container">
+                <!-- SVG Eagle/Bird -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#c62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg>
+            </div>
+            <div class="entity-label">Elang</div>
+            <div class="entity-role">Konsumen II</div>
+            <div class="population-bar"><div class="population-fill" id="bar-eagle" style="width: 20%"></div></div>
+            <button class="btn btn-danger" style="margin-top:10px; font-size:0.8rem; padding: 5px 10px;" onclick="event.stopPropagation(); removeEntity('eagle')">🚫 Hapus Elang</button>
+        </div>
+    </div>
+</main>
+
+<!-- Panel Prediksi & Kontrol -->
+<section id="control-panel">
+    <div class="control-group">
+        <h3>🗣️ Prediksi Siswa</h3>
+        <p style="font-size: 0.9rem; margin: 0; color: #555;">Siswa tulis prediksi di sini (atau tulis di papan tulis fisik):</p>
+        <textarea id="student-prediction" placeholder="Apa yang terjadi jika salah satu komponen hilang?"></textarea>
+        <button class="btn btn-primary" onclick="runSimulation()">✅ Jalankan Simulasi</button>
+    </div>
+
+    <div class="control-group">
+        <h3>🛠️ Kontrol Guru</h3>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-reset" onclick="resetSimulation()">🔄 Reset Ekosistem</button>
+            <button class="btn btn-reset" onclick="toggleArrows()">👁️ Tampilkan Panah</button>
+        </div>
+        <div id="status-message" class="status-box"></div>
+    </div>
+</section>
+
+<!-- Overlay Hasil -->
+<div id="result-overlay">
+    <h4 style="margin: 0 0 10px 0;">📊 Hasil Simulasi</h4>
+    <div id="result-content"></div>
+</div>
+
+<script>
+    // State Data
+    const initialState = {
+        grass: { active: true, population: 80 },
+        rabbit: { active: true, population: 50 },
+        eagle: { active: true, population: 20 }
+    };
+
+    let state = JSON.parse(JSON.stringify(initialState));
+    let arrowsVisible = true;
+
+    // Inisialisasi Canvas untuk Panah
+    const canvas = document.getElementById('arrowCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+        canvas.width = canvas.parentElement.offsetWidth;
+        canvas.height = canvas.parentElement.offsetHeight;
+        if (arrowsVisible) drawArrows();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    
+    // Fungsi Menggambar Panah
+    function drawArrows() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const grass = document.getElementById('card-grass');
+        const rabbit = document.getElementById('card-rabbit');
+        const eagle = document.getElementById('card-eagle');
+
+        if (!arrowsVisible) return;
+
+        // Dapatkan posisi elemen relatif terhadap container
+        const getCenter = (el) => {
+            const rect = el.getBoundingClientRect();
+            const containerRect = document.getElementById('game-area').getBoundingClientRect();
+            return {
+                x: rect.left - containerRect.left + rect.width / 2,
+                y: rect.top - containerRect.top + rect.height / 2
+            };
+        };
+
+        const p1 = getCenter(grass);
+        const p2 = getCenter(rabbit);
+        const p3 = getCenter(eagle);
+
+        drawArrow(p1.x, p1.y, p2.x, p2.y); // Rumput -> Kelinci
+        drawArrow(p2.x, p2.y, p3.x, p3.y); // Kelinci -> Elang
+    }
+
+    function drawArrow(fromX, fromY, toX, toY) {
+        const headlen = 15; 
+        const angle = Math.atan2(toY - fromY, toX - fromX);
+        
+        // Geser sedikit agar menyentuh pinggir kartu, bukan tengah
+        const offsetX = Math.cos(angle) * 60;
+        const offsetY = Math.sin(angle) * 60;
+        
+        const startX = fromX + (Math.cos(angle) * 40);
+        const startY = fromY + (Math.sin(angle) * 40);
+        const endX = toX - offsetX;
+        const endY = toY - offsetY;
+
+        ctx.strokeStyle = '#555';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(endX, endY);
+        ctx.lineTo(endX - headlen * Math.cos(angle - Math.PI / 6), endY - headlen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(endX - headlen * Math.cos(angle + Math.PI / 6), endY - headlen * Math.sin(angle + Math.PI / 6));
+        ctx.fillStyle = '#555';
+        ctx.fill();
+    }
+
+    // Core Logic: Hapus Entity (Oleh Guru)
+    function removeEntity(type) {
+        if (!state[type].active) return; // Sudah punah
+        state[type].active = false;
+        state[type].population = 0;
+        updateVisuals();
+        
+        // Feedback Visual
+        const card = document.getElementById(`card-${type}`);
+        card.classList.add('extinct');
+    }
+
+    // Toggle Arrows
+    function toggleArrows() {
+        arrowsVisible = !arrowsVisible;
+        if (arrowsVisible) {
+            drawArrows();
+        } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    // Logika Simulasi (Ecological Rules)
+    function runSimulation() {
+        // Reset state ke kondisi sekarang (hanya yang aktif)
+        // Kita clone state untuk simulasi
+        let simState = JSON.parse(JSON.stringify(state));
+        
+        const results = [];
+        const statusBox = document.getElementById('status-message');
+        statusBox.innerHTML = "";
+        statusBox.className = "status-box visible";
+
+        // --- Skenario 1: Rumput Punah ---
+        if (!simState.grass.active) {
+            results.push({ target: "Kelinci", status: "down", desc: "KELAPARAN (Tidak ada makanan)" });
+            simState.rabbit.population = 0;
+            simState.rabbit.active = false;
+            
+            results.push({ target: "Elang", status: "down", desc: "PUNAH (Mangsa habis)" });
+            simState.eagle.population = 0;
+            simState.eagle.active = false;
+
+            statusBox.innerHTML += "⚠️ <strong>Rantai putus dari dasar.</strong> Tanpa produsen, semua konsumen akan mati.";
+        }
+        
+        // --- Skenario 2: Kelinci Punah ---
+        else if (!simState.rabbit.active) {
+            // Rumput tumbuh liar (Overpopulation)
+            results.push({ target: "Rumput", status: "up", desc: "BERLEBIHAN (Tidak dimakan)" });
+            simState.grass.population = 100;
+
+            // Elang mati kelaparan
+            results.push({ target: "Elang", status: "down", desc: "PUNAH (Tidak ada makanan)" });
+            simState.eagle.population = 0;
+            simState.eagle.active = false;
+
+            statusBox.innerHTML += "⚠️ <strong>Predator puncak punah.</strong> Populasi produsen meledak (Overpopulation).";
+        }
+
+        // --- Skenario 3: Elang Punah ---
+        else if (!simState.eagle.active) {
+            // Rumput berkurang drastis
+            results.push({ target: "Rumput", status: "down", desc: "HABIS dimakan berlebihan" });
+            simState.grass.population = 10;
+
+            // Kelinci meledak (Overpopulation) lalu kelaparan
+            results.push({ target: "Kelinci", status: "up", desc: "MELEDAK (Tidak ada musuh)" });
+            simState.rabbit.population = 100;
+
+            statusBox.innerHTML += "⚠️ <strong>Keseimbangan terganggu.</strong> Kelinci berkembang biak tanpa kendali, rumput habis, lalu kelinci akan kelaparan massal.";
+        }
+
+        // --- Skenario 4: Semua Normal ---
+        else {
+            statusBox.innerHTML += "✅ <strong>Ekosistem Seimbang.</strong> Jumlah populasi stabil.";
+        }
+
+        // Update UI berdasarkan hasil simulasi
+        updateSimulationUI(simState, results);
+    }
+
+    function updateSimulationUI(simState, results) {
+        const resultContent = document.getElementById('result-content');
+        resultContent.innerHTML = '';
+
+        results.forEach(res => {
+            const div = document.createElement('div');
+            div.className = 'result-item';
+            div.innerHTML = `
+                <span class="badge ${res.status}"></span>
+                <strong>${res.target}:</strong> ${res.desc}
+            `;
+            resultContent.appendChild(div);
+        });
+
+        // Update bar populasi dan status aktif
+        for (const [key, val] of Object.entries(simState)) {
+            const bar = document.getElementById(`bar-${key}`);
+            const card = document.getElementById(`card-${key}`);
+            
+            // Animasi bar
+            bar.style.width = val.population + '%';
+            
+            // Ubah warna bar sesuai kondisi
+            if (val.population === 0) {
+                bar.style.backgroundColor = '#ccc'; // Mati
+            } else if (val.population > 80) {
+                bar.style.backgroundColor = '#c62828'; // Overpop (Bahaya)
+            } else if (val.population < 20) {
+                bar.style.backgroundColor = '#c62828'; // Kritis (Bahaya)
+            } else {
+                bar.style.backgroundColor = '#2E7D32'; // Sehat
+            }
+
+            // Jika simulasi membuat entitas mati punah
+            if (!val.active && state[key].active) {
+                // Awalnya hidup, hasil simulasi mati
+                setTimeout(() => {
+                    card.classList.add('extinct');
+                }, 1000); // Delay sedikit untuk efek dramatis
+            }
+        }
+
+        // Tampilkan overlay
+        const overlay = document.getElementById('result-overlay');
+        overlay.classList.add('show');
+        setTimeout(() => {
+            overlay.classList.remove('show');
+        }, 8000); // Hilang otomatis setelah 8 detik
+    }
+
+    function updateVisuals() {
+        // Update visual dasar saat tombol hapus ditekan (sebelum simulasi)
+        // (Logika visual dasar sudah ditangani oleh removeEntity dan CSS)
+    }
+
+    function resetSimulation() {
+        state = JSON.parse(JSON.stringify(initialState));
+        
+        // Reset UI
+        document.querySelectorAll('.entity-card').forEach(card => {
+            card.classList.remove('extinct');
+        });
+        
+        document.getElementById('bar-grass').style.width = '80%';
+        document.getElementById('bar-grass').style.backgroundColor = 'var(--primary)';
+        document.getElementById('bar-rabbit').style.width = '50%';
+        document.getElementById('bar-rabbit').style.backgroundColor = 'var(--primary)';
+        document.getElementById('bar-eagle').style.width = '20%';
+        document.getElementById('bar-eagle').style.backgroundColor = 'var(--primary)';
+
+        document.getElementById('status-message').className = 'status-box';
+        document.getElementById('student-prediction').value = "";
+        document.getElementById('result-overlay').classList.remove('show');
+    }
+
+    // Initial setup
+    setTimeout(() => {
+        resizeCanvas();
+        drawArrows();
+    }, 100);
+
+</script>
+
+</body>
+</html>
