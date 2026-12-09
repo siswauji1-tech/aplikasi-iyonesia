@@ -5,58 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ekspedisi Kristal Sains</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="claude:search" content="Game platformer IPA kelas VII SMP bergaya Mario dan pixel Minecraft: pahlawan berlari menuju kastil, melompat memukul blok jawaban, dan menginjak jamur miskonsepsi. Siswa menjelajahi 4 dunia (pengukuran, materi, suhu dan kalor, gerak dan gaya), menjawab blok soal, memakai petunjuk bertahap, dan mengisi bar penguasaan untuk merebut kristal. Progres tersimpan otomatis dan bisa dimainkan tanpa sinyal.">
+<meta name="claude:search" content="Game platformer sentuh IPA kelas VII SMP: pahlawan berlari otomatis, melompati jamur miskonsepsi, mengumpulkan koin, berhenti di gerbang untuk membaca papan materi dan menjawab soal, lalu menuju kastil. Bar penguasaan, petunjuk bertahap, progres tersimpan offline dan terkirim ke Spreadsheet guru.">
 <style>
-:root{--sky:#7ecbff;--card:#fff8e1;--ink:#2b2b2b;--gold:#ffcf33;--grass:#5cb85c;--dirt:#8b5a2b;--bad:#c62828;--good:#1b7f3b;--acc:#6a4cc2;--mute:#5c5340;box-sizing:border-box}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#14233f;--card:#2a2438;--ink:#f4efe0;--mute:#c9c0a8;--grass:#3f8f47;--good:#6fdc8c;--bad:#ff8a80;--acc:#b9a4ff}}
-:root[data-theme=dark]{--sky:#14233f;--card:#2a2438;--ink:#f4efe0;--mute:#c9c0a8;--grass:#3f8f47;--good:#6fdc8c;--bad:#ff8a80;--acc:#b9a4ff}
+:root{--bg:#8fd3ff;--bg2:#eaf7ff;--card:#fff;--ink:#1f2a44;--mute:#5b6784;--acc:#ff6b4a;--acc2:#ffb347;--soft:#eef3fb;--sh:0 10px 28px rgba(31,42,68,.16);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101c36;--bg2:#162447;--card:#1f2c4d;--ink:#f1f4ff;--mute:#b4bedc;--soft:#2a3a63;--sh:0 10px 28px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{--bg:#101c36;--bg2:#162447;--card:#1f2c4d;--ink:#f1f4ff;--mute:#b4bedc;--soft:#2a3a63;--sh:0 10px 28px rgba(0,0,0,.4)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--sky);color:var(--ink);font:600 16px/1.55 ui-monospace,"Courier New",monospace;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);min-height:100vh}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sky);z-index:10}
-main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
-h1{font-size:1.4rem;margin:0}h2{font-size:1.15rem;margin:10px 0}
-.box{background:var(--card);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px;margin:12px 0}
+body{margin:0;background:linear-gradient(var(--bg),var(--bg2)) fixed;color:var(--ink);font:600 16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:780px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:1.35rem;margin:0}h2{font-size:1.15rem;margin:10px 0}
+.box{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:14px;margin:12px 0}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-button,input,textarea{font:inherit;color:var(--ink)}
-button{background:var(--gold);border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 12px;min-height:44px;cursor:pointer;font-weight:800}
-button:active{transform:translate(3px,3px);box-shadow:none}
-button:disabled{opacity:.55;cursor:not-allowed}
-button.g{background:var(--card)}
-input,textarea{background:var(--card);border:3px solid var(--ink);padding:8px;width:100%;min-height:44px}
+button,input,textarea{font:inherit}
+button{border:0;border-radius:999px;padding:10px 18px;min-height:44px;color:#fff;font-weight:800;background:linear-gradient(180deg,var(--acc2),var(--acc));box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer;transition:transform .12s,box-shadow .12s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.g{background:var(--card);color:var(--ink);box-shadow:0 3px 10px rgba(31,42,68,.18)}
+input,textarea{background:var(--card);color:var(--ink);border:2px solid var(--soft);border-radius:14px;padding:10px;width:100%;min-height:44px}
+input:focus,textarea:focus{outline:3px solid var(--acc2)}
 .worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.wb{display:grid;gap:4px;text-align:left;background:var(--grass)}
-.wb b{font-size:2rem}.wb.lock{background:#8d8d8d;color:#222}
-.bar{display:flex;gap:2px;border:3px solid var(--ink);padding:2px;background:var(--card)}
-.bar i{flex:1;height:14px;background:rgba(0,0,0,.18)}.bar i.on{background:var(--good);background:#37b24d}
-.sk{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:.85rem}
-.sk .bar{grid-column:1/3}
-.qb{width:64px;height:64px;display:grid;place-items:center;font-size:2rem;background:var(--gold);border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin-bottom:8px}
-.qb.pop{animation:pop .5s}
-@keyframes pop{0%{transform:translateY(0)}40%{transform:translateY(-22px)}100%{transform:translateY(0)}}
-.opt{display:block;width:100%;text-align:left;background:var(--card);margin:8px 0}
-.opt.x{background:#bbb;text-decoration:line-through;color:#333}
-.opt.ok{background:#8be0a0;color:#111}
-.fb{padding:10px;border:3px solid var(--ink);margin-top:8px}.fb.ok{background:#8be0a0;color:#111}.fb.no{background:#ffd0cc;color:#111}
-.hint{background:#e3dcff;color:#111;border:3px dashed var(--ink);padding:10px;margin-top:8px}
-.story{border-left:10px solid var(--acc)}
+.wb{display:grid;gap:4px;text-align:left;background:linear-gradient(145deg,#6fd08c,#2f9e5e);border-radius:20px;box-shadow:var(--sh)}
+.wb b{font-size:2rem}.wb small{color:#fff;opacity:.95}.wb.lock{background:#aab3c5;color:#2b3350}
+.bar{height:14px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#34d399,#16a34a);transition:width .5s}
+.wb .bar{background:rgba(255,255,255,.4)}
+.sk{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:.85rem;margin:4px 0}.sk .bar{grid-column:1/3}
+.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sh);touch-action:manipulation;user-select:none;-webkit-user-select:none;background:#8fd3ff}
+canvas{display:block;width:100%;height:auto;aspect-ratio:800/440}
+.jb{position:absolute;right:12px;bottom:12px;width:68px;height:68px;padding:0;font-size:1.6rem;border-radius:50%;opacity:.92}
+.qb{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(180deg,#ffd666,#ffb020);margin-bottom:8px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--soft);color:var(--ink);box-shadow:none;border-radius:16px;margin:8px 0;font-weight:600;border:2px solid transparent}
+.opt::before{content:"?";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#ffc83d;color:#1f2a44;font-weight:900}
+.opt.ok{background:#c9f2d7;color:#10361f}.opt.ok::before{content:"🪙";background:none}
+.opt.x{opacity:.45;text-decoration:line-through}.opt.x::before{content:"✖";background:#c3c9d6}
+.fb{padding:10px 12px;border-radius:14px;margin-top:8px}.fb.ok{background:#c9f2d7;color:#10361f}.fb.no{background:#ffe0dd;color:#5a1b17}
+.hint{background:#e7e1ff;color:#241a52;border-radius:14px;padding:10px 12px;margin-top:8px}
+.story{border-left:8px solid var(--acc)}
 small,.mu{color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{border:2px solid var(--ink);padding:4px;text-align:left}
-.sc{overflow-x:auto}
-.win{background:var(--gold);color:#111}
-@media(prefers-reduced-motion:reduce){.qb.pop{animation:none}}
-.scn{border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:12px 0}
-.trk{position:relative;height:100px;background:linear-gradient(var(--sky) 0 72%,var(--grass) 72% 86%,var(--dirt) 86%)}
-.hero,.en{position:absolute;bottom:20%;font-size:2rem;line-height:1}
-.hero{transition:left .8s ease-in-out}
-.fl{position:absolute;right:2%;bottom:20%;font-size:2.4rem}
-.hero.jump{animation:jmp .55s}.hero.bonk{animation:bnk .4s}
-@keyframes jmp{50%{transform:translateY(-44px)}}
-@keyframes bnk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.opt::before{content:"?";display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;background:var(--gold);border:3px solid var(--ink);color:#111;text-decoration:none}
-.opt.ok::before{content:"🪙"}.opt.x::before{content:"✖";background:#999}
-.how li{margin:4px 0}
-@media(prefers-reduced-motion:reduce){.hero.jump,.hero.bonk{animation:none}.hero{transition:none}}
+table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{border-bottom:1px solid var(--soft);padding:5px;text-align:left}
+.sc{overflow-x:auto}.how li{margin:4px 0}
+label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.85rem}
+.box>b:first-child{display:block}
 </style>
 </head>
 <body>
@@ -107,31 +98,85 @@ function save(){try{localStorage.setItem(K,JSON.stringify(S));sv('💾 Tersimpan
 function sv(t){document.getElementById('sv').textContent=t}
 function load(){try{const t=localStorage.getItem(K);if(t)S=Object.assign(D(),JSON.parse(t))}catch(e){}}
 const $=id=>document.getElementById(id);
-const bar=m=>`<div class="bar" role="img" aria-label="Penguasaan ${m} persen">${[...Array(10)].map((_,i)=>`<i class="${m>=(i+1)*10-4?'on':''}"></i>`).join('')}</div>`;
+const bar=m=>`<div class="bar" role="img" aria-label="Penguasaan ${m} persen"><i style="width:${m}%"></i></div>`
 const mm=(i,j)=>S.m[i+'.'+j]||0;
 const avg=i=>Math.round(W[i].skills.reduce((s,_,j)=>s+mm(i,j),0)/2);
 function hud(){$('coins').textContent=S.coins;$('net').textContent=(navigator.onLine?'🟢 Online':'🟠 Offline: tetap bisa main')+(S.q.length?' • 📤 '+S.q.length+' menunggu kirim':' • ✅ Terkirim')}
-function render(){hud();const a=$('app');
+const MT=[['Panjang = x₂ − x₁ bila angka nol penggaris pudar. Mengukur berulang lalu merata-ratakan mengurangi pengaruh perbedaan hasil, tetapi tidak menghapus semua kesalahan.','Uji adil: ubah SATU hal saja (variabel bebas), amati hasilnya (variabel terikat), dan jaga yang lain tetap sama (variabel kontrol).'],['Zat murni berisi satu jenis zat; campuran berisi beberapa zat. Padat: partikel rapat teratur. Cair: berdekatan, bisa bergeser. Gas: berjauhan, bergerak bebas.','Perubahan fisika tidak membentuk zat baru (menguap, mencair, dirajang). Perubahan kimia membentuk zat baru: karat, abu, bau basi, gas.'],['°C = (°F − 32) × 5 ÷ 9. Pada grafik pemanasan es, garis mendatar di 0 °C berarti kalor dipakai mengubah wujud, bukan menaikkan suhu.','Q = m × c × ΔT. Suhu campuran = (m₁T₁ + m₂T₂) ÷ (m₁ + m₂), selalu berada di antara kedua suhu awal.'],['GLB: kecepatan tetap, selisih jarak tiap selang waktu sama. GLBB: kecepatan berubah teratur, selisih jarak makin besar.','Searah dijumlah, berlawanan dikurang: ΣF. Lalu a = ΣF ÷ m. Gaya tak sentuh: gravitasi, magnet. Gaya sentuh: otot, gesek, udara.']];
+function render(){hud();
  if(V==='map'){const fr=Math.min(S.unl,4)-1,all=[0,1,2,3].every(i=>S.done[i]);
-  a.innerHTML=`<div class="box"><b>🪪 Identitas Petualang</b><label for="nm">Nama</label><input id="nm" value="${qt(S.name)}" maxlength="40" oninput="idf('name',this.value)"><label for="kl">Kelas</label><input id="kl" value="${qt(S.kelas)}" maxlength="8" placeholder="contoh: 7A" oninput="idf('kelas',this.value)"><label for="ab">Nomor absen</label><input id="ab" inputmode="numeric" value="${qt(S.absen)}" maxlength="3" oninput="idf('absen',this.value)"><p id="idm" class="mu">Tulis dengan benar agar nilaimu tercatat di guru.</p></div>
-  <details class="box how" ${S.seen?'':'open'}><summary>🎮 Cara Bermain</summary><ol><li>Tujuan: kalahkan Kabut Miskonsepsi dan kumpulkan 4 kristal 💎.</li><li>Pilih dunia di peta. Dunia baru terbuka setelah dunia sebelumnya tuntas.</li><li>Baca soal, lalu ketuk satu blok “?” sebagai jawabanmu.</li><li>Benar: blok jadi 🪙, bar penguasaan naik, pahlawan 🏃 berlari ke 🏰 dan menginjak jamur 🍄. Salah: blok dicoret, bar turun sedikit, pilih blok lain.</li><li>Butuh bantuan? Tekan tombol bertahap: 💡 petunjuk, 📘 contoh, ✂️ coret jawaban. Makin sedikit bantuan, makin besar kenaikan bar.</li><li>Dunia tuntas saat kedua bar 100%. Soal selalu berganti angka; pakai ↺ Ulang Dunia untuk latihan lagi.</li><li>Tanpa sinyal tetap aman: progres tersimpan otomatis, dan Kode Simpan di bawah untuk cadangan.</li></ol></details>
+  $('app').innerHTML=`<div class="box"><b>🪪 Identitas Petualang</b><label for="nm">Nama</label><input id="nm" value="${qt(S.name)}" maxlength="40" oninput="idf('name',this.value)"><label for="kl">Kelas</label><input id="kl" value="${qt(S.kelas)}" maxlength="8" placeholder="contoh: 7A" oninput="idf('kelas',this.value)"><label for="ab">Nomor absen</label><input id="ab" inputmode="numeric" value="${qt(S.absen)}" maxlength="3" oninput="idf('absen',this.value)"><p id="idm" class="mu">Tulis dengan benar agar nilaimu tercatat di guru.</p></div>
+  <details class="box how" ${S.seen?'':'open'}><summary>🎮 Cara Bermain</summary><ol><li>Isi identitas, lalu pilih dunia di peta.</li><li>Pahlawan berlari sendiri. <b>Ketuk layar</b> atau tombol ⬆ untuk melompat. Lompati atau injak jamur 🍄 dan kumpulkan koin 🪙.</li><li>Di gerbang pahlawan berhenti. Baca <b>Papan Materi</b>, lalu jawab soal dengan mengetuk satu pilihan. Benar: gerbang terbuka, bar penguasaan naik, lanjut berlari.</li><li>Butuh bantuan? Tombol bertahap: 💡 petunjuk, 📘 contoh, ✂️ coret jawaban.</li><li>Kalau kedua bar penuh 100%, lari ke 🏰 untuk merebut kristal 💎.</li><li>Tanpa sinyal tetap aman: progres tersimpan otomatis dan terkirim ke guru saat ada sinyal.</li></ol></details>
   <div class="box story"><b>📖 Bab ${all?'Akhir':fr+1}</b><p>${all?W[3].win:W[fr].story}</p><small>💎 ${Object.keys(S.done).length}/4 kristal</small></div>
-  <div class="worlds">${W.map((x,i)=>{const lk=i+1>S.unl;return`<button class="wb ${lk?'lock':''}" ${lk?'disabled':''} onclick="go(${i})"><b>${lk?'🔒':x.ic}</b><span>Dunia ${i+1}: ${x.n}</span>${bar(avg(i))}<small>${S.done[i]?'💎 Kristal didapat':avg(i)+'% dikuasai'}</small></button>`}).join('')}</div>`}
- else{const x=W[w],c=cur,q=c.q;
-  a.innerHTML=`<div class="hd"><button class="g" onclick="back()">← Peta</button><button class="g" onclick="ulang(${w})">↺ Ulang Dunia</button></div>
-  <h2>${x.ic} Dunia ${w+1}: ${x.n}</h2>${scene()}
-  <div class="box">${x.skills.map((s,j)=>`<div class="sk"><span>${s.n}${mm(w,j)>=100?' ✅':''}</span><b>${mm(w,j)}%</b>${bar(mm(w,j))}</div>`).join('')}</div>
-  ${c.win?`<div class="box win"><b>🎉 Dunia Tuntas!</b><p>${x.win}</p><div class="hd"><button onclick="back()">Ke Peta</button><button class="g" onclick="nq()">Latihan Lagi</button></div></div>`:''}
-  <div class="box"><div class="qb ${c.ans!=null?'pop':''}">${c.ans!=null?'🪙':'?'}</div><p>${q.t}</p>
+  <div class="worlds">${W.map((x,i)=>{const lk=i+1>S.unl;return`<button class="wb ${lk?'lock':''}" ${lk?'disabled':''} onclick="go(${i})"><b>${lk?'🔒':x.ic}</b><span>Dunia ${i+1}: ${x.n}</span>${bar(avg(i))}<small>${S.done[i]?'💎 Kristal didapat':avg(i)+'% dikuasai'}</small></button>`}).join('')}</div>`;rap();return}
+ if(!$('cv'))return;const x=W[w];
+ $('wt').textContent=`${x.ic} Dunia ${w+1}: ${x.n}`;
+ $('hb').innerHTML=x.skills.map((s,j)=>`<div class="sk"><span>${s.n}${mm(w,j)>=100?' ✅':''}</span><b>${mm(w,j)}%</b>${bar(mm(w,j))}</div>`).join('');
+ ov();rap()}
+function ov(){const c=cur,x=W[w];let h='';
+ if(G.fin)h=`<div class="box"><b>🏰 Kastil tercapai!</b><p>${x.win}</p><div class="hd"><button onclick="back()">Ke Peta</button><button class="g" onclick="resume()">Latihan Lagi</button></div></div>`;
+ else if(!c)h=`<p class="mu" style="text-align:center">Ketuk layar atau tombol ⬆ untuk melompat. Injak jamur 🍄, kumpulkan koin 🪙, berhenti di gerbang untuk belajar.</p>`;
+ else if(c.ph==='mat')h=`<div class="box"><b>📜 Papan Materi • ${x.skills[c.j].n}</b><p>${MT[w][c.j]}</p><button onclick="cur.ph='q';render()">Siap, buka gerbang! ▶</button></div>`;
+ else{const q=c.q;h=`<div class="box"><div class="qb">❓</div><p>${q.t}</p>
   ${q.o.map((o,i)=>`<button class="opt ${c.ans===i?'ok':(c.tried.includes(i)||c.el===i)?'x':''}" ${c.ans!=null||c.tried.includes(i)||c.el===i?'disabled':''} onclick="ans(${i})">${'ABCD'[i]}. ${o}</button>`).join('')}
   ${c.ans==null?`<button class="g" onclick="hint()" ${c.hint>=3?'disabled':''}>${['💡 Minta Petunjuk','📘 Lihat Contoh','✂️ Coret 1 Jawaban Salah','Bantuan habis'][c.hint]}</button>`:''}
   ${c.hint>=1?`<div class="hint">💡 ${q.h[0]}</div>`:''}${c.hint>=2?`<div class="hint">📘 ${q.h[1]}</div>`:''}
   ${c.fb?`<div class="fb ${c.fb[0]?'ok':'no'}">${c.fb[1]}</div>`:''}
-  ${c.ans!=null?`<button style="margin-top:10px" onclick="nq()">Blok Berikutnya ▶</button>`:''}</div>`}
- if(V==='play')anim();rap()}
-let pp={};
-function scene(){const p=avg(w),f=pp[w]??p;return `<div class="scn" aria-hidden="true"><div class="trk"><span class="fl">🏰</span>${[25,50,75].map(x=>`<span class="en" style="left:${x*.84}%;opacity:${p>=x?0:1}">🍄</span>`).join('')}<span id="hero" class="hero" style="left:${f*.84}%">🏃</span></div></div><p class="mu">Pahlawan 🏃 maju sesuai rata-rata penguasaan (${p}%). Capai 🏰 untuk meraih kristal.</p>`}
-function anim(){const h=$('hero');if(!h)return;const p=avg(w),a=cur.an;cur.an=null;pp[w]=p;if(a)h.classList.add(a);setTimeout(()=>{h.style.left=p*.84+'%'},60)}
+  ${c.ans!=null?`${c.win?'<p><b>🎉 Kedua bar penuh! Kristal menantimu di kastil.</b></p>':''}<button style="margin-top:10px" onclick="resume()">${c.win?'Lari ke Kastil ▶':'Lanjut Berlari ▶'}</button>`:''}</div>`}
+ $('ov').innerHTML=h}
+const CW=800,CV=440,GY=350;let G=null,raf=0,cv,cx;
+const rr=(x,y,w,h,r)=>{cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)};
+function buildPlay(){$('app').innerHTML=`<div class="hd"><button class="g" onclick="back()">← Peta</button><button class="g" onclick="ulang(${w})">↺ Ulang</button></div><h2 id="wt"></h2><div class="stage"><canvas id="cv" aria-label="Arena permainan"></canvas><button class="jb" id="jb" aria-label="Lompat">⬆</button></div><div class="box" id="hb"></div><div id="ov"></div>`;
+ cv=$('cv');const d=Math.min(2,devicePixelRatio||1);cv.width=CW*d;cv.height=CV*d;cx=cv.getContext('2d');cx.setTransform(d,0,0,d,0,0);
+ cv.addEventListener('pointerdown',jump);$('jb').addEventListener('pointerdown',e=>{e.preventDefault();jump()})}
+function initG(){G={x:0,y:0,vy:0,t:0,ts:0,st:'run',stx:800,obs:[],cn:[],sts:[{x:800,o:0,t:0}],flash:0,castle:0,fin:0};genSeg(250,700)}
+function genSeg(a,b){for(let x=a+150;x<b;x+=300+(Math.random()*220|0)){G.obs.push({x,d:0,k:0});for(let i=0;i<5;i++)G.cn.push({x:x-48+i*24,y:50+Math.sin(i/4*Math.PI)*70,got:0})}
+ for(let x=a+60;x<b;x+=420)G.cn.push({x,y:22,got:0});G.obs=G.obs.filter(o=>o.x>G.x-500);G.cn=G.cn.filter(c=>c.x>G.x-500)}
+function jump(){if(V==='play'&&G&&G.st==='run'&&!G.fin&&G.y<1)G.vy=560}
+addEventListener('keydown',e=>{if(V==='play'&&(e.code==='Space'||e.code==='ArrowUp')&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();jump()}});
+function coin(){$('coins').textContent=S.coins}
+function arrive(){if(G.castle){G.fin=1;save();render();return}save();nq()}
+function resume(){const c=cur,last=G.sts[G.sts.length-1];if(last)last.t=1;const cs=!!(c&&c.win);G.fin=0;G.castle=cs;G.stx=G.x+(cs?700:950);genSeg(G.x+250,G.stx-200);G.sts.push({x:G.stx,o:0,t:0,castle:cs});if(G.sts.length>3)G.sts.shift();cur=null;G.st='run';render()}
+function tick(ts){if(V!=='play'||!G||!cx)return;
+ const dt=Math.min(.033,G.ts?(ts-G.ts)/1000:.016);G.ts=ts;G.t+=dt;
+ if(G.st==='run'&&!G.fin){G.x+=110*dt;if(G.x>=G.stx-110){G.x=G.stx-110;G.st='stop';arrive()}}
+ G.vy-=1300*dt;G.y+=G.vy*dt;if(G.y<=0){G.y=0;G.vy=0}
+ G.flash=Math.max(0,G.flash-dt);
+ for(const o of G.obs){if(o.d)continue;if(Math.abs(G.x-o.x)<26&&G.y<26){o.d=G.t;if(G.vy<0&&G.y>14){o.k=1;G.vy=430;S.coins++;coin()}else{o.k=2;G.flash=.6;G.x=Math.max(0,G.x-40)}}}
+ for(const c of G.cn){if(!c.got&&Math.abs(G.x-c.x)<24&&Math.abs(G.y+24-c.y)<28){c.got=1;S.coins++;coin()}}
+ for(const s of G.sts)s.o+=((s.t?1:0)-s.o)*Math.min(1,dt*5);
+ draw();raf=requestAnimationFrame(tick)}
+function hill(off,col,base,amp,f){const c=cx;c.fillStyle=col;c.beginPath();c.moveTo(0,GY);for(let x=0;x<=CW;x+=16)c.lineTo(x,base+Math.sin((x+off)*f)*amp);c.lineTo(CW,GY);c.fill()}
+function gate(x,o){const c=cx;c.fillStyle='#7b8798';rr(x-58,GY-170,22,170,6);c.fill();rr(x+36,GY-170,22,170,6);c.fill();c.fillStyle='#98a4b6';rr(x-62,GY-186,124,26,10);c.fill();
+ const h=130*(1-o);c.fillStyle='rgba(60,70,90,.85)';c.fillRect(x-36,GY-160,72,h);c.strokeStyle='#cfd6e2';c.lineWidth=3;for(let i=-24;i<=24;i+=12){c.beginPath();c.moveTo(x+i,GY-160);c.lineTo(x+i,GY-160+h);c.stroke()}
+ c.fillStyle='#ffc83d';rr(x-20,GY-232,40,40,10);c.fill();c.fillStyle='#1f2a44';c.font='800 26px system-ui';c.textAlign='center';c.fillText('?',x,GY-203)}
+function castle(x){const c=cx;c.fillStyle='#d9c3a8';rr(x-96,GY-200,44,200,6);c.fill();rr(x+52,GY-200,44,200,6);c.fill();c.fillStyle='#ecdcc6';rr(x-72,GY-150,144,150,6);c.fill();c.fillStyle='#6b4a2f';rr(x-24,GY-76,48,76,24);c.fill();
+ c.fillStyle='#e03131';for(const dx of[-74,74]){c.beginPath();c.moveTo(x+dx,GY-200);c.lineTo(x+dx,GY-250);c.lineTo(x+dx+30,GY-236);c.lineTo(x+dx,GY-222);c.fill()}}
+function hero(x,y,t,run){const c=cx,sw=run?Math.sin(t*8):.6,bob=run?Math.abs(Math.sin(t*8))*2:0;c.save();c.translate(x,y-bob);if(G.flash>0&&Math.floor(t*20)%2)c.globalAlpha=.4;
+ c.strokeStyle='#2b3a8f';c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(-5,-16);c.lineTo(-5+sw*10,-3);c.moveTo(6,-16);c.lineTo(6-sw*10,-3);c.stroke();
+ c.fillStyle='#3b5bdb';rr(-14,-42,28,30,11);c.fill();c.fillStyle='#e03131';rr(-14,-42,28,13,9);c.fill();
+ c.fillStyle='#ffd8b5';c.beginPath();c.arc(0,-54,13,0,7);c.fill();
+ c.fillStyle='#e03131';c.beginPath();c.arc(0,-57,13.5,Math.PI,0);c.fill();rr(2,-61,17,6,3);c.fill();
+ c.fillStyle='#222';c.beginPath();c.arc(6,-53,2.2,0,7);c.fill();c.restore()}
+function draw(){const c=cx,cam=G.x-220,t=G.t;
+ let g=c.createLinearGradient(0,0,0,CV);g.addColorStop(0,'#5db8ff');g.addColorStop(.75,'#d6f0ff');g.addColorStop(1,'#f4fbff');c.fillStyle=g;c.fillRect(0,0,CW,CV);
+ c.fillStyle='#fff3b0';c.beginPath();c.arc(690,78,36,0,7);c.fill();
+ c.fillStyle='rgba(255,255,255,.92)';for(let i=0;i<6;i++){const x=((i*270-cam*.15-t*6)%1620+1620)%1620-180,y=44+(i*41)%100,s=.8+(i%3)*.25;c.beginPath();c.arc(x,y,22*s,0,7);c.arc(x+26*s,y-8*s,28*s,0,7);c.arc(x+54*s,y,22*s,0,7);c.fill()}
+ hill(cam*.3,'#a8e6b4',250,46,.006);hill(cam*.55,'#7ad39a',290,40,.009);
+ g=c.createLinearGradient(0,GY,0,CV);g.addColorStop(0,'#c98f57');g.addColorStop(1,'#8f5f36');c.fillStyle=g;c.fillRect(0,GY,CW,CV-GY);
+ c.fillStyle='#4fc25a';c.fillRect(0,GY-2,CW,16);c.fillStyle='#6fd66b';c.fillRect(0,GY-2,CW,6);
+ for(let k=Math.floor((cam-100)/170);k<Math.floor((cam+CW)/170)+1;k++){const x=k*170+Math.abs((k*7919)%61)-cam,u=Math.abs((k*131)%7);
+  if(u<2){c.fillStyle='#8a5a33';rr(x-5,GY-52,10,52,4);c.fill();c.fillStyle='#3fae5a';c.beginPath();c.arc(x,GY-62,28,0,7);c.arc(x-18,GY-48,20,0,7);c.arc(x+18,GY-48,20,0,7);c.fill()}
+  else if(u<5){c.fillStyle='#46b862';c.beginPath();c.arc(x,GY-8,15,0,7);c.arc(x+16,GY-6,12,0,7);c.arc(x-14,GY-5,11,0,7);c.fill()}}
+ for(const s of G.sts){const x=s.x-cam;if(x<-130||x>CW+130)continue;s.castle?castle(x):gate(x,s.o)}
+ for(const o of G.obs){const x=o.x-cam;if(x<-40||x>CW+40)continue;let k=1;if(o.d){k=1-(t-o.d)*4;if(k<=0)continue}
+  c.save();c.translate(x,GY);c.scale(1,o.k===1?k:1);c.globalAlpha=o.k===2?k:1;
+  c.fillStyle='#b5651d';c.beginPath();c.arc(0,-14,19,Math.PI,0);c.fill();c.fillStyle='#f6e7c8';rr(-13,-14,26,14,6);c.fill();
+  c.fillStyle='#fff';c.beginPath();c.arc(-8,-24,4,0,7);c.arc(8,-22,3,0,7);c.fill();c.fillStyle='#222';c.beginPath();c.arc(-5,-9,2,0,7);c.arc(5,-9,2,0,7);c.fill();c.restore()}
+ for(const q of G.cn){if(q.got)continue;const x=q.x-cam;if(x<-20||x>CW+20)continue;const y=GY-q.y+Math.sin(t*3+q.x)*3,w=Math.abs(Math.cos(t*3+q.x*.05))*9+3;c.fillStyle='#ffc83d';c.beginPath();c.ellipse(x,y,w,10,0,0,7);c.fill();c.strokeStyle='#e09a00';c.lineWidth=2;c.stroke()}
+ c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(220,GY+3,Math.max(8,19-G.y*.09),5,0,0,7);c.fill();
+ hero(220,GY-G.y,t,G.st==='run'&&!G.fin&&G.y<1);
+ if(G.t<12){c.fillStyle='rgba(31,42,68,.85)';c.font='700 19px system-ui';c.textAlign='center';c.fillText('Ketuk layar untuk melompat!',CW/2,42)}}
 const qt=x=>String(x||'').replace(/"/g,'&quot;');
 function idf(k,v){S[k]=v;save()}
 function ready(){return S.name.trim()&&S.kelas.trim()&&S.absen.trim()}
@@ -141,24 +186,24 @@ async function sync(){if(syn||!S.q.length||!navigator.onLine||API.startsWith('GA
  try{const b=S.q.slice(0,50),r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kode:KODE,events:b})}),j=await r.json();
   if(j.ok){const d=new Set(j.ids);S.q=S.q.filter(e=>!d.has(e.id));save();hud();syn=false;if(S.q.length)return sync()}}catch(e){}
  syn=false;hud()}
-function go(i){if(!ready()){$('idm').textContent='Isi nama, kelas, dan nomor absen dulu ya.';return}w=i;S.seen=1;save();V='play';nq()}
+function go(i){if(!ready()){$('idm').textContent='Isi nama, kelas, dan nomor absen dulu ya.';return}w=i;S.seen=1;save();V='play';cur=null;buildPlay();initG();render();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 function back(){V='map';render()}
 function nq(){const x=W[w],ms=x.skills.map((_,j)=>mm(w,j)),all=ms.every(m=>m>=100);
  const j=all?Math.random()*2|0:ms.indexOf(Math.min(...ms)),pool=x.skills[j].q;let qi=Math.random()*pool.length|0;
  if(pool.length>1&&last[w+'.'+j]===qi)qi=(qi+1)%pool.length;last[w+'.'+j]=qi;
- cur={j,q:pool[qi](),hint:0,tried:[],el:null,ans:null,wrong:false,ws:0,fb:null,win:false};V='play';render()}
+ cur={j,q:pool[qi](),hint:0,tried:[],el:null,ans:null,wrong:false,ws:0,fb:null,win:false,ph:'mat'};render();const o=$('ov');if(o&&o.scrollIntoView)o.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function hint(){const c=cur,s=sk();if(c.hint===0)s.h++;c.hint=Math.min(3,c.hint+1);
  if(c.hint===3){const o=c.q.o.map((_,i)=>i).filter(i=>i!==c.q.a&&!c.tried.includes(i));c.el=o.length?R(o):null}save();render()}
 function sk(){const k=w+'.'+cur.j;return S.st[k]=S.st[k]||{a:0,c:0,h:0}}
 function ans(i){const c=cur,s=sk(),k=w+'.'+c.j;if(c.ans!=null)return;s.a++;
- if(i===c.q.a){c.ans=i;c.an='jump';s.c++;const g=c.wrong?10:[34,25,15,15][c.hint];S.m[k]=Math.min(100,mm(w,c.j)+g);S.coins+=c.hint?1:2;
+ if(i===c.q.a){c.ans=i;s.c++;if(G&&G.sts.length)G.sts[G.sts.length-1].t=1;const g=c.wrong?10:[34,25,15,15][c.hint];S.m[k]=Math.min(100,mm(w,c.j)+g);S.coins+=c.hint?1:2;
   c.fb=[1,`✅ Benar! +${g}% penguasaan. ${c.q.e}`];
   if([0,1].every(j=>mm(w,j)>=100)&&!S.done[w]){S.done[w]=1;S.unl=Math.min(4,Math.max(S.unl,w+2));c.win=true;S.coins+=10}}
- else{c.an='bonk';c.tried.push(i);if(!c.wrong){c.wrong=true;S.m[k]=Math.max(0,mm(w,c.j)-8)}c.ws++;
+ else{c.tried.push(i);if(!c.wrong){c.wrong=true;S.m[k]=Math.max(0,mm(w,c.j)-8)}c.ws++;
   if(c.ws>=2&&c.hint<2)c.hint=2;
   c.fb=[0,c.ws>=2?'Belum tepat. Contoh terkerjakan dibuka otomatis untuk membantumu. Coba lagi!':'Belum tepat, tidak apa-apa. Coba pilihan lain atau minta petunjuk.']}
  ev(i===c.q.a);save();render();sync()}
-function ulang(i){W[i].skills.forEach((_,j)=>S.m[i+'.'+j]=0);save();nq()}
+function ulang(i){W[i].skills.forEach((_,j)=>S.m[i+'.'+j]=0);save();go(i)}
 function exp(){try{$('code').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('cm').textContent='Salin kode di atas dan simpan (catatan HP/WhatsApp).'}catch(e){$('cm').textContent='Gagal membuat kode.'}}
 function imp(){try{const d=JSON.parse(decodeURIComponent(escape(atob($('code').value.trim()))));if(typeof d!=='object'||!d)throw 0;S=Object.assign(D(),d);save();V='map';render();$('cm').textContent='Progres berhasil dimuat ✔'}catch(e){$('cm').textContent='Kode tidak valid.'}}
 function rst(){const b=$('rs');if(b.dataset.a!=='1'){b.dataset.a='1';b.textContent='Klik lagi untuk reset';return}b.dataset.a='0';b.textContent='Reset Semua';{const q=S.q;S=D();S.q=q}V='map';save();render()}
