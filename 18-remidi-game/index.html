@@ -110,8 +110,8 @@ const $=id=>document.getElementById(id);
 const bar=m=>`<div class="bar" role="img" aria-label="Penguasaan ${m} persen">${[...Array(10)].map((_,i)=>`<i class="${m>=(i+1)*10-4?'on':''}"></i>`).join('')}</div>`;
 const mm=(i,j)=>S.m[i+'.'+j]||0;
 const avg=i=>Math.round(W[i].skills.reduce((s,_,j)=>s+mm(i,j),0)/2);
-function top(){$('coins').textContent=S.coins;$('net').textContent=(navigator.onLine?'🟢 Online':'🟠 Offline: tetap bisa main')+(S.q.length?' • 📤 '+S.q.length+' menunggu kirim':' • ✅ Terkirim')}
-function render(){top();const a=$('app');
+function hud(){$('coins').textContent=S.coins;$('net').textContent=(navigator.onLine?'🟢 Online':'🟠 Offline: tetap bisa main')+(S.q.length?' • 📤 '+S.q.length+' menunggu kirim':' • ✅ Terkirim')}
+function render(){hud();const a=$('app');
  if(V==='map'){const fr=Math.min(S.unl,4)-1,all=[0,1,2,3].every(i=>S.done[i]);
   a.innerHTML=`<div class="box"><b>🪪 Identitas Petualang</b><label for="nm">Nama</label><input id="nm" value="${qt(S.name)}" maxlength="40" oninput="idf('name',this.value)"><label for="kl">Kelas</label><input id="kl" value="${qt(S.kelas)}" maxlength="8" placeholder="contoh: 7A" oninput="idf('kelas',this.value)"><label for="ab">Nomor absen</label><input id="ab" inputmode="numeric" value="${qt(S.absen)}" maxlength="3" oninput="idf('absen',this.value)"><p id="idm" class="mu">Tulis dengan benar agar nilaimu tercatat di guru.</p></div>
   <details class="box how" ${S.seen?'':'open'}><summary>🎮 Cara Bermain</summary><ol><li>Tujuan: kalahkan Kabut Miskonsepsi dan kumpulkan 4 kristal 💎.</li><li>Pilih dunia di peta. Dunia baru terbuka setelah dunia sebelumnya tuntas.</li><li>Baca soal, lalu ketuk satu blok “?” sebagai jawabanmu.</li><li>Benar: blok jadi 🪙, bar penguasaan naik, pahlawan 🏃 berlari ke 🏰 dan menginjak jamur 🍄. Salah: blok dicoret, bar turun sedikit, pilih blok lain.</li><li>Butuh bantuan? Tekan tombol bertahap: 💡 petunjuk, 📘 contoh, ✂️ coret jawaban. Makin sedikit bantuan, makin besar kenaikan bar.</li><li>Dunia tuntas saat kedua bar 100%. Soal selalu berganti angka; pakai ↺ Ulang Dunia untuk latihan lagi.</li><li>Tanpa sinyal tetap aman: progres tersimpan otomatis, dan Kode Simpan di bawah untuk cadangan.</li></ol></details>
@@ -139,8 +139,8 @@ function ev(ok){const c=cur;S.q.push({id:Date.now().toString(36)+Math.random().t
 let syn=false;
 async function sync(){if(syn||!S.q.length||!navigator.onLine||API.startsWith('GANTI'))return;syn=true;
  try{const b=S.q.slice(0,50),r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kode:KODE,events:b})}),j=await r.json();
-  if(j.ok){const d=new Set(j.ids);S.q=S.q.filter(e=>!d.has(e.id));save();top();syn=false;if(S.q.length)return sync()}}catch(e){}
- syn=false;top()}
+  if(j.ok){const d=new Set(j.ids);S.q=S.q.filter(e=>!d.has(e.id));save();hud();syn=false;if(S.q.length)return sync()}}catch(e){}
+ syn=false;hud()}
 function go(i){if(!ready()){$('idm').textContent='Isi nama, kelas, dan nomor absen dulu ya.';return}w=i;S.seen=1;save();V='play';nq()}
 function back(){V='map';render()}
 function nq(){const x=W[w],ms=x.skills.map((_,j)=>mm(w,j)),all=ms.every(m=>m>=100);
@@ -165,7 +165,7 @@ function rst(){const b=$('rs');if(b.dataset.a!=='1'){b.dataset.a='1';b.textConte
 function rap(){let h='<table><tr><th>Dunia</th><th>Keterampilan</th><th>Dikuasai</th><th>Jawab</th><th>Benar</th><th>Pakai bantuan</th></tr>';
  W.forEach((x,i)=>x.skills.forEach((s,j)=>{const t=S.st[i+'.'+j]||{a:0,c:0,h:0};h+=`<tr><td>${i+1}</td><td>${s.n}</td><td>${mm(i,j)}%</td><td>${t.a}</td><td>${t.c}</td><td>${t.h}</td></tr>`}));
  $('rap').innerHTML=`<p>${S.name||'Tanpa nama'} • 🪙 ${S.coins} • 💎 ${Object.keys(S.done).length}/4</p>`+h+'</table>'}
-addEventListener('online',()=>{top();sync()});addEventListener('offline',top);
+addEventListener('online',()=>{hud();sync()});addEventListener('offline',hud);
 load();render();sync();setInterval(sync,30000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
