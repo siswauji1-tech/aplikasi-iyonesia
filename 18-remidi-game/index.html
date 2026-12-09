@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ekspedisi Kristal Sains</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Game platformer IPA kelas VII SMP bergaya Mario dan pixel Minecraft: pahlawan berlari menuju kastil, melompat memukul blok jawaban, dan menginjak jamur miskonsepsi. Siswa menjelajahi 4 dunia (pengukuran, materi, suhu dan kalor, gerak dan gaya), menjawab blok soal, memakai petunjuk bertahap, dan mengisi bar penguasaan untuk merebut kristal. Progres tersimpan otomatis dan bisa dimainkan tanpa sinyal.">
+<style>
+:root{--sky:#7ecbff;--card:#fff8e1;--ink:#2b2b2b;--gold:#ffcf33;--grass:#5cb85c;--dirt:#8b5a2b;--bad:#c62828;--good:#1b7f3b;--acc:#6a4cc2;--mute:#5c5340;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#14233f;--card:#2a2438;--ink:#f4efe0;--mute:#c9c0a8;--grass:#3f8f47;--good:#6fdc8c;--bad:#ff8a80;--acc:#b9a4ff}}
+:root[data-theme=dark]{--sky:#14233f;--card:#2a2438;--ink:#f4efe0;--mute:#c9c0a8;--grass:#3f8f47;--good:#6fdc8c;--bad:#ff8a80;--acc:#b9a4ff}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--sky);color:var(--ink);font:600 16px/1.55 ui-monospace,"Courier New",monospace;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sky);z-index:10}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:1.4rem;margin:0}h2{font-size:1.15rem;margin:10px 0}
+.box{background:var(--card);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px;margin:12px 0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,textarea{font:inherit;color:var(--ink)}
+button{background:var(--gold);border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 12px;min-height:44px;cursor:pointer;font-weight:800}
+button:active{transform:translate(3px,3px);box-shadow:none}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.g{background:var(--card)}
+input,textarea{background:var(--card);border:3px solid var(--ink);padding:8px;width:100%;min-height:44px}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.wb{display:grid;gap:4px;text-align:left;background:var(--grass)}
+.wb b{font-size:2rem}.wb.lock{background:#8d8d8d;color:#222}
+.bar{display:flex;gap:2px;border:3px solid var(--ink);padding:2px;background:var(--card)}
+.bar i{flex:1;height:14px;background:rgba(0,0,0,.18)}.bar i.on{background:var(--good);background:#37b24d}
+.sk{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:.85rem}
+.sk .bar{grid-column:1/3}
+.qb{width:64px;height:64px;display:grid;place-items:center;font-size:2rem;background:var(--gold);border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin-bottom:8px}
+.qb.pop{animation:pop .5s}
+@keyframes pop{0%{transform:translateY(0)}40%{transform:translateY(-22px)}100%{transform:translateY(0)}}
+.opt{display:block;width:100%;text-align:left;background:var(--card);margin:8px 0}
+.opt.x{background:#bbb;text-decoration:line-through;color:#333}
+.opt.ok{background:#8be0a0;color:#111}
+.fb{padding:10px;border:3px solid var(--ink);margin-top:8px}.fb.ok{background:#8be0a0;color:#111}.fb.no{background:#ffd0cc;color:#111}
+.hint{background:#e3dcff;color:#111;border:3px dashed var(--ink);padding:10px;margin-top:8px}
+.story{border-left:10px solid var(--acc)}
+small,.mu{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{border:2px solid var(--ink);padding:4px;text-align:left}
+.sc{overflow-x:auto}
+.win{background:var(--gold);color:#111}
+@media(prefers-reduced-motion:reduce){.qb.pop{animation:none}}
+.scn{border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:12px 0}
+.trk{position:relative;height:100px;background:linear-gradient(var(--sky) 0 72%,var(--grass) 72% 86%,var(--dirt) 86%)}
+.hero,.en{position:absolute;bottom:20%;font-size:2rem;line-height:1}
+.hero{transition:left .8s ease-in-out}
+.fl{position:absolute;right:2%;bottom:20%;font-size:2.4rem}
+.hero.jump{animation:jmp .55s}.hero.bonk{animation:bnk .4s}
+@keyframes jmp{50%{transform:translateY(-44px)}}
+@keyframes bnk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.opt::before{content:"?";display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;background:var(--gold);border:3px solid var(--ink);color:#111;text-decoration:none}
+.opt.ok::before{content:"🪙"}.opt.x::before{content:"✖";background:#999}
+.how li{margin:4px 0}
+@media(prefers-reduced-motion:reduce){.hero.jump,.hero.bonk{animation:none}.hero{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="hd"><h1>⛏️ Ekspedisi Kristal Sains</h1><span id="sv" class="mu">…</span></div>
+<div class="hd mu"><span>🪙 <b id="coins">0</b></span><span id="net"></span></div>
+<div id="app"></div>
+<details class="box"><summary>💾 Simpan &amp; Pindah Perangkat (anti-hilang)</summary>
+<p class="mu">Progres tersimpan otomatis di perangkat ini dan tetap jalan tanpa sinyal. Salin Kode Simpan sebagai cadangan, tempel di perangkat lain untuk lanjut.</p>
+<textarea id="code" rows="3" aria-label="Kode simpan"></textarea>
+<div class="hd" style="margin-top:8px"><button onclick="exp()">Buat Kode</button><button class="g" onclick="imp()">Muat dari Kode</button><button class="g" onclick="sync()">Kirim Sekarang</button><button class="g" id="rs" onclick="rst()">Reset Semua</button></div>
+<p id="cm" class="mu"></p></details>
+<details class="box"><summary>📋 Rapor Guru</summary><div class="sc" id="rap"></div></details>
+<p class="mu"><small>Dasar rancangan: permainan digital terbukti membantu belajar bila ada tujuan jelas, umpan balik, dan dukungan (meta-analisis Wouters dkk. 2013; Clark dkk. 2016); scaffolding yang memudar (Vygotsky, Wood dkk. 1976); belajar tuntas (Bloom 1968); memori jangka panjang lewat pengulangan soal baru.</small></p>
+</main>
+<script>
+const R=a=>a[Math.random()*a.length|0],sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const f=x=>(+x.toFixed(2)).toString().replace('.',',');
+function mk(t,r,w,h1,h2,e){r=String(r);w=[...new Set(w.map(String))].filter(x=>x!==r).slice(0,3);const o=sh([r,...w]);return{t,o,a:o.indexOf(r),h:[h1,h2],e}}
+const st=(t,r,w,h1,h2,e)=>()=>mk(t,r,w,h1,h2,e);
+const CH=['pagar besi berkarat','kertas dibakar jadi abu','susu menjadi basi','nasi menjadi basi'],PH=['daun kering dirajang','air menguap','es batu mencair','gula larut di air','kaca dipecah'];
+const BL=[[150,70,350,20],[200,80,300,30],[100,90,400,40],[300,60,100,20]],GG=[[70,50,40,40],[40,30,20,25],[60,40,20,20],[50,30,10,35]];
+const W=[
+{n:'Hutan Ukur',ic:'📏',story:'Kabut Miskonsepsi menyelimuti Desa Konoha dan mencuri 4 Kristal Sains. Penjaga hutan memberimu penggaris tua yang angka nolnya pudar. Ukur dengan teliti untuk mengusir kabut pertama!',win:'Kabut hutan menipis. Kristal Ukur kembali! Jalan ke Gua Materi terbuka.',
+ skills:[{n:'Baca Skala',q:[()=>{const s=1+Math.random()*5|0,l=8+Math.random()*13|0;return mk(`Angka nol penggaris pudar. Ujung kiri benda di ${s} cm, ujung kanan di ${s+l} cm. Panjang benda?`,l+' cm',[(s+l)+' cm',(s+l+1)+' cm',(l-1)+' cm'],'Nol pudar: jangan baca angka ujung kanan saja. Panjang = x₂ − x₁.',`Contoh: kiri 3 cm, kanan 9 cm → 9 − 3 = 6 cm. Sekarang hitung ${s+l} − ${s}.`,`Panjang = ${s+l} − ${s} = ${l} cm.`)},
+ st('Tiga siswa mengukur meja yang sama: 119 cm, 120 cm, 121 cm. Pernyataan paling tepat?','Hasilnya 120 cm (rata-rata); pengukuran berulang mengurangi pengaruh perbedaan hasil, tetapi tidak menghilangkan semua kesalahan',['Meja berubah panjangnya sampai 2 cm','Ditulis 121 cm karena paling besar','Rata-rata menghilangkan semua kesalahan'],'Apakah mengulang pengukuran bisa menghapus 100% kesalahan, atau hanya mengurangi?','Contoh: 10, 12, 11 → rata-rata 11. Nilainya lebih stabil, tetapi alat aus tetap memengaruhi.','Rata-rata = (119+120+121)/3 = 120 cm.')]},
+ {n:'Uji Adil',q:[st('Kertas datar dan kertas diremas (massa sama) dijatuhkan. Percobaan 2: kertas datar dilepas lebih dulu. Analisis yang benar?','Variabel bebas: bentuk kertas; percobaan 2 tidak adil karena waktu lepas berbeda',['Variabel bebas: waktu jatuh; semua percobaan sah','Variabel bebas: tinggi; percobaan 2 terbaik','Variabel terikat: massa kertas'],'Uji adil: hanya SATU hal yang sengaja dibedakan. Cek waktu lepas!','Contoh: menguji pupuk pada tanaman → hanya pupuk yang beda; air, cahaya, pot sama.','Bentuk = variabel bebas; waktu lepas harus dikontrol sama.'),
+ st('Menguji pengaruh bentuk kertas pada waktu jatuh. Yang HARUS dibuat sama (variabel kontrol)?','Massa kertas, tinggi jatuh, dan waktu dilepas',['Bentuk kertas','Waktu jatuh','Tidak ada yang perlu sama'],'Variabel kontrol = hal yang dijaga tetap supaya perbandingan adil.','Bentuk = yang diuji, waktu jatuh = yang diamati; sisanya dijaga sama.','Massa, tinggi, dan waktu lepas dijaga sama.')]}]},
+{n:'Gua Materi',ic:'🪨',story:'Di dalam gua, torch berkedip dan berbagai zat tergeletak: air suling, teh manis, es batu, besi berkarat. Si Kabut menyamar jadi benda biasa. Kenali partikel dan perubahannya!',win:'Gua bersinar. Kristal Materi diraih! Api Kantin menanti di Dunia 3.',
+ skills:[{n:'Partikel & Zat',q:[st('Air suling, udara, teh manis, tanah kebun. Pengelompokan tepat?','Air suling zat murni; udara, teh manis, tanah kebun campuran',['Air suling dan udara zat murni','Hanya tanah kebun campuran','Semuanya zat murni'],'Udara berisi banyak gas (N₂, O₂, CO₂) yang bercampur.','Zat murni = satu jenis zat (H₂O). Campuran = beberapa zat bercampur tanpa ikatan baru.','Udara = campuran gas.'),
+ st('Teh dituang ke gelas: bentuk ikut gelas, volume tetap. Es mencair dan luar gelas berembun. Pasangan tepat?','Model Q (berdekatan, tidak teratur); mencair dan mengembun',['Model P teratur; membeku dan menguap','Model S berjauhan; mencair dan menyublim','Model P rapat; mengembun dan mencair'],'Zat cair: partikel bergeser, bentuk ikut wadah. Embun dari uap air udara.','P = rapat teratur, Q = dekat tidak teratur, S = jauh bebas.','Cair = Q; uap air udara mendingin = mengembun.'),
+ st('Aroma masakan kantin menyebar ke seluruh ruangan. Penyebabnya?','Partikel gas bergerak bebas ke segala arah',['Partikel gas diam','Partikel gas hanya bergerak ke atas','Partikel gas saling terikat rapat'],'Bau tercium ke samping dan belakang, bukan hanya atas.','Gas: partikel berjauhan dan bergerak acak ke segala arah.','Gerak bebas partikel gas membuat aroma menyebar.')]},
+ {n:'Fisika vs Kimia',q:[()=>{const c=R(CH);return mk('Mana yang perubahan KIMIA?',c,sh(PH).slice(0,3),'Cari yang menghasilkan ZAT BARU (karat, abu, bau basi, gas).','Contoh: air menguap tetap H₂O (fisika). Kertas dibakar jadi abu dan asap (kimia).',`${c} menghasilkan zat baru.`)},()=>{const p=R(PH);return mk('Mana yang perubahan FISIKA?',p,sh(CH).slice(0,3),'Fisika: hanya bentuk, ukuran, atau wujud berubah, zat sama.','Contoh: es mencair tetap H₂O. Besi berkarat jadi zat baru (kimia).',`${p} tidak membentuk zat baru.`)}]}]},
+{n:'Dapur Api',ic:'🔥',story:'Kantin sekolah bergejolak! Termometer tua berskala °F, air mendidih, dan es melebur. Si Kabut bersembunyi di angka-angka. Hitung suhu dan kalor untuk memadamkannya!',win:'Api padam. Kristal Kalor milikmu! Satu langkah lagi: Jalur Gerak.',
+ skills:[{n:'Suhu & Grafik',q:[()=>{const c=R([20,25,30,35,40,45,50]),F=c*9/5+32;return mk(`Termometer kantin menunjukkan ${F} °F. Berapa °C?`,c+' °C',[(F-32)+' °C',(F-32)*5+' °C',(c+5)+' °C'],'Kurangi 32, kali 5, bagi 9.',`Contoh: 212 °F → 212−32=180; 180×5=900; 900÷9=100 °C. Sekarang mulai dari ${F}−32.`,`(${F}−32)×5÷9 = ${c} °C.`)},
+ st('Grafik pemanasan es: bagian mendatar di 0 °C berarti…','Kalor dipakai mengubah wujud es menjadi air, suhu tetap',['Pemanas berhenti memberi kalor','Kalor menaikkan suhu es','Es sudah menjadi uap'],'Pemanas tetap menyala, tetapi termometer tidak naik. Ke mana kalornya?','Kalor lebur: dipakai memutus ikatan partikel es, bukan menaikkan suhu.','Q = m·L terjadi saat suhu tetap.')]},
+ {n:'Kalor & Azas Black',q:[()=>{const m=R([0.5,1,2]),d=R([20,30,40]),Q=m*4200*d;return mk(`Memanaskan ${f(m)} kg air naik ${d} °C (c = 4.200 J/kg°C). Kalor yang diserap?`,Q+' J',[m*d+' J',m*4200+' J',Q/2+' J'],'Q = m × c × ΔT. ΔT sudah diketahui.',`Contoh: 2 kg, ΔT 50 → 2×4.200×50 = 420.000 J. Sekarang ${f(m)}×4.200×${d}.`,`Q = ${f(m)}×4.200×${d} = ${Q} J.`)},
+ ()=>{const[a,T1,b,T2]=R(BL),r=(a*T1+b*T2)/(a+b);return mk(`Campur ${a} g air ${T1} °C dengan ${b} g air ${T2} °C dalam wadah terisolasi. Suhu akhir?`,f(r)+' °C',[f((T1+T2)/2)+' °C',T1+' °C',T2+' °C'],'Rata-rata berbobot: (m₁T₁ + m₂T₂) ÷ (m₁+m₂). Hasil lebih dekat ke air yang lebih banyak.',`Contoh: 200 g 80 °C + 300 g 30 °C → (16.000+9.000)÷500 = 50 °C.`,`(${a}×${T1}+${b}×${T2})÷${a+b} = ${f(r)} °C.`)}]}]},
+{n:'Jalur Gerak',ic:'🚲',story:'Kristal terakhir tersembunyi di kebun pisang. Rani berjalan, Bima bersepeda, dan gerobak sampah harus didorong. Kuasai gerak dan gaya untuk mengalahkan Kabut Miskonsepsi sepenuhnya!',win:'Kabut Miskonsepsi sirna! Keempat Kristal Sains kembali. Kamu Penjaga Konoha! Main ulang kapan saja untuk memperkuat ingatan.',
+ skills:[{n:'GLB & GLBB',q:[()=>{const g=Math.random()<.5;let s,r;if(g){const k=R([2,3,4]);s=[0,2*k,4*k,6*k];r='GLB (kecepatan tetap)'}else{s=R([[0,2,8,18],[0,1,4,9],[0,3,12,27]]);r='GLBB dipercepat'}return mk(`Jarak tempuh tiap 2 detik: ${s.join(', ')} m. Jenis gerak?`,r,[g?'GLBB dipercepat':'GLB (kecepatan tetap)','Benda diam','GLBB diperlambat'],'Lihat selisih jarak tiap 2 detik: tetap atau makin besar?','Contoh: 0,3,6,9 → selisih 3,3,3 (GLB). 0,2,8,18 → 2,6,10 (GLBB).',`Selisih: ${s.slice(1).map((v,i)=>v-s[i]).join(', ')}.`)},
+ st('Kendaraan K kecepatan tetap; L mulai diam, kecepatan bertambah teratur. Yang benar?','K = GLB, L = GLBB',['K = GLBB, L = GLB','Keduanya GLB karena lintasan lurus','Keduanya GLBB'],'Beraturan = kecepatan tetap. Berubah beraturan = kecepatan berubah teratur.','Lintasan lurus ada di keduanya; yang membedakan adalah kecepatannya.','K tetap → GLB; L bertambah teratur → GLBB.')]},
+ {n:'Gaya & Newton II',q:[()=>{const[a,b,fr,m]=R(GG),S=a+b-fr,r=S/m;return mk(`Gerobak ${m} kg didorong dua murid dengan gaya ${a} N dan ${b} N searah, melawan gesekan ${fr} N. Percepatannya?`,f(r)+' m/s²',[f((a+b)/m)+' m/s²',f((a+b+fr)/m)+' m/s²',S+' m/s²'],'Langkah 1: resultan ΣF = (searah) − (lawan). Langkah 2: a = ΣF ÷ m.',`Contoh: 40+30 N lawan 20 N, m 25 kg → ΣF=50; a=50÷25=2 m/s². Sekarang ΣF = ${a+b} − ${fr}.`,`ΣF=${S} N; a=${S}÷${m}=${f(r)} m/s².`)},
+ st('Kertas jatuh dipengaruhi gravitasi bumi dan hambatan udara. Pengelompokan tepat?','Gravitasi = gaya tak sentuh; hambatan udara = gaya sentuh',['Gravitasi gaya sentuh; udara tak sentuh','Keduanya tak sentuh','Keduanya sentuh'],'Apakah Bumi harus menyentuh kertas agar menariknya?','Tak sentuh: bekerja dari jauh (gravitasi, magnet). Sentuh: ada kontak (otot, gesek, udara).','Molekul udara menumbuk kertas = sentuh.')]}]}];
+const API='https://script.google.com/macros/s/AKfycbxzc26sa-Yz_AT1-OqKXXW3yJSHAzEn2VyaNhTILBOUlxch-aVKxGvdi-xVZ5DPxFwL/exec',KODE='REMIDIKU';
+const K='sains7v1',D=()=>({name:'',kelas:'',absen:'',q:[],unl:1,m:{},st:{},coins:0,done:{}});
+let S=D(),V='map',w=0,cur=null,last={};
+function save(){try{localStorage.setItem(K,JSON.stringify(S));sv('💾 Tersimpan')}catch(e){sv('⚠️ Pakai Kode Simpan')}}
+function sv(t){document.getElementById('sv').textContent=t}
+function load(){try{const t=localStorage.getItem(K);if(t)S=Object.assign(D(),JSON.parse(t))}catch(e){}}
+const $=id=>document.getElementById(id);
+const bar=m=>`<div class="bar" role="img" aria-label="Penguasaan ${m} persen">${[...Array(10)].map((_,i)=>`<i class="${m>=(i+1)*10-4?'on':''}"></i>`).join('')}</div>`;
+const mm=(i,j)=>S.m[i+'.'+j]||0;
+const avg=i=>Math.round(W[i].skills.reduce((s,_,j)=>s+mm(i,j),0)/2);
+function top(){$('coins').textContent=S.coins;$('net').textContent=(navigator.onLine?'🟢 Online':'🟠 Offline: tetap bisa main')+(S.q.length?' • 📤 '+S.q.length+' menunggu kirim':' • ✅ Terkirim')}
+function render(){top();const a=$('app');
+ if(V==='map'){const fr=Math.min(S.unl,4)-1,all=[0,1,2,3].every(i=>S.done[i]);
+  a.innerHTML=`<div class="box"><b>🪪 Identitas Petualang</b><label for="nm">Nama</label><input id="nm" value="${qt(S.name)}" maxlength="40" oninput="idf('name',this.value)"><label for="kl">Kelas</label><input id="kl" value="${qt(S.kelas)}" maxlength="8" placeholder="contoh: 7A" oninput="idf('kelas',this.value)"><label for="ab">Nomor absen</label><input id="ab" inputmode="numeric" value="${qt(S.absen)}" maxlength="3" oninput="idf('absen',this.value)"><p id="idm" class="mu">Tulis dengan benar agar nilaimu tercatat di guru.</p></div>
+  <details class="box how" ${S.seen?'':'open'}><summary>🎮 Cara Bermain</summary><ol><li>Tujuan: kalahkan Kabut Miskonsepsi dan kumpulkan 4 kristal 💎.</li><li>Pilih dunia di peta. Dunia baru terbuka setelah dunia sebelumnya tuntas.</li><li>Baca soal, lalu ketuk satu blok “?” sebagai jawabanmu.</li><li>Benar: blok jadi 🪙, bar penguasaan naik, pahlawan 🏃 berlari ke 🏰 dan menginjak jamur 🍄. Salah: blok dicoret, bar turun sedikit, pilih blok lain.</li><li>Butuh bantuan? Tekan tombol bertahap: 💡 petunjuk, 📘 contoh, ✂️ coret jawaban. Makin sedikit bantuan, makin besar kenaikan bar.</li><li>Dunia tuntas saat kedua bar 100%. Soal selalu berganti angka; pakai ↺ Ulang Dunia untuk latihan lagi.</li><li>Tanpa sinyal tetap aman: progres tersimpan otomatis, dan Kode Simpan di bawah untuk cadangan.</li></ol></details>
+  <div class="box story"><b>📖 Bab ${all?'Akhir':fr+1}</b><p>${all?W[3].win:W[fr].story}</p><small>💎 ${Object.keys(S.done).length}/4 kristal</small></div>
+  <div class="worlds">${W.map((x,i)=>{const lk=i+1>S.unl;return`<button class="wb ${lk?'lock':''}" ${lk?'disabled':''} onclick="go(${i})"><b>${lk?'🔒':x.ic}</b><span>Dunia ${i+1}: ${x.n}</span>${bar(avg(i))}<small>${S.done[i]?'💎 Kristal didapat':avg(i)+'% dikuasai'}</small></button>`}).join('')}</div>`}
+ else{const x=W[w],c=cur,q=c.q;
+  a.innerHTML=`<div class="hd"><button class="g" onclick="back()">← Peta</button><button class="g" onclick="ulang(${w})">↺ Ulang Dunia</button></div>
+  <h2>${x.ic} Dunia ${w+1}: ${x.n}</h2>${scene()}
+  <div class="box">${x.skills.map((s,j)=>`<div class="sk"><span>${s.n}${mm(w,j)>=100?' ✅':''}</span><b>${mm(w,j)}%</b>${bar(mm(w,j))}</div>`).join('')}</div>
+  ${c.win?`<div class="box win"><b>🎉 Dunia Tuntas!</b><p>${x.win}</p><div class="hd"><button onclick="back()">Ke Peta</button><button class="g" onclick="nq()">Latihan Lagi</button></div></div>`:''}
+  <div class="box"><div class="qb ${c.ans!=null?'pop':''}">${c.ans!=null?'🪙':'?'}</div><p>${q.t}</p>
+  ${q.o.map((o,i)=>`<button class="opt ${c.ans===i?'ok':(c.tried.includes(i)||c.el===i)?'x':''}" ${c.ans!=null||c.tried.includes(i)||c.el===i?'disabled':''} onclick="ans(${i})">${'ABCD'[i]}. ${o}</button>`).join('')}
+  ${c.ans==null?`<button class="g" onclick="hint()" ${c.hint>=3?'disabled':''}>${['💡 Minta Petunjuk','📘 Lihat Contoh','✂️ Coret 1 Jawaban Salah','Bantuan habis'][c.hint]}</button>`:''}
+  ${c.hint>=1?`<div class="hint">💡 ${q.h[0]}</div>`:''}${c.hint>=2?`<div class="hint">📘 ${q.h[1]}</div>`:''}
+  ${c.fb?`<div class="fb ${c.fb[0]?'ok':'no'}">${c.fb[1]}</div>`:''}
+  ${c.ans!=null?`<button style="margin-top:10px" onclick="nq()">Blok Berikutnya ▶</button>`:''}</div>`}
+ if(V==='play')anim();rap()}
+let pp={};
+function scene(){const p=avg(w),f=pp[w]??p;return `<div class="scn" aria-hidden="true"><div class="trk"><span class="fl">🏰</span>${[25,50,75].map(x=>`<span class="en" style="left:${x*.84}%;opacity:${p>=x?0:1}">🍄</span>`).join('')}<span id="hero" class="hero" style="left:${f*.84}%">🏃</span></div></div><p class="mu">Pahlawan 🏃 maju sesuai rata-rata penguasaan (${p}%). Capai 🏰 untuk meraih kristal.</p>`}
+function anim(){const h=$('hero');if(!h)return;const p=avg(w),a=cur.an;cur.an=null;pp[w]=p;if(a)h.classList.add(a);setTimeout(()=>{h.style.left=p*.84+'%'},60)}
+const qt=x=>String(x||'').replace(/"/g,'&quot;');
+function idf(k,v){S[k]=v;save()}
+function ready(){return S.name.trim()&&S.kelas.trim()&&S.absen.trim()}
+function ev(ok){const c=cur;S.q.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:Date.now(),nama:S.name.trim(),kelas:S.kelas.trim(),absen:S.absen.trim(),dunia:'D'+(w+1)+' '+W[w].n,skill:W[w].skills[c.j].n,benar:ok?1:0,hint:c.hint,mastery:mm(w,c.j),tuntas:S.done[w]?1:0})}
+let syn=false;
+async function sync(){if(syn||!S.q.length||!navigator.onLine||API.startsWith('GANTI'))return;syn=true;
+ try{const b=S.q.slice(0,50),r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kode:KODE,events:b})}),j=await r.json();
+  if(j.ok){const d=new Set(j.ids);S.q=S.q.filter(e=>!d.has(e.id));save();top();syn=false;if(S.q.length)return sync()}}catch(e){}
+ syn=false;top()}
+function go(i){if(!ready()){$('idm').textContent='Isi nama, kelas, dan nomor absen dulu ya.';return}w=i;S.seen=1;save();V='play';nq()}
+function back(){V='map';render()}
+function nq(){const x=W[w],ms=x.skills.map((_,j)=>mm(w,j)),all=ms.every(m=>m>=100);
+ const j=all?Math.random()*2|0:ms.indexOf(Math.min(...ms)),pool=x.skills[j].q;let qi=Math.random()*pool.length|0;
+ if(pool.length>1&&last[w+'.'+j]===qi)qi=(qi+1)%pool.length;last[w+'.'+j]=qi;
+ cur={j,q:pool[qi](),hint:0,tried:[],el:null,ans:null,wrong:false,ws:0,fb:null,win:false};V='play';render()}
+function hint(){const c=cur,s=sk();if(c.hint===0)s.h++;c.hint=Math.min(3,c.hint+1);
+ if(c.hint===3){const o=c.q.o.map((_,i)=>i).filter(i=>i!==c.q.a&&!c.tried.includes(i));c.el=o.length?R(o):null}save();render()}
+function sk(){const k=w+'.'+cur.j;return S.st[k]=S.st[k]||{a:0,c:0,h:0}}
+function ans(i){const c=cur,s=sk(),k=w+'.'+c.j;if(c.ans!=null)return;s.a++;
+ if(i===c.q.a){c.ans=i;c.an='jump';s.c++;const g=c.wrong?10:[34,25,15,15][c.hint];S.m[k]=Math.min(100,mm(w,c.j)+g);S.coins+=c.hint?1:2;
+  c.fb=[1,`✅ Benar! +${g}% penguasaan. ${c.q.e}`];
+  if([0,1].every(j=>mm(w,j)>=100)&&!S.done[w]){S.done[w]=1;S.unl=Math.min(4,Math.max(S.unl,w+2));c.win=true;S.coins+=10}}
+ else{c.an='bonk';c.tried.push(i);if(!c.wrong){c.wrong=true;S.m[k]=Math.max(0,mm(w,c.j)-8)}c.ws++;
+  if(c.ws>=2&&c.hint<2)c.hint=2;
+  c.fb=[0,c.ws>=2?'Belum tepat. Contoh terkerjakan dibuka otomatis untuk membantumu. Coba lagi!':'Belum tepat, tidak apa-apa. Coba pilihan lain atau minta petunjuk.']}
+ ev(i===c.q.a);save();render();sync()}
+function ulang(i){W[i].skills.forEach((_,j)=>S.m[i+'.'+j]=0);save();nq()}
+function exp(){try{$('code').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('cm').textContent='Salin kode di atas dan simpan (catatan HP/WhatsApp).'}catch(e){$('cm').textContent='Gagal membuat kode.'}}
+function imp(){try{const d=JSON.parse(decodeURIComponent(escape(atob($('code').value.trim()))));if(typeof d!=='object'||!d)throw 0;S=Object.assign(D(),d);save();V='map';render();$('cm').textContent='Progres berhasil dimuat ✔'}catch(e){$('cm').textContent='Kode tidak valid.'}}
+function rst(){const b=$('rs');if(b.dataset.a!=='1'){b.dataset.a='1';b.textContent='Klik lagi untuk reset';return}b.dataset.a='0';b.textContent='Reset Semua';{const q=S.q;S=D();S.q=q}V='map';save();render()}
+function rap(){let h='<table><tr><th>Dunia</th><th>Keterampilan</th><th>Dikuasai</th><th>Jawab</th><th>Benar</th><th>Pakai bantuan</th></tr>';
+ W.forEach((x,i)=>x.skills.forEach((s,j)=>{const t=S.st[i+'.'+j]||{a:0,c:0,h:0};h+=`<tr><td>${i+1}</td><td>${s.n}</td><td>${mm(i,j)}%</td><td>${t.a}</td><td>${t.c}</td><td>${t.h}</td></tr>`}));
+ $('rap').innerHTML=`<p>${S.name||'Tanpa nama'} • 🪙 ${S.coins} • 💎 ${Object.keys(S.done).length}/4</p>`+h+'</table>'}
+addEventListener('online',()=>{top();sync()});addEventListener('offline',top);
+load();render();sync();setInterval(sync,30000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
