@@ -195,7 +195,7 @@ function tmBox(){const d=S.tm&&S.tm.d;let h=`<div class="box"><div class="hd"><b
   if(t.length)h+='<b>🏆 Tim</b>'+t.map(x=>`<div class="sk"><span>${esc(x.nama)} (${x.n} anggota)</span><b>${x.tuntas}</b>${bar(Math.min(100,Math.round(x.tuntas/Math.max(1,x.n*8)*100)))}</div>`).join('');
   h+=`<small class="mu">Diperbarui ${new Date(S.tm.t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</small>`}
  return h+'</div>'}
-const API='GANTI_URL_WEB_APP',KODE='GANTI_KODE_KELAS';
+const API='https://script.google.com/macros/s/AKfycbwVxIbIXUTLNA_LQ79xULXCZUEmH71FW2j6z_eGrTLPhZn6jgyPnvUJ75o41vanqRhT/exec',KODE='REMIDI';
 const K='sains7v1',D=()=>({name:'',kelas:'',absen:'',q:[],bk:{},les:{},tim:'',tes:{},tm:null,ch:0,snd:1,unl:1,m:{},st:{},coins:0,done:{}});
 let S=D(),V='map',w=0,cur=null,last={};
 function save(){try{localStorage.setItem(K,JSON.stringify(S));sv('💾 Tersimpan')}catch(e){sv('⚠️ Pakai Kode Simpan')}}
