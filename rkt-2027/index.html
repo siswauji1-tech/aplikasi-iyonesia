@@ -34,38 +34,53 @@ const { useState, useMemo } = React;
 /* =========================================================
    👇 ISI DI SINI 👇
    ========================================================= */
-const TRACKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbw1JbwfUB7_NsOcq6xLxRq5U8VgseVh5TPP4rM0WRxqwMOxHLnuyv4-nblglDO-AKPZ/exec"; // URL Apps Script (ujungnya /exec). Kosongkan jika tidak dipakai.
+const TRACKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbyOlrUdwGnnmrrvVzTvp8XY7GanhW7x9v1n97UwBjcErK6v2-M4Z3c8C6ML_A5qdJE4/exec"; // URL Apps Script (ujungnya /exec). Kosongkan jika tidak dipakai.
 const LINK_RAPOR_2025 = "https://docs.google.com/spreadsheets/d/1UnotbxrPkhLUwLTO0VkR0M4fJlwmmODU/edit?usp=sharing&ouid=111908435578538417226&rtpof=true&sd=true";// URL raport
 const LINK_RAPOR_2026 = "https://docs.google.com/spreadsheets/d/1ahm4ER8HyRLBz0WBOTO-hyrPyOZUdpDC/edit?usp=sharing&ouid=111908435578538417226&rtpof=true&sd=true";// URL raport 26
 /* ========================================================= */
 
-const trackOpen = async (name, event = "masuk") => {
-  if (!TRACKING_ENDPOINT) return false;
+const callApi = async (payload) => {
+  if (!TRACKING_ENDPOINT) return { ok: false, error: "Alamat server belum diisi." };
   let timer;
   try {
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 5000); // jangan biarkan tombol menggantung
-    await fetch(TRACKING_ENDPOINT, {
+    timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 15000);
+    const res = await fetch(TRACKING_ENDPOINT, {
       method: "POST",
-      mode: "no-cors",
-      keepalive: true,
       signal: ctrl ? ctrl.signal : undefined,
       headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({
-        name,
-        event,
-        ua: navigator.userAgent,
-        ref: document.referrer || "direct",
-      }),
+      body: JSON.stringify({ ...payload, ua: navigator.userAgent, ref: document.referrer || "direct" }),
     });
-    try { sessionStorage.setItem("tracked_session", "1"); } catch (e) {}
-    return true;
+    return await res.json();
   } catch (e) {
-    console.warn("[tracking] gagal terkirim:", e);
-    return false;
-  } finally {
-    clearTimeout(timer);
-  }
+    console.warn("[api] gagal:", e);
+    return { ok: false, error: "Tidak bisa terhubung ke server. Periksa sinyal lalu coba lagi.", network: true };
+  } finally { clearTimeout(timer); }
+};
+
+/* ---- Simpan login: localStorage + cookie 1 tahun sebagai cadangan ---- */
+const NAME_KEY = "reader_name", CODE_KEY = "reader_code";
+const kvSave = (k, v) => {
+  try { localStorage.setItem(k, v); } catch (e) {}
+  try { document.cookie = k + "=" + encodeURIComponent(v) + "; max-age=31536000; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : ""); } catch (e) {}
+};
+const kvLoad = (k) => {
+  try { const v = localStorage.getItem(k); if (v) return v; } catch (e) {}
+  try { const m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); if (m) return decodeURIComponent(m[1]); } catch (e) {}
+  return "";
+};
+const kvClear = (k) => {
+  try { localStorage.removeItem(k); } catch (e) {}
+  try { document.cookie = k + "=; max-age=0; path=/"; } catch (e) {}
+};
+const saveLogin = (n) => kvSave(NAME_KEY, n);
+const clearLogin = () => { kvClear(NAME_KEY); kvClear(CODE_KEY); };
+
+/* Daftar nama guru & tendik (harus sama dengan sheet "Pengguna") */
+const ROSTER = ["Agustinus Yudiyanto, S.Pd", "Tukimin, S.Pd", "Maksum Fajar Hudaya, S.Pd", "Sumaryati, S.Pd", "Harinto Budi Nugroho, S.Pd", "Jatmi Hariyani, S.Pd", "Sri Mulyani, S.Kom", "Kristian Widiastuti, S.Pd", "Toto Dwiarto, S.Pd", "Triyono, S.Si, M.Pd", "Sofylia Melati, M.Pd", "Nenny Widiani, S.Pd", "Irma Fika Nurfajar, S.Pd", "Ningrum Puspitasari, S.Pd", "Ganys Ika Nilasari, S.Pd", "Arimbiyana, S.Pd", "Limpat Khendi DP, S.Pd", "Rahma Haifani Azizah, S.Pd", "Millanisa, S.Pd", "Bambang Sulistiya", "Rudi Cahyono", "Yuda Febriyanto", "Supriyanto", "Sunarni", "Prima Sari Dewi", "David Hermawan", "Wagimin", "Winarsih", "Henny", "Fransiska"];
+const matchRoster = (s) => {
+  const q = (s || "").trim().toLowerCase();
+  return q ? (ROSTER.find(r => r.toLowerCase() === q) || ROSTER.find(r => r.toLowerCase().startsWith(q)) || "") : "";
 };
 
 const getInitials = (name) =>
@@ -171,56 +186,47 @@ const fmt = (n) => { if(n==null||n==="—")return"—"; if(typeof n==="string")r
 const SC={Baik:"#10B981",Sedang:"#F59E0B",Kurang:"#E11D48","Tidak Tersedia":"#94A3B8"};
 
 /* ================= WELCOME GATE ================= */
-function WelcomeGate({ onEnter }) {
-  const [name, setName] = useState("");
-  const [loading, setLoading] = useState(false);
+function WelcomeGate({ onEnter, initial }) {
+  const [sel, setSel] = useState(() => matchRoster(initial) || (initial ? "__lain__" : ""));
+  const [lain, setLain] = useState(() => (matchRoster(initial) ? "" : (initial || "")));
 
-  // Pre-fill dari URL ?to=Nama
+  // Pilih otomatis dari URL ?to=Nama
   React.useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const pre = params.get("to");
-    if (pre) setName(pre.trim().slice(0, 80));
+    const hit = matchRoster(new URLSearchParams(window.location.search).get("to"));
+    if (hit) setSel(hit);
   }, []);
 
-  const submit = async (e) => {
+  const name = (sel === "__lain__" ? lain : sel).trim().replace(/\s+/g, " ").slice(0, 80);
+  const submit = (e) => {
     e.preventDefault();
-    const n = name.trim().slice(0, 80);
-    if (!n) return;
-    setLoading(true);
-    await trackOpen(n, "masuk");
-    try { localStorage.setItem("reader_name", n); } catch (e) {}
-    onEnter(n);
+    if (!name) return;
+    // Pencatatan berjalan di latar belakang; tidak menahan guru masuk.
+    callApi({ action: "login", name }).then(r => { if (r && r.ok) { try { sessionStorage.setItem("tracked_session", "1"); } catch (e) {} } });
+    saveLogin(name);
+    onEnter(name);
   };
+  const inp = "w-full h-12 px-4 rounded-xl bg-slate-50 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold";
 
   return (
     <div className="min-h-[100dvh] flex flex-col items-center justify-center px-6 pop">
       <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-extrabold text-2xl shadow-xl mb-5">N2</div>
       <h1 className="text-2xl font-extrabold text-emerald-950 text-center">Selamat Datang</h1>
-      <p className="text-sm text-slate-600 mt-1 text-center leading-relaxed">Portal Rapor Pendidikan & RKT<br/><span className="text-xs">SMPN 2 Semin • Tahun 2026/2027</span></p>
+      <p className="text-sm text-slate-600 mt-1 text-center leading-relaxed">Portal Rapor Pendidikan & RKT • SMPN 2 Semin 2026/2027</p>
 
-      <form onSubmit={submit} className="mt-7 w-full max-w-sm bg-white rounded-3xl p-6 shadow-xl ring-1 ring-emerald-100">
-        <p className="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">👋 Verifikasi Akses Pendidik & Tendik</p>
-        <p className="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">Silakan masukkan nama lengkap Anda untuk membuka dokumen Rapor Pendidikan dan RKT SMP 2 Semin</p>
-        <input
-          type="text"
-          value={name}
-          onChange={e => setName(e.target.value)}
-          placeholder="Nama Anda (tanpa gelar)"
-          autoFocus
-          className="w-full h-12 px-4 rounded-xl bg-slate-50 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold transition-all"
-        />
-        <button
-          type="submit"
-          disabled={!name.trim() || loading}
-          className="mt-4 w-full h-12 bg-emerald-950 hover:bg-emerald-900 disabled:opacity-40 text-white rounded-xl font-extrabold text-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2"
-        >
-          {loading ? "Membuka..." : <>Buka Rapor <span>→</span></>}
-        </button>
+      <form onSubmit={submit} className="mt-7 w-full max-w-sm bg-white rounded-3xl p-6 shadow-xl ring-1 ring-emerald-100 space-y-3">
+        <div>
+          <p className="text-sm font-extrabold text-slate-800">👋 Masuk Pendidik & Tendik</p>
+          <p className="text-xs text-slate-500 mt-1 leading-relaxed">Pilih nama Anda. Cukup sekali di HP ini.</p>
+        </div>
+        <select value={sel} onChange={e => setSel(e.target.value)} className={inp}>
+          <option value="">— Pilih nama Anda —</option>
+          {ROSTER.map(r => <option key={r} value={r}>{r}</option>)}
+          <option value="__lain__">Nama saya tidak ada (ketik sendiri)</option>
+        </select>
+        {sel === "__lain__" && <input type="text" value={lain} onChange={e => setLain(e.target.value)} placeholder="Nama lengkap Anda" className={inp} />}
+        <button type="submit" disabled={!name} className="w-full h-12 bg-emerald-950 hover:bg-emerald-900 disabled:opacity-40 text-white rounded-xl font-extrabold text-sm transition-all active:scale-[0.98]">Masuk →</button>
       </form>
-
-      <p className="mt-6 text-[10px] text-slate-400 text-center max-w-xs leading-relaxed">
-        Akses khusus internal keluarga besar SMP Negeri 2 Semin.
-      </p>
+      <p className="mt-6 text-[10px] text-slate-400 text-center max-w-xs leading-relaxed">Akses khusus internal keluarga besar SMP Negeri 2 Semin.</p>
     </div>
   );
 }
@@ -533,39 +539,119 @@ function KomiteTab(){
   </div>;
 }
 
+/* ================= USULAN ================= */
+const JENIS = ["Kegiatan", "Barang", "Jasa", "Lainnya"];
+const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const newForm = () => ({ cid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), jenis: "Kegiatan", judul: "", tujuan: "", prioritas: "", bulan: "Januari", perluBiaya: "Tidak", biayaTotal: "", volume: "", sumber: "Belum tahu", tautan: "", catatan: "" });
+const DRAFT_KEY = "usulan_draft_v2";
+const ctl = "w-full px-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none text-sm";
+
+function Fld({ t, children }) {
+  return <label className="block"><span className="text-[11px] font-bold text-slate-600">{t}</span><div className="mt-1">{children}</div></label>;
+}
+
+function UsulanTab({ readerName }) {
+  const [f, setF] = useState(() => {
+    try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (d && d.cid) return d; } catch (e) {}
+    return newForm();
+  });
+  const [st, setSt] = useState({ busy: false, err: "", done: null });
+  React.useEffect(() => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(f)); } catch (e) {} }, [f]);
+  const set = (k, v) => setF(p => ({ ...p, [k]: v }));
+  const biaya = f.perluBiaya === "Ya";
+  const valid = f.judul.trim() && f.tujuan.trim() && (!biaya || (Number(f.biayaTotal) > 0 && f.volume.trim()));
+
+  const kirim = async () => {
+    setSt({ busy: true, err: "", done: null });
+    const r = await callApi({ action: "usulan", name: readerName, ...f });
+    if (r && r.ok) {
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      setF(newForm());
+      setSt({ busy: false, err: "", done: r });
+    } else {
+      setSt({ busy: false, err: ((r && r.error) || "Gagal mengirim.") + (r && r.network ? " Draf Anda tetap tersimpan di HP ini." : ""), done: null });
+    }
+  };
+
+  if (st.done) return <div className="bg-white rounded-2xl p-5 ring-1 ring-emerald-200 shadow-sm text-center space-y-2 fUp">
+    <p className="text-3xl">✅</p>
+    <h2 className="text-sm font-extrabold">Usulan terkirim</h2>
+    <p className="text-2xl font-extrabold text-emerald-700">{st.done.id}</p>
+    {st.done.total > 0 && <p className="text-xs text-slate-600">Total biaya tercatat {fmtRp(st.done.total)}</p>}
+    <p className="text-[11px] text-slate-500">Simpan nomor ini bila perlu menanyakan ke bendahara.</p>
+    <button onClick={() => setSt({ busy: false, err: "", done: null })} className="mt-2 h-10 px-4 rounded-xl bg-emerald-950 text-white text-xs font-extrabold">Buat usulan lain</button>
+  </div>;
+
+  return <div className="space-y-3 pb-4 fUp">
+    <div className="bg-amber-50 rounded-2xl p-3 ring-1 ring-amber-200 text-[11px] text-amber-900 leading-relaxed">
+      Usulan Anda akan direkap oleh bendahara dan dipilah bersama kepala sekolah sebelum diajukan ke Dinas Pendidikan. Anda cukup menyampaikan kebutuhan dan manfaatnya; penentuan kelayakan serta pos anggaran akan diatur pada tahap verifikasi sampai di dinas.
+    </div>
+    <div className="bg-white rounded-2xl p-4 ring-1 ring-slate-200 shadow-sm space-y-3">
+      <Fld t="Jenis usulan"><select className={ctl + " h-11"} value={f.jenis} onChange={e => set("jenis", e.target.value)}>{JENIS.map(j => <option key={j}>{j}</option>)}</select></Fld>
+      <Fld t="Judul usulan"><input className={ctl + " h-11"} maxLength={150} value={f.judul} onChange={e => set("judul", e.target.value)} placeholder="Contoh: Pengadaan proyektor kelas 9" /></Fld>
+      <Fld t="Tujuan & manfaat"><textarea className={ctl + " py-2 min-h-[80px]"} maxLength={1000} value={f.tujuan} onChange={e => set("tujuan", e.target.value)} placeholder="Masalah apa yang diatasi, siapa yang diuntungkan" /></Fld>
+      <Fld t="Kaitan dengan prioritas sekolah (opsional)"><input className={ctl + " h-11"} maxLength={200} value={f.prioritas} onChange={e => set("prioritas", e.target.value)} placeholder="Contoh: literasi, numerasi, iklim sekolah" /></Fld>
+      <div className="grid grid-cols-2 gap-3">
+        <Fld t="Rencana bulan"><select className={ctl + " h-11"} value={f.bulan} onChange={e => set("bulan", e.target.value)}>{BULAN.map(b => <option key={b}>{b}</option>)}</select></Fld>
+        <Fld t="Perlu biaya?"><select className={ctl + " h-11"} value={f.perluBiaya} onChange={e => set("perluBiaya", e.target.value)}><option>Tidak</option><option>Ya</option></select></Fld>
+      </div>
+    </div>
+
+    {biaya && <div className="bg-white rounded-2xl p-4 ring-1 ring-slate-200 shadow-sm space-y-3">
+      <Fld t="Perkiraan total biaya (Rp), angka kasar saja">
+        <input className={ctl + " h-11"} type="number" min="0" inputMode="numeric" value={f.biayaTotal} onChange={e => set("biayaTotal", e.target.value)} placeholder="Contoh: 2500000" />
+        {Number(f.biayaTotal) > 0 && <p className="text-[11px] font-bold text-emerald-700 mt-1">{fmtRp(Number(f.biayaTotal))}</p>}
+      </Fld>
+      <Fld t="Volume / jumlah"><input className={ctl + " h-11"} maxLength={60} value={f.volume} onChange={e => set("volume", e.target.value)} placeholder="Contoh: 2 unit, atau 1 kegiatan" /></Fld>
+      <Fld t="Perkiraan sumber dana"><select className={ctl + " h-11"} value={f.sumber} onChange={e => set("sumber", e.target.value)}><option>BOS</option><option>Komite</option><option>Belum tahu</option></select></Fld>
+    </div>}
+
+    <div className="bg-white rounded-2xl p-4 ring-1 ring-slate-200 shadow-sm space-y-3">
+      <Fld t="Tautan pendukung (opsional)"><input className={ctl + " h-11"} maxLength={300} value={f.tautan} onChange={e => set("tautan", e.target.value)} placeholder="https://..." /></Fld>
+      <Fld t="Catatan lain (opsional)"><textarea className={ctl + " py-2 min-h-[64px]"} maxLength={500} value={f.catatan} onChange={e => set("catatan", e.target.value)} /></Fld>
+    </div>
+
+    {st.err && <p className="text-xs font-bold text-red-600 bg-red-50 rounded-xl px-3 py-2">{st.err}</p>}
+    <button onClick={kirim} disabled={!valid || st.busy} className="w-full h-12 bg-emerald-950 disabled:opacity-40 text-white rounded-xl font-extrabold text-sm">{st.busy ? "Mengirim..." : "Kirim usulan"}</button>
+    <p className="text-[10px] text-slate-400 text-center">Pengusul: {readerName}</p>
+  </div>;
+}
+
 /* ================= MAIN APP ================= */
 function App(){
-  const [readerName, setReaderName] = useState(() => {
-    try { return localStorage.getItem("reader_name") || ""; } catch(e) { return ""; }
-  });
+  const [readerName, setReaderName] = useState(() => kvLoad(NAME_KEY));
   const [tab, setTab] = useState("rapor");
 
-  // Catat kunjungan ulang (nama sudah tersimpan) — sekali per sesi browser.
-  // Juga menjadi percobaan ulang jika pengiriman "masuk" tadi gagal.
+  // Catat kunjungan (sekali per sesi browser).
   React.useEffect(() => {
     if (!readerName) return;
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
     let done = false;
     try { done = sessionStorage.getItem("tracked_session") === "1"; } catch (e) {}
-    if (!done) trackOpen(readerName, "kunjungan");
+    if (done) return;
+    callApi({ action: "visit", name: readerName }).then(r => {
+      if (r && r.ok) { try { sessionStorage.setItem("tracked_session", "1"); } catch (e) {} }
+    });
   }, [readerName]);
 
   const handleEnter = (name) => setReaderName(name);
   const handleChangeName = () => {
     if (confirm("Ganti nama tampilan?")) {
-      try { localStorage.removeItem("reader_name"); } catch(e){}
+      clearLogin();
       setReaderName("");
     }
   };
 
   // Belum ada nama → tampilkan Welcome Gate
   if (!readerName) {
-    return <WelcomeGate onEnter={handleEnter} />;
+    return <WelcomeGate onEnter={handleEnter} initial={readerName} />;
   }
 
   const nav=[
     {id:"rapor",l:"Rapor",i:"BookOpen"},
     {id:"rkt",l:"RKT",i:"Target"},
     {id:"rkas",l:"Anggaran",i:"BarChart"},
+    {id:"usulan",l:"Usulan",i:"FileText"},
     {id:"komite",l:"Komite",i:"HandHeart"}
   ];
 
@@ -585,11 +671,12 @@ function App(){
         {tab==="rapor"&&<MainRaporTab readerName={readerName} onChangeName={handleChangeName}/>}
         {tab==="rkt"&&<RktTab/>}
         {tab==="rkas"&&<RkasTab/>}
+        {tab==="usulan"&&<UsulanTab readerName={readerName}/>}
         {tab==="komite"&&<KomiteTab/>}
       </main>
     </div>
     <nav className="fixed bottom-3 left-0 right-0 z-40 px-3" style={{paddingBottom:"env(safe-area-inset-bottom)"}}>
-      <div className="mx-auto max-w-md rounded-2xl glass shadow-2xl ring-1 ring-slate-200 p-1.5 grid grid-cols-4 gap-1">
+      <div className="mx-auto max-w-md rounded-2xl glass shadow-2xl ring-1 ring-slate-200 p-1.5 grid grid-cols-5 gap-1">
         {nav.map(n=>{
           const on=tab===n.id;
           return <button key={n.id} onClick={()=>{setTab(n.id);window.scrollTo({top:0,behavior:"smooth"})}} className={`flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl font-extrabold text-[9px] transition-all ${on?"bg-emerald-950 text-white shadow":"text-slate-500 hover:bg-slate-100"}`}>
