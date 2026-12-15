@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Refleksi & Tanggapan Ortu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #ecfeff 100%);
+      background-attachment: fixed;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .paper-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 794px;
+      min-height: 1122px;
+      margin: 0 auto;
+      padding: 38px 46px;
+      box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      color: #0f172a;
+      font-size: 13.5px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+    .paper-sheet.paper-f4 { max-width: 813px; min-height: 1248px; padding: 42px 48px; }
+    .paper-body { flex: 1 0 auto; display: flex; flex-direction: column; }
+    .paper-footer { margin-top: auto; padding-top: 28px; }
+    .kop-surat { border-bottom: 3px double #1e293b; padding-bottom: 12px; margin-bottom: 18px; }
+    .doc-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .doc-table th, .doc-table td { border: 1px solid #334155; padding: 10px 14px; vertical-align: top; text-align: left; }
+    .doc-table th { background-color: #f1f5f9; font-weight: 700; width: 27%; color: #1e293b; }
+    .writing-line { border-bottom: 1px dotted #475569; height: 25px; margin-top: 4px; margin-bottom: 6px; width: 100%; display: block; }
+    .paper-f4 .writing-line { height: 28px; margin-top: 5px; margin-bottom: 7px; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-container, #print-container * { visibility: visible; }
+      #print-container { position: absolute; left: 0; top: 0; width: 100%; display: block !important; }
+      .print-page { page-break-after: always; break-after: page; padding: 12mm 14mm; width: 100%; min-height: 274mm; box-shadow: none !important; border: none !important; border-radius: 0 !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
+      .print-page.paper-f4 { min-height: 306mm; }
+      .print-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+
+    @media (max-width: 900px) { #modal-preview-body .paper-sheet { min-width: 720px; } }
+    @media (max-width: 640px) {
+      #modal-preview-body { padding: 12px; }
+      #modal-preview-body .paper-sheet { min-width: 680px; padding: 28px 32px; min-height: auto; }
+      #modal-preview-body .paper-sheet.paper-f4 { min-width: 700px; }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-in { animation: fadeInUp 0.3s ease-out; }
+
+    @media (max-width: 400px) { .kpi-value { font-size: 1.375rem !important; } }
+  </style>
+  <style id="dynamic-page-style">@page { size: A4 portrait; margin: 10mm; }</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- RESET MODAL -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center mb-4 shadow-lg shadow-rose-500/30">
+        <i data-lucide="rotate-ccw" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900">Reset Semua Data?</h3>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Tindakan ini akan menghapus file legger aktif, mengosongkan daftar siswa, menghapus logo kustom, dan mengembalikan pengaturan ke setelan awal.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">Batal</button>
+        <button type="button" onclick="confirmResetAll()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-semibold text-sm shadow-lg shadow-rose-500/30 transition flex items-center gap-2 active:scale-95 cursor-pointer">
+          <i data-lucide="trash-2" class="w-4 h-4"></i><span>Ya, Reset</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div id="loading-overlay" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-7 max-w-sm w-full shadow-2xl text-center border border-slate-100">
+      <div class="w-14 h-14 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+      <h3 id="loading-title" class="text-lg font-extrabold text-slate-900">Menyusun Dokumen...</h3>
+      <p id="loading-desc" class="text-sm text-slate-500 mt-1">Mohon tunggu, sedang menyiapkan file.</p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white shadow-2xl shadow-emerald-900/20 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center shrink-0 shadow-lg">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur text-white text-[10px] font-bold uppercase tracking-wider border border-white/25">Kurikulum Merdeka • SMP</span>
+              <span class="text-[11px] text-emerald-50/80 hidden md:inline">Berbasis KKTP</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-1">Generator Refleksi dan Tanggapan Ortu</h1>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1.5 mb-6 leading-relaxed text-white">
+             <strong>"Otomatisasi Form Refleksi Diri Siswa & Lembar Tanggapan Orang Tua dari File Legger Raport"</strong>
+          </div>
+        </div>
+        <button type="button" onclick="openResetModal()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-rose-500 backdrop-blur border border-white/25 hover:border-rose-400 font-semibold text-sm transition flex items-center gap-2 active:scale-95 cursor-pointer self-start sm:self-center">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>Reset Semua Data</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STEPPER (URUTAN BARU) -->
+  <div class="bg-white border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 sm:gap-5 text-xs sm:text-sm">
+          <div id="step-1-ind" class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-extrabold shadow-md shadow-emerald-500/40">1</span>
+            <span class="font-bold text-emerald-700">Identitas & Kertas</span>
+          </div>
+          <div class="hidden sm:block flex-1 min-w-[24px] h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full"></div>
+          <div id="step-2-ind" class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-extrabold shadow-md shadow-emerald-500/40">2</span>
+            <span class="font-bold text-emerald-700">Unggah Legger</span>
+          </div>
+          <div class="hidden sm:block flex-1 min-w-[24px] h-0.5 bg-slate-200 rounded-full"></div>
+          <div id="step-3-ind" class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-extrabold">3</span>
+            <span class="font-semibold text-slate-500">Pratinjau & Unduh</span>
+          </div>
+        </div>
+        <div class="hidden lg:flex items-center gap-1.5 text-slate-500 text-xs">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+          <span>100% diproses lokal di browser</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+
+    <!-- ============ STEP 1 & STEP 2 BERDAMPINGAN ============ -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+
+      <!-- STEP 1: IDENTITAS & KERTAS (KIRI) -->
+      <section class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-200/80 p-5 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-[11px] font-bold shadow-md shadow-indigo-500/30">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> LANGKAH 1
+          </span>
+          <span class="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync
+          </span>
+        </div>
+
+        <h2 class="text-base font-extrabold text-slate-900 mb-3">Identitas Sekolah & Kertas</h2>
+
+        <div class="space-y-3 flex-1">
+          <!-- Logo Sekolah -->
+          <div class="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-indigo-50/40 p-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="logo-preview-box" class="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                <i data-lucide="image" class="w-5 h-5 text-slate-400"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-slate-800 truncate">Logo Kop Surat</p>
+                <p id="logo-status-text" class="text-[11px] text-slate-500 truncate">PNG / JPG (Opsional)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <input type="file" id="logo-input" accept="image/png,image/jpeg,image/webp" class="hidden" />
+              <button type="button" onclick="document.getElementById('logo-input').click()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold text-[11px] transition active:scale-95 cursor-pointer">Pilih</button>
+              <button type="button" id="btn-remove-logo" onclick="removeSchoolLogo()" title="Hapus Logo" class="hidden p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition active:scale-95 cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="building-2" class="w-3.5 h-3.5 text-emerald-600"></i> Nama Sekolah
+            </label>
+            <input type="text" id="cfg-school" value="SMP NEGERI 1 NUSANTARA" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition font-medium" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-600"></i> Kelas
+              </label>
+              <input type="text" id="cfg-class" value="8B" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none font-bold text-emerald-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="target" class="w-3.5 h-3.5 text-indigo-600"></i> Batas KKTP
+              </label>
+              <input type="number" id="cfg-kktp" value="75" min="1" max="100" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-indigo-200 bg-indigo-50/40 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none font-extrabold text-indigo-900" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-600"></i> Semester & Tahun Pelajaran
+            </label>
+            <input type="text" id="cfg-semester" value="Semester Ganjil Tahun Pelajaran 2026/2027" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-600"></i> Nama Wali Kelas (dengan gelar)
+            </label>
+            <input type="text" id="cfg-teacher" placeholder="Contoh: Drs. Ahmad Fauzi, M.Pd." value="" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-emerald-300 bg-emerald-50/40 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none font-medium" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="hash" class="w-3.5 h-3.5 text-slate-500"></i> NIP Wali Kelas
+              </label>
+              <input type="text" id="cfg-nip" placeholder="Opsional" value="" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="file" class="w-3.5 h-3.5 text-slate-500"></i> Ukuran Kertas
+              </label>
+              <select id="cfg-paper" onchange="updateConfig()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none font-bold text-slate-800 cursor-pointer">
+                <option value="A4">A4 (210 × 297 mm)</option>
+                <option value="F4">F4 / Folio (215 × 330 mm)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-500"></i> Tempat & Tanggal Rapor
+            </label>
+            <input type="text" id="cfg-date" value="Kota Nusantara, 19 Desember 2026" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: UNGGAH LEGGER (KANAN) -->
+      <section class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-200/80 p-5 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-[11px] font-bold shadow-md shadow-emerald-500/30">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> LANGKAH 2
+          </span>
+          <span id="file-status-pill" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">Belum ada file</span>
+        </div>
+
+        <h2 class="text-base font-extrabold text-slate-900">Unggah File Legger Rapor</h2>
+        <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
+          Pilih file Excel/CSV (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-semibold">.xlsx</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-semibold">.xls</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-semibold">.csv</code>), lalu klik <strong>Unggah & Proses</strong>.
+        </p>
+
+        <div id="dropzone" onclick="document.getElementById('file-input').click()" class="group border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-gradient-to-br from-slate-50 to-emerald-50/30 hover:from-emerald-50 hover:to-teal-50 rounded-2xl p-6 text-center cursor-pointer transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-white shadow-md border border-slate-200 group-hover:border-emerald-300 group-hover:scale-110 group-hover:shadow-emerald-200 transition mx-auto flex items-center justify-center mb-2.5">
+            <i data-lucide="file-spreadsheet" class="w-7 h-7 text-emerald-600"></i>
+          </div>
+          <p class="text-sm font-bold text-slate-800">Klik atau Seret File ke Sini</p>
+          <p class="text-[11px] text-slate-500 mt-1">Mendukung e-Rapor SMP & tabel Excel datar</p>
+          <input type="file" id="file-input" accept=".xlsx,.xls,.csv" class="hidden" />
+        </div>
+
+        <div id="pending-file-card" class="hidden mt-3 rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-purple-50 p-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md">
+                <i data-lucide="file-check-2" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <p id="pending-file-name" class="text-xs font-bold text-slate-800 truncate">file_leger.xlsx</p>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span id="pending-file-size" class="text-[11px] text-slate-500">0 KB</span>
+                  <span id="pending-file-badge" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold">Siap diproses</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="clearFileSelection()" title="Hapus / Ganti File" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer shrink-0">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="upload-progress-box" class="hidden mt-3 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-3">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-4 h-4 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
+            <p id="upload-progress-text" class="text-[11px] font-bold text-emerald-900">Membaca dan memvalidasi data legger...</p>
+          </div>
+          <div class="w-full bg-emerald-200/70 rounded-full h-2 overflow-hidden">
+            <div id="upload-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-600 h-2 rounded-full transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="upload-result-banner" class="hidden mt-3 rounded-2xl p-3 border text-xs leading-relaxed"></div>
+
+        <div class="mt-4 space-y-2">
+          <button type="button" id="btn-process-upload" onclick="processPendingFile()" disabled class="w-full px-4 py-3 rounded-xl bg-slate-200 text-slate-400 font-bold text-xs transition flex items-center justify-center gap-2 cursor-not-allowed">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>Unggah & Proses Legger</span>
+          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="loadSampleData()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold text-[11px] shadow-md shadow-emerald-500/30 transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Muat Simulasi</span>
+            </button>
+            <button type="button" onclick="clearFileSelection()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 font-semibold text-[11px] transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Hapus File</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hint mengisi ruang kosong di desktop -->
+        <div class="mt-auto pt-4 border-t border-slate-100 mt-4">
+          <div class="flex items-start gap-2 text-[11px] text-slate-500 leading-relaxed">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5"></i>
+            <p>Setelah upload berhasil, <strong class="text-emerald-700">pratinjau dan tombol unduh</strong> akan muncul di bagian bawah halaman.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ STEP 3: PRATINJAU & UNDUH (DI BAWAH) ============ -->
+    <div>
+      <!-- Empty state: tampil sebelum upload -->
+      <section id="empty-state" class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 text-center shadow-xl shadow-slate-200/50">
+        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-100 via-teal-100 to-cyan-100 text-emerald-700 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-200/50">
+          <i data-lucide="file-spreadsheet" class="w-10 h-10"></i>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-[11px] font-bold shadow-md shadow-cyan-500/30 mb-3">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> LANGKAH 3
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pratinjau & Unduh Akan Muncul di Sini</h2>
+        <p class="text-sm text-slate-500 max-w-md mx-auto mt-2 leading-relaxed">
+          Unggah file legger di panel <strong class="text-emerald-700">Langkah 2</strong> di atas, lalu klik <strong class="text-emerald-700">"Unggah & Proses Legger"</strong>. Setelah berhasil, daftar siswa, rekap KKTP, dan tombol unduh Word/PDF akan tampil di bagian ini.
+        </p>
+      </section>
+
+      <!-- Workspace: tampil setelah upload berhasil -->
+      <div id="workspace" class="hidden space-y-5">
+
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 rounded-2xl p-4 border border-blue-100 shadow-lg shadow-blue-100/50 hover:shadow-xl hover:shadow-blue-200/50 transition-all">
+            <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-blue-500/10 pointer-events-none"></div>
+            <div class="relative flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold text-blue-700 uppercase tracking-wide">Total Siswa</span>
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/40">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="stat-total" class="kpi-value relative text-3xl font-extrabold text-blue-900">0</p>
+          </div>
+
+          <div class="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-fuchsia-50 rounded-2xl p-4 border border-purple-100 shadow-lg shadow-purple-100/50 hover:shadow-xl hover:shadow-purple-200/50 transition-all">
+            <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-purple-500/10 pointer-events-none"></div>
+            <div class="relative flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold text-purple-700 uppercase tracking-wide">Rata-Rata</span>
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white flex items-center justify-center shadow-md shadow-purple-500/40">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="stat-avg" class="kpi-value relative text-3xl font-extrabold text-purple-900">0,00</p>
+          </div>
+
+          <div class="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50 rounded-2xl p-4 border border-emerald-100 shadow-lg shadow-emerald-100/50 hover:shadow-xl hover:shadow-emerald-200/50 transition-all">
+            <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-emerald-500/10 pointer-events-none"></div>
+            <div class="relative flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-wide">Tuntas</span>
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/40">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="stat-pass" class="kpi-value relative text-3xl font-extrabold text-emerald-900">0</p>
+          </div>
+
+          <div class="relative overflow-hidden bg-gradient-to-br from-amber-50 via-white to-orange-50 rounded-2xl p-4 border border-amber-100 shadow-lg shadow-amber-100/50 hover:shadow-xl hover:shadow-amber-200/50 transition-all">
+            <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-amber-500/10 pointer-events-none"></div>
+            <div class="relative flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold text-amber-700 uppercase tracking-wide">Perhatian</span>
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md shadow-amber-500/40">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="stat-attention" class="kpi-value relative text-3xl font-extrabold text-amber-900">0</p>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-3xl border border-amber-200 shadow-xl shadow-amber-100/50 overflow-hidden">
+          <button type="button" onclick="toggleRekapAccordion()" class="w-full px-5 py-4 bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 transition flex items-center justify-between gap-3 text-left cursor-pointer">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/40">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
+                  Rekap Siswa Butuh Perhatian (<span class="text-amber-700">&lt; KKTP <span class="kktp-label">75</span></span>)
+                  <span id="accordion-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm">0 Siswa</span>
+                </h3>
+                <p class="text-[11px] text-slate-600 mt-0.5">Klik untuk melihat rincian mapel di bawah KKTP</p>
+              </div>
+            </div>
+            <span id="accordion-chevron" class="w-9 h-9 rounded-xl bg-white border border-amber-200 text-amber-700 flex items-center justify-center transition-transform duration-200 shrink-0 shadow-sm">
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </span>
+          </button>
+          <div id="rekap-accordion-body" class="hidden border-t border-amber-200/70 p-4 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <p class="text-xs text-slate-600">Otomatis disertakan pada halaman akhir <strong>Dokumen 2</strong>.</p>
+              <button type="button" onclick="downloadRekapPdf()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-semibold text-xs transition inline-flex items-center gap-1.5 shadow-md shadow-rose-500/30 active:scale-95 cursor-pointer">
+                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                <span>Unduh Rekap (PDF)</span>
+              </button>
+            </div>
+            <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 font-bold text-slate-600 uppercase text-[11px]">
+                    <th class="py-2.5 px-3 w-12 text-center">No</th>
+                    <th class="py-2.5 px-3">Nama Siswa</th>
+                    <th class="py-2.5 px-3">Mapel & Nilai (&lt; KKTP <span class="kktp-label">75</span>)</th>
+                    <th class="py-2.5 px-3 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="rekap-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-[11px] font-bold shadow-md shadow-cyan-500/30">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> LANGKAH 3
+              </span>
+              <h2 class="text-base font-extrabold text-slate-900 mt-1.5">Ekspor Semua Dokumen Kelas <span class="class-label text-emerald-600">8B</span></h2>
+            </div>
+            <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+              Kertas: <strong id="active-paper-badge" class="text-slate-900">A4</strong>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50 p-4 flex flex-col justify-between hover:shadow-lg transition">
+              <div class="mb-3">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-md">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-xs font-extrabold text-slate-900">Dok. 1 — Refleksi</p>
+                </div>
+                <p class="text-[11px] text-slate-600">Gabungan Form Refleksi untuk <span class="total-students-label font-bold">10</span> siswa.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="downloadBulkDoc1Word()" class="px-3 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-[11px] shadow-md shadow-blue-500/30 transition flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Word
+                </button>
+                <button type="button" onclick="downloadBulkDoc1Pdf()" class="px-3 py-2 rounded-lg bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-[11px] shadow-md shadow-rose-500/30 transition flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
+                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i> PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-purple-200 bg-gradient-to-br from-purple-50 to-fuchsia-50 p-4 flex flex-col justify-between hover:shadow-lg transition">
+              <div class="mb-3">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white flex items-center justify-center shadow-md">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-xs font-extrabold text-slate-900">Dok. 2 — Tanggapan Ortu</p>
+                </div>
+                <p class="text-[11px] text-slate-600">Gabungan Lembar Ortu + Rekap KKTP (&lt;<span class="kktp-label">75</span>).</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="downloadBulkDoc2Word()" class="px-3 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-[11px] shadow-md shadow-blue-500/30 transition flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Word
+                </button>
+                <button type="button" onclick="downloadBulkDoc2Pdf()" class="px-3 py-2 rounded-lg bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-[11px] shadow-md shadow-rose-500/30 transition flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
+                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i> PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-4 flex flex-col justify-between hover:shadow-lg transition">
+              <div class="mb-3">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md">
+                    <i data-lucide="folder-archive" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-xs font-extrabold text-emerald-950">Paket Lengkap .ZIP</p>
+                </div>
+                <p class="text-[11px] text-emerald-800/80">Berisi file gabungan + folder per siswa.</p>
+              </div>
+              <div class="space-y-1.5">
+                <button type="button" onclick="downloadAllZip()" class="w-full px-3 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-[11px] shadow-md shadow-emerald-500/40 transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Download Semua (.ZIP)
+                </button>
+                <button type="button" onclick="printAllDocuments()" class="w-full px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-semibold text-[11px] transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Langsung
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Daftar Siswa Kelas <span class="class-label text-emerald-600">8B</span></h2>
+              <p class="text-xs text-slate-500 mt-0.5">Pilih siswa untuk pratinjau atau unduh per nama</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="search-input" oninput="renderStudentTable()" placeholder="Cari nama / absen..." class="w-full sm:w-56 pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+              </div>
+              <select id="filter-status" onchange="renderStudentTable()" class="px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-semibold text-slate-700 cursor-pointer">
+                <option value="all">Semua Siswa</option>
+                <option value="pass">Tuntas KKTP</option>
+                <option value="attention">Perhatian (&lt; KKTP)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gradient-to-r from-slate-50 to-slate-100 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                  <th class="py-3 px-3.5 text-center w-12">No</th>
+                  <th class="py-3 px-3.5">Nama Siswa</th>
+                  <th class="py-3 px-3.5 text-center">Rata-Rata</th>
+                  <th class="py-3 px-3.5 hidden md:table-cell">Tertinggi</th>
+                  <th class="py-3 px-3.5 hidden md:table-cell">Terendah</th>
+                  <th class="py-3 px-3.5 text-center">Status</th>
+                  <th class="py-3 px-3.5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="student-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p><strong class="text-slate-700">E-Refleksi & Rapor Wali Kelas SMP</strong> — Kurikulum Merdeka</p>
+      <p>Seluruh pemrosesan berlangsung lokal di browser Anda.</p>
+    </div>
+  </footer>
+
+  <!-- PREVIEW MODAL -->
+  <div id="preview-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-40 hidden items-center justify-center p-0 sm:p-5">
+    <div class="bg-slate-100 w-full max-w-5xl h-full sm:h-auto sm:max-h-[94vh] sm:rounded-3xl flex flex-col shadow-2xl overflow-hidden border-0 sm:border border-slate-300">
+      <div class="bg-white px-4 sm:px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <div id="modal-no" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center font-extrabold text-xs shadow-md shadow-emerald-500/40">01</div>
+          <div>
+            <h3 id="modal-student-name" class="font-extrabold text-slate-900 text-sm">NAMA SISWA</h3>
+            <p class="text-[11px] text-slate-500">Hal. 1: Refleksi • Hal. 2: Tanggapan Ortu (<span id="modal-paper-label">A4</span>)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <div class="flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200">
+            <button type="button" id="modal-btn-prev" title="Siswa Sebelumnya" class="p-1.5 rounded-lg hover:bg-white text-slate-700 disabled:opacity-30 transition cursor-pointer">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="modal-btn-next" title="Siswa Berikutnya" class="p-1.5 rounded-lg hover:bg-white text-slate-700 disabled:opacity-30 transition cursor-pointer">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <button type="button" id="modal-btn-print" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Print</span>
+          </button>
+          <button type="button" id="modal-btn-docx" class="px-3 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-blue-500/30 transition active:scale-95 cursor-pointer">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>Word</span>
+          </button>
+          <button type="button" id="modal-btn-pdf" class="px-3 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-rose-500/30 transition active:scale-95 cursor-pointer">
+            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+            <span>PDF</span>
+          </button>
+          <button type="button" onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition active:scale-95 cursor-pointer" title="Tutup">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="modal-preview-body" class="p-4 sm:p-6 overflow-auto flex-1 space-y-6 bg-slate-100"></div>
+    </div>
+  </div>
+
+  <div id="print-container" class="hidden"></div>
+
+  <script>
+    let studentsData = [];
+    let pendingUploadFile = null;
+    let isAccordionOpen = false;
+
+    let appConfig = {
+      school: "SMP NEGERI 1 NUSANTARA", className: "8B",
+      semester: "Semester Ganjil Tahun Pelajaran 2026/2027",
+      teacher: "........................................", nip: "",
+      date: "Kota Nusantara, 19 Desember 2026", kktp: 75, paperSize: "A4",
+      logoDataUrl: "", logoPngDataUrl: "", logoBytes: null, logoAspect: 1
+    };
+
+    const SUBJECT_ALIASES = {
+      "PAIDBP": "Pendidikan Agama Islam & Budi Pekerti", "PAI": "Pendidikan Agama Islam & Budi Pekerti",
+      "PAK": "Pendidikan Agama Kristen & Budi Pekerti", "PAKAT": "Pendidikan Agama Katolik & Budi Pekerti",
+      "PAH": "Pendidikan Agama Hindu & Budi Pekerti", "PAB": "Pendidikan Agama Buddha & Budi Pekerti",
+      "PAKH": "Pendidikan Agama Khonghucu & Budi Pekerti", "PP": "Pendidikan Pancasila",
+      "PPKN": "Pendidikan Pancasila", "PKN": "Pendidikan Pancasila",
+      "BI": "Bahasa Indonesia", "BIND": "Bahasa Indonesia", "B.IND": "Bahasa Indonesia",
+      "MU": "Matematika", "MTK": "Matematika", "MAT": "Matematika",
+      "IPAI": "Ilmu Pengetahuan Alam (IPA)", "IPA": "Ilmu Pengetahuan Alam (IPA)",
+      "IPSI": "Ilmu Pengetahuan Sosial (IPS)", "IPS": "Ilmu Pengetahuan Sosial (IPS)",
+      "BING": "Bahasa Inggris", "B.ING": "Bahasa Inggris",
+      "PJODK": "PJOK", "PJOK": "PJOK",
+      "I": "Informatika", "INF": "Informatika",
+      "SBDP": "Seni Budaya", "SBK": "Seni Budaya",
+      "BJ": "Bahasa Jawa", "BJAWA": "Bahasa Jawa", "PRK": "Prakarya"
+    };
+
+    const NON_SUBJECT_KEYWORDS = [
+      "NO", "NAMA", "NISN", "NIS", "L/P", "JK", "KELAMIN",
+      "JUMLAH", "JML", "TOTAL", "RATA", "RERATA", "AVG",
+      "RANK", "PERINGKAT", "SAKIT", "IZIN", "ALPA", "ALPHA",
+      "TANPA KETERANGAN", "KETIDAKHADIRAN", "ABSEN", "EKSKUL",
+      "EKSTRAKURIKULER", "PREDIKAT", "CAPAIAN", "KETERANGAN", "CATATAN"
+    ];
+
+    const SAMPLE_SUBJECTS = [
+      "Pendidikan Agama Islam & Budi Pekerti", "Pendidikan Pancasila",
+      "Bahasa Indonesia", "Matematika", "Ilmu Pengetahuan Alam (IPA)",
+      "Ilmu Pengetahuan Sosial (IPS)", "Bahasa Inggris", "PJOK",
+      "Informatika", "Seni Budaya", "Bahasa Jawa"
+    ];
+
+    const SAMPLE_STUDENTS_RAW = [
+      [1, "BUDI SANTOSO", [85, 82, 84, 78, 80, 88, 81, 90, 77, 82, 81], [0, 0, 0], [["Pramuka", "B"], ["Futsal", "SB"]]],
+      [2, "CITRA KIRANA", [89, 86, 91, 82, 85, 94, 88, 85, 81, 87, 85], [0, 0, 0], [["Pramuka", "SB"], ["Seni Tari", "SB"]]],
+      [3, "DIMAS PRATAMA", [80, 79, 81, 76, 77, 83, 79, 86, 73, 78, 79], [1, 0, 0], [["Pramuka", "B"]]],
+      [4, "ELENA PUTRI", [87, 84, 88, 79, 82, 92, 86, 84, 78, 84, 85], [0, 0, 0], [["Pramuka", "B"], ["Jurnalistik", "B"]]],
+      [5, "FAJAR NUGROHO", [76, 75, 74, 71, 72, 75, 74, 78, 70, 75, 73], [2, 1, 0], [["Pramuka", "C"]]],
+      [6, "GITA PERMATA", [90, 87, 92, 84, 86, 95, 89, 87, 83, 88, 86], [0, 0, 0], [["Pramuka", "SB"], ["BTA", "SB"]]],
+      [7, "HENDRA WIJAYA", [81, 80, 82, 76, 78, 84, 80, 88, 74, 79, 80], [1, 0, 0], [["Pramuka", "B"], ["Bola Voli", "B"]]],
+      [8, "INDAH LESTARI", [85, 83, 86, 78, 80, 89, 84, 83, 77, 85, 82], [0, 0, 0], [["Pramuka", "B"], ["Karawitan", "B"]]],
+      [9, "JOKO SUSILO", [82, 81, 83, 77, 79, 85, 81, 87, 89, 80, 81], [0, 0, 0], [["Pramuka", "B"], ["Klub Coding", "SB"]]],
+      [10, "KARTIKA SARI", [87, 84, 89, 80, 82, 91, 88, 85, 79, 86, 84], [1, 0, 0], [["Pramuka", "B"], ["Seni Beladiri", "B"]]]
+    ];
+
+    function buildSampleStudents() {
+      return SAMPLE_STUDENTS_RAW.map(row => ({
+        no: row[0], name: row[1],
+        scores: row[2].map((val, idx) => ({ subject: SAMPLE_SUBJECTS[idx], score: val })),
+        attendance: { sakit: row[3][0], izin: row[3][1], alpa: row[3][2] },
+        ekskul: row[4].map(e => ({ name: e[0], grade: e[1] }))
+      }));
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const colors = {
+        success: "bg-gradient-to-r from-emerald-500 to-teal-600",
+        error: "bg-gradient-to-r from-rose-500 to-pink-600",
+        warning: "bg-gradient-to-r from-amber-500 to-orange-600",
+        info: "bg-gradient-to-r from-slate-700 to-slate-900"
+      };
+      const icons = { success: "check-circle-2", error: "alert-circle", warning: "alert-triangle", info: "info" };
+      const toast = document.createElement("div");
+      toast.className = `${colors[type] || colors.info} text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-semibold pointer-events-auto opacity-0 translate-x-8 transition-all duration-300`;
+      toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span class="flex-1">${message}</span>`;
+      container.appendChild(toast);
+      refreshIcons();
+      requestAnimationFrame(() => toast.classList.remove("opacity-0", "translate-x-8"));
+      setTimeout(() => { toast.classList.add("opacity-0", "translate-x-8"); setTimeout(() => toast.remove(), 320); }, 3200);
+    }
+
+    function showLoading(title, desc) {
+      document.getElementById("loading-title").textContent = title || "Menyusun Dokumen...";
+      document.getElementById("loading-desc").textContent = desc || "Mohon tunggu...";
+      const overlay = document.getElementById("loading-overlay");
+      overlay.classList.remove("hidden"); overlay.classList.add("flex");
+    }
+    function hideLoading() {
+      const overlay = document.getElementById("loading-overlay");
+      overlay.classList.add("hidden"); overlay.classList.remove("flex");
+    }
+
+    function refreshIcons() { if (window.lucide) lucide.createIcons(); }
+
+    function updateStepper(activeStep) {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById(`step-${i}-ind`);
+        if (!el) continue;
+        const badge = el.querySelector("span:first-child");
+        const label = el.querySelector("span:last-child");
+        if (i <= activeStep) {
+          badge.className = "w-7 h-7 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xs font-extrabold shadow-md shadow-emerald-500/40";
+          label.className = "font-bold text-emerald-700";
+        } else {
+          badge.className = "w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-extrabold";
+          label.className = "font-semibold text-slate-500";
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      refreshIcons();
+      // STEP 1 & 2 aktif dari awal (keduanya bisa langsung dipakai)
+      updateStepper(2);
+
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("file-input");
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("border-emerald-500", "bg-emerald-50/80", "scale-105"); });
+      dropzone.addEventListener("dragleave", () => { dropzone.classList.remove("border-emerald-500", "bg-emerald-50/80", "scale-105"); });
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("border-emerald-500", "bg-emerald-50/80", "scale-105");
+        if (e.dataTransfer && e.dataTransfer.files.length > 0) selectFileStage1(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener("change", (e) => { if (e.target.files && e.target.files.length > 0) selectFileStage1(e.target.files[0]); });
+      document.getElementById("logo-input").addEventListener("change", (e) => { if (e.target.files && e.target.files.length > 0) handleLogoUpload(e.target.files[0]); });
+    });
+
+    function handleLogoUpload(file) {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) { showToast("Format logo tidak didukung.", "error"); return; }
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        const rawDataUrl = evt.target.result;
+        const img = new Image();
+        img.onload = function () {
+          const w = img.naturalWidth || 120, h = img.naturalHeight || 120;
+          const aspect = w / h;
+          const targetH = 180;
+          const targetW = Math.max(40, Math.round(targetH * aspect));
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW; canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          ctx.clearRect(0, 0, targetW, targetH);
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          const pngDataUrl = canvas.toDataURL("image/png");
+          const base64Str = pngDataUrl.split(",")[1];
+          const binaryStr = atob(base64Str);
+          const bytes = new Uint8Array(binaryStr.length);
+          for (let i = 0; i < binaryStr.length; i++) bytes[i] = binaryStr.charCodeAt(i);
+          appConfig.logoDataUrl = rawDataUrl; appConfig.logoPngDataUrl = pngDataUrl;
+          appConfig.logoBytes = bytes; appConfig.logoAspect = aspect;
+          document.getElementById("logo-preview-box").innerHTML = `<img src="${rawDataUrl}" alt="Logo" class="w-full h-full object-contain p-1" />`;
+          document.getElementById("logo-status-text").innerHTML = `<span class="text-emerald-700 font-semibold">${file.name}</span>`;
+          document.getElementById("btn-remove-logo").classList.remove("hidden");
+          refreshIcons();
+          showToast("Logo sekolah berhasil dipasang!", "success");
+        };
+        img.onerror = () => showToast("Gagal memuat gambar logo.", "error");
+        img.src = rawDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeSchoolLogo() {
+      appConfig.logoDataUrl = ""; appConfig.logoPngDataUrl = "";
+      appConfig.logoBytes = null; appConfig.logoAspect = 1;
+      document.getElementById("logo-input").value = "";
+      document.getElementById("logo-preview-box").innerHTML = `<i data-lucide="image" class="w-5 h-5 text-slate-400"></i>`;
+      document.getElementById("logo-status-text").textContent = "PNG / JPG (Opsional)";
+      document.getElementById("btn-remove-logo").classList.add("hidden");
+      refreshIcons();
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+      refreshIcons();
+    }
+    function closeResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+    }
+    function confirmResetAll() {
+      closeResetModal();
+      studentsData = []; pendingUploadFile = null; isAccordionOpen = false;
+      clearFileSelection(); removeSchoolLogo();
+      document.getElementById("cfg-school").value = "SMP NEGERI 1 NUSANTARA";
+      document.getElementById("cfg-class").value = "8B";
+      document.getElementById("cfg-semester").value = "Semester Ganjil Tahun Pelajaran 2026/2027";
+      document.getElementById("cfg-teacher").value = "";
+      document.getElementById("cfg-nip").value = "";
+      document.getElementById("cfg-date").value = "Kota Nusantara, 19 Desember 2026";
+      document.getElementById("cfg-kktp").value = "75";
+      document.getElementById("cfg-paper").value = "A4";
+      document.getElementById("search-input").value = "";
+      document.getElementById("filter-status").value = "all";
+      document.getElementById("workspace").classList.add("hidden");
+      document.getElementById("empty-state").classList.remove("hidden");
+      updateStepper(2); updateConfig();
+      showToast("Semua data telah direset.", "info");
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes) return "0 B";
+      const k = 1024, sizes = ["B", "KB", "MB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
+    }
+    function setProcessButtonState(enabled) {
+      const btn = document.getElementById("btn-process-upload");
+      if (enabled) {
+        btn.disabled = false;
+        btn.className = "w-full px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs shadow-lg shadow-emerald-500/40 transition flex items-center justify-center gap-2 active:scale-95 cursor-pointer";
+      } else {
+        btn.disabled = true;
+        btn.className = "w-full px-4 py-3 rounded-xl bg-slate-200 text-slate-400 font-bold text-xs transition flex items-center justify-center gap-2 cursor-not-allowed";
+      }
+    }
+
+    function selectFileStage1(file) {
+      if (!file) return;
+      if (!/\.(xlsx|xls|csv)$/i.test(file.name)) {
+        renderUploadBanner("error", "Format Tidak Valid", `File <strong>${file.name}</strong> bukan spreadsheet. Gunakan <strong>.xlsx/.xls/.csv</strong>.`);
+        showToast("Format harus .xlsx/.xls/.csv", "error");
+        return;
+      }
+      pendingUploadFile = file;
+      document.getElementById("pending-file-name").textContent = file.name;
+      document.getElementById("pending-file-size").textContent = formatFileSize(file.size);
+      const badge = document.getElementById("pending-file-badge");
+      badge.className = "px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold";
+      badge.textContent = "Siap diunggah";
+      document.getElementById("pending-file-card").classList.remove("hidden");
+      document.getElementById("upload-result-banner").classList.add("hidden");
+      document.getElementById("upload-progress-box").classList.add("hidden");
+      const statusPill = document.getElementById("file-status-pill");
+      statusPill.className = "inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold";
+      statusPill.textContent = "Siap diproses";
+      setProcessButtonState(true);
+      refreshIcons();
+      showToast(`File siap. Klik "Unggah & Proses".`, "info");
+    }
+
+    function clearFileSelection() {
+      pendingUploadFile = null;
+      document.getElementById("file-input").value = "";
+      document.getElementById("pending-file-card").classList.add("hidden");
+      document.getElementById("upload-progress-box").classList.add("hidden");
+      document.getElementById("upload-result-banner").classList.add("hidden");
+      setProcessButtonState(false);
+      if (studentsData.length === 0) {
+        const statusPill = document.getElementById("file-status-pill");
+        statusPill.className = "inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold";
+        statusPill.textContent = "Belum ada file";
+      }
+      refreshIcons();
+    }
+
+    function renderUploadBanner(status, title, messageHtml) {
+      const banner = document.getElementById("upload-result-banner");
+      banner.classList.remove("hidden");
+      if (status === "success") {
+        banner.className = "mt-3 rounded-2xl p-3 border border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-950 text-xs leading-relaxed";
+        banner.innerHTML = `<div class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><div><p class="font-bold text-emerald-900">${title}</p><p class="text-emerald-800 mt-0.5">${messageHtml}</p></div></div>`;
+      } else {
+        banner.className = "mt-3 rounded-2xl p-3 border border-rose-300 bg-gradient-to-r from-rose-50 to-pink-50 text-rose-950 text-xs leading-relaxed";
+        banner.innerHTML = `<div class="flex items-start gap-2"><i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i><div><p class="font-bold text-rose-900">${title}</p><p class="text-rose-800 mt-0.5">${messageHtml}</p></div></div>`;
+      }
+      refreshIcons();
+    }
+
+    function processPendingFile() {
+      if (!pendingUploadFile) { showToast("Pilih file legger dulu.", "warning"); return; }
+      const file = pendingUploadFile;
+      const progressBox = document.getElementById("upload-progress-box");
+      const progressBar = document.getElementById("upload-progress-bar");
+      document.getElementById("upload-result-banner").classList.add("hidden");
+      progressBox.classList.remove("hidden");
+      progressBar.style.width = "20%";
+      setProcessButtonState(false);
+      let pct = 20;
+      const timer = setInterval(() => { if (pct < 85) { pct += 16; progressBar.style.width = pct + "%"; } }, 100);
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        setTimeout(() => {
+          try {
+            const data = new Uint8Array(evt.target.result);
+            const wb = XLSX.read(data, { type: "array" });
+            if (!wb.SheetNames.length) throw new Error("Spreadsheet kosong.");
+            const sheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+            const parsed = parseLeggerMatrix(rows);
+            clearInterval(timer);
+            progressBar.style.width = "100%";
+            setTimeout(() => {
+              progressBox.classList.add("hidden");
+              if (!parsed.students.length) {
+                setProcessButtonState(true);
+                renderUploadBanner("error", "Gagal Memproses", "Struktur tabel siswa/nilai tidak ditemukan. Pastikan ada kolom <strong>NAMA SISWA</strong> dan nilai angka (0–100).");
+                showToast("Gagal memproses legger.", "error");
+                return;
+              }
+              studentsData = parsed.students;
+              if (parsed.detectedSchool) document.getElementById("cfg-school").value = parsed.detectedSchool;
+              if (parsed.detectedClass) document.getElementById("cfg-class").value = parsed.detectedClass;
+              const badge = document.getElementById("pending-file-badge");
+              badge.className = "px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold";
+              badge.textContent = "Berhasil";
+              const statusPill = document.getElementById("file-status-pill");
+              statusPill.className = "inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold";
+              statusPill.textContent = `${studentsData.length} Siswa Aktif`;
+              renderUploadBanner("success", `Berhasil memproses ${studentsData.length} siswa`, `File <strong>${file.name}</strong> terbaca dengan <strong>${studentsData[0].scores.length} mapel</strong>.`);
+              setProcessButtonState(true);
+              updateStepper(3);
+              updateConfig();
+              showWorkspace();
+              showToast(`${studentsData.length} siswa berhasil diproses!`, "success");
+              // Scroll ke pratinjau di bawah
+              setTimeout(() => document.getElementById("workspace").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+            }, 200);
+          } catch (err) {
+            clearInterval(timer);
+            progressBox.classList.add("hidden");
+            setProcessButtonState(true);
+            renderUploadBanner("error", "Gagal Membaca", `Detail: <strong>${err.message}</strong>`);
+            showToast("Gagal memproses file.", "error");
+          }
+        }, 320);
+      };
+      reader.onerror = () => {
+        clearInterval(timer);
+        progressBox.classList.add("hidden");
+        setProcessButtonState(true);
+        renderUploadBanner("error", "Gagal Membaca", "Tidak dapat mengakses file.");
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function parseLeggerMatrix(rows) {
+      if (!rows || !rows.length) return { students: [], detectedSchool: "", detectedClass: "" };
+      let detectedSchool = "", detectedClass = "";
+      const dynamicLegendMap = {};
+      for (let r = 0; r < rows.length; r++) {
+        const rowStr = rows[r].map(c => String(c || "").trim()).filter(Boolean).join(" ");
+        if (r < 8 && !detectedSchool && /\b(SMP|MTS|SEKOLAH)\b/i.test(rowStr) && !/LEGGER|DAFTAR|REKAP/i.test(rowStr)) {
+          const cleaned = rowStr.replace(/^(NAMA\s+)?SEKOLAH\s*[:=\-]?\s*/i, "").replace(/^[:\-\s]+/, "").trim();
+          if (cleaned) detectedSchool = cleaned;
+        }
+        if (r < 10 && !detectedClass) {
+          const m = rowStr.match(/\bKELAS\s*[:=\-]?\s*([A-Z0-9\-\s]{1,12})/i);
+          if (m && m[1]) {
+            const cClean = m[1].split(/\s{2,}|SEMESTER|TAHUN/i)[0].replace(/^[:\-\s]+/, "").trim();
+            if (cClean && cClean.length <= 10) detectedClass = cClean;
+          }
+        }
+        rows[r].forEach(cell => {
+          const txt = String(cell || "").trim();
+          const legendMatch = txt.match(/^([A-Z0-9\.]{1,10})\s*[:=]\s*(.{4,80})$/);
+          if (legendMatch) {
+            const code = legendMatch[1].toUpperCase().trim();
+            const fullName = legendMatch[2].trim();
+            if (!NON_SUBJECT_KEYWORDS.includes(code)) dynamicLegendMap[code] = fullName;
+          }
+        });
+      }
+      let headerRowIdx = -1, nameColIdx = -1, noColIdx = -1;
+      for (let r = 0; r < Math.min(rows.length, 25); r++) {
+        for (let c = 0; c < rows[r].length; c++) {
+          const val = String(rows[r][c] || "").trim().toUpperCase();
+          if (val === "NAMA" || val === "NAMA SISWA" || val === "NAMA PESERTA DIDIK" || val === "NAMA LENGKAP") { headerRowIdx = r; nameColIdx = c; }
+          if (val === "NO" || val === "NO." || val === "NOMOR") noColIdx = c;
+        }
+        if (headerRowIdx !== -1) break;
+      }
+      if (headerRowIdx === -1 || nameColIdx === -1) return { students: [], detectedSchool, detectedClass };
+
+      let subHeaderRowIdx = -1;
+      if (headerRowIdx + 1 < rows.length) {
+        const nextRow = rows[headerRowIdx + 1];
+        const tokens = nextRow.map(v => String(v || "").trim().toUpperCase());
+        const hasSub = tokens.some(t => SUBJECT_ALIASES[t] || dynamicLegendMap[t] || ["SAKIT", "S", "IZIN", "I", "ALPA", "A", "ALPHA"].includes(t));
+        if (hasSub && String(nextRow[nameColIdx] || "").trim() === "") subHeaderRowIdx = headerRowIdx + 1;
+      }
+      const dataStartRow = subHeaderRowIdx !== -1 ? subHeaderRowIdx + 1 : headerRowIdx + 1;
+      const maxCols = Math.max(rows[headerRowIdx].length, subHeaderRowIdx !== -1 ? rows[subHeaderRowIdx].length : 0);
+      const subjectCols = [];
+      let sakitCol = -1, izinCol = -1, alpaCol = -1;
+      const ekskulCols = [];
+      let currentBanner = "", biCount = 0;
+
+      for (let c = 0; c < maxCols; c++) {
+        if (c === nameColIdx || c === noColIdx) continue;
+        const topHeader = String(rows[headerRowIdx][c] || "").trim();
+        const subHeader = subHeaderRowIdx !== -1 ? String(rows[subHeaderRowIdx][c] || "").trim() : "";
+        if (topHeader) currentBanner = topHeader.toUpperCase();
+        const rawLabel = subHeader || topHeader;
+        const upperLabel = rawLabel.toUpperCase().trim();
+        if (!upperLabel) continue;
+
+        if (upperLabel === "SAKIT" || (currentBanner.includes("HADIR") && upperLabel === "S")) { sakitCol = c; continue; }
+        if (upperLabel === "IZIN" || (currentBanner.includes("HADIR") && upperLabel === "I")) { izinCol = c; continue; }
+        if (upperLabel === "ALPA" || upperLabel === "ALPHA" || upperLabel === "TANPA KETERANGAN" || (currentBanner.includes("HADIR") && upperLabel === "A")) { alpaCol = c; continue; }
+        if (currentBanner.includes("EKSTRA") || upperLabel.includes("EKSTRA") || upperLabel.includes("EKSKUL")) { ekskulCols.push(c); continue; }
+        const isIgnored = NON_SUBJECT_KEYWORDS.some(kw => upperLabel === kw || upperLabel.startsWith("JUMLAH") || upperLabel.startsWith("RATA") || upperLabel.startsWith("PERINGKAT"));
+        if (isIgnored) continue;
+
+        let resolvedSubject = "";
+        if (upperLabel === "BI") { biCount++; resolvedSubject = biCount === 1 ? "Bahasa Indonesia" : "Bahasa Inggris"; }
+        else if (dynamicLegendMap[upperLabel]) resolvedSubject = dynamicLegendMap[upperLabel];
+        else if (SUBJECT_ALIASES[upperLabel]) resolvedSubject = SUBJECT_ALIASES[upperLabel];
+        else resolvedSubject = rawLabel;
+        subjectCols.push({ colIdx: c, subject: resolvedSubject });
+      }
+
+      const parsedStudents = [];
+      let autoNo = 1;
+      for (let r = dataStartRow; r < rows.length; r++) {
+        const row = rows[r];
+        const rawName = String(row[nameColIdx] || "").trim();
+        if (!rawName) continue;
+        if (/^(JUMLAH|RATA|NILAI TERTINGGI|NILAI TERENDAH|KETERANGAN|MENGETAHUI|WALI KELAS)/i.test(rawName)) break;
+        const noRaw = noColIdx !== -1 ? parseInt(String(row[noColIdx] || "").trim(), 10) : NaN;
+        const studentNo = !isNaN(noRaw) ? noRaw : autoNo;
+        const scores = [];
+        subjectCols.forEach(sc => {
+          const val = row[sc.colIdx];
+          if (val !== "" && val !== null && val !== undefined) {
+            const num = parseFloat(String(val).replace(",", "."));
+            if (!isNaN(num) && num >= 0 && num <= 100) scores.push({ subject: sc.subject, score: Math.round(num * 100) / 100 });
+          }
+        });
+        if (!scores.length) continue;
+        const parseAtt = (colIdx) => { if (colIdx === -1) return 0; const v = parseInt(String(row[colIdx] || "").trim(), 10); return isNaN(v) ? 0 : v; };
+        const ekskul = [];
+        ekskulCols.forEach(ec => {
+          const val = String(row[ec] || "").trim();
+          if (val && val !== "-" && val !== "0") {
+            const m = val.match(/^(.+?)\s*[\(\[:\-]\s*(SB|B|C|K|Sangat Baik|Baik|Cukup)\s*[\)\]]?$/i);
+            if (m) ekskul.push({ name: m[1].trim(), grade: m[2].toUpperCase() });
+            else ekskul.push({ name: val, grade: "B" });
+          }
+        });
+        parsedStudents.push({ no: studentNo, name: rawName.toUpperCase(), scores, attendance: { sakit: parseAtt(sakitCol), izin: parseAtt(izinCol), alpa: parseAtt(alpaCol) }, ekskul });
+        autoNo++;
+      }
+      return { students: parsedStudents, detectedSchool, detectedClass };
+    }
+
+    function loadSampleData() {
+      pendingUploadFile = null;
+      document.getElementById("file-input").value = "";
+      document.getElementById("pending-file-card").classList.add("hidden");
+      document.getElementById("upload-progress-box").classList.add("hidden");
+      setProcessButtonState(false);
+      studentsData = buildSampleStudents();
+      document.getElementById("cfg-school").value = "SMP NEGERI 1 NUSANTARA";
+      document.getElementById("cfg-class").value = "8B";
+      document.getElementById("cfg-semester").value = "Semester Ganjil Tahun Pelajaran 2026/2027";
+      document.getElementById("cfg-date").value = "Kota Nusantara, 19 Desember 2026";
+      const statusPill = document.getElementById("file-status-pill");
+      statusPill.className = "inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold";
+      statusPill.textContent = "10 Siswa (Simulasi)";
+      renderUploadBanner("success", "Berhasil memuat 10 siswa simulasi", "Data simulasi fiktif Kelas 8B — SMP Negeri 1 Nusantara dengan 11 mapel.");
+      updateStepper(3); updateConfig(); showWorkspace();
+      showToast("Data simulasi 10 siswa berhasil dimuat!", "success");
+      setTimeout(() => document.getElementById("workspace").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+    }
+
+    function analyzeStudent(student) {
+      const scores = student.scores || [];
+      const kktp = appConfig.kktp;
+      if (!scores.length) return { avg: "0,00", avgNum: 0, highestText: "-", highestNames: "-", topTwoText: "-", lowestText: "-", lowestNames: "-", belowKktp: [], isTuntas: true, predikat: "Baik (Tuntas KKTP)", positiveTrait: "aktif mengikuti pembelajaran" };
+      const sum = scores.reduce((acc, s) => acc + s.score, 0);
+      const avgNum = sum / scores.length;
+      const avgFormatted = avgNum.toFixed(2).replace(".", ",");
+      const maxScore = Math.max(...scores.map(s => s.score));
+      const minScore = Math.min(...scores.map(s => s.score));
+      const highestList = scores.filter(s => s.score === maxScore);
+      const lowestList = scores.filter(s => s.score === minScore);
+      const highestText = highestList.map(s => `${s.subject} (${s.score})`).join(" & ");
+      const highestNames = highestList.map(s => s.subject).join(" / ");
+      const lowestText = lowestList.map(s => `${s.subject} (${s.score})`).join(" & ");
+      const lowestNames = lowestList.map(s => s.subject).join(" / ");
+      const sortedDesc = [...scores].sort((a, b) => b.score - a.score);
+      const topTwoText = sortedDesc.slice(0, 2).map(s => `${s.subject} (${s.score})`).join(" dan ");
+      const belowKktp = scores.filter(s => s.score < kktp);
+      const isTuntas = belowKktp.length === 0;
+      let predikat = "Baik (Tuntas KKTP)";
+      if (!isTuntas) predikat = "Perlu Bimbingan (Belum Tuntas KKTP)";
+      else if (avgNum >= 85) predikat = "Baik Sekali (Tuntas KKTP)";
+      const att = student.attendance || { sakit: 0, izin: 0, alpa: 0 };
+      const totalAbsen = (att.sakit || 0) + (att.izin || 0) + (att.alpa || 0);
+      const ekskuls = student.ekskul || [];
+      let attPhrase = "";
+      if (totalAbsen === 0) attPhrase = "hadir 100% tanpa absen";
+      else if ((att.alpa || 0) === 0) attPhrase = "disiplin tanpa alpa";
+      else attPhrase = "menunjukkan semangat belajar yang baik";
+      let ekskulPhrase = "";
+      if (ekskuls.length > 0) {
+        const good = ekskuls.filter(e => ["SB", "B", "SANGAT BAIK", "BAIK"].includes((e.grade || "").toUpperCase()));
+        const names = (good.length > 0 ? good : ekskuls).map(e => e.name).join(", ");
+        ekskulPhrase = `aktif dan meraih predikat baik di ekstrakurikuler ${names}`;
+      }
+      const positiveTrait = attPhrase && ekskulPhrase ? `${attPhrase} serta ${ekskulPhrase}` : (attPhrase || ekskulPhrase || "aktif mengikuti pembelajaran di kelas");
+      return { avg: avgFormatted, avgNum, highestText, highestNames, topTwoText, lowestText, lowestNames, belowKktp, isTuntas, predikat, positiveTrait };
+    }
+
+    function cleanSchoolName(val) {
+      return String(val || "").replace(/^(NAMA\s+)?SEKOLAH\s*[:=\-]?\s*/i, "").replace(/^[:\-\s]+/, "").trim() || "SMP NEGERI 1 NUSANTARA";
+    }
+    function updateConfig() {
+      appConfig.school = cleanSchoolName(document.getElementById("cfg-school").value);
+      appConfig.className = document.getElementById("cfg-class").value.trim().replace(/^KELAS\s*[:=\-]?\s*/i, "") || "8B";
+      appConfig.semester = document.getElementById("cfg-semester").value.trim() || "Semester Ganjil Tahun Pelajaran 2026/2027";
+      appConfig.teacher = document.getElementById("cfg-teacher").value.trim() || "........................................";
+      appConfig.nip = document.getElementById("cfg-nip").value.trim();
+      appConfig.date = document.getElementById("cfg-date").value.trim() || "Kota Nusantara, 19 Desember 2026";
+      appConfig.kktp = parseInt(document.getElementById("cfg-kktp").value, 10) || 75;
+      appConfig.paperSize = document.getElementById("cfg-paper").value || "A4";
+      const pageStyleEl = document.getElementById("dynamic-page-style");
+      if (pageStyleEl) pageStyleEl.textContent = appConfig.paperSize === "F4" ? "@page { size: 215mm 330mm; margin: 10mm; }" : "@page { size: A4 portrait; margin: 10mm; }";
+      document.querySelectorAll(".kktp-label").forEach(el => el.textContent = appConfig.kktp);
+      document.querySelectorAll(".class-label").forEach(el => el.textContent = appConfig.className);
+      document.querySelectorAll(".total-students-label").forEach(el => el.textContent = studentsData.length);
+      const pb = document.getElementById("active-paper-badge");
+      if (pb) pb.textContent = appConfig.paperSize;
+      if (studentsData.length > 0) { renderStatsAndRekap(); renderStudentTable(); }
+    }
+    function showWorkspace() {
+      document.getElementById("empty-state").classList.add("hidden");
+      document.getElementById("workspace").classList.remove("hidden");
+      document.getElementById("workspace").classList.add("animate-in");
+      refreshIcons();
+    }
+    function toggleRekapAccordion() {
+      isAccordionOpen = !isAccordionOpen;
+      const body = document.getElementById("rekap-accordion-body");
+      const chevron = document.getElementById("accordion-chevron");
+      if (isAccordionOpen) { body.classList.remove("hidden"); chevron.classList.add("rotate-180"); }
+      else { body.classList.add("hidden"); chevron.classList.remove("rotate-180"); }
+    }
+    function renderStatsAndRekap() {
+      const total = studentsData.length;
+      let sumAvg = 0, passCount = 0;
+      const attentionList = [];
+      studentsData.forEach(st => { const an = analyzeStudent(st); sumAvg += an.avgNum; if (an.isTuntas) passCount++; else attentionList.push({ student: st, analysis: an }); });
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-avg").textContent = total > 0 ? (sumAvg / total).toFixed(2).replace(".", ",") : "0,00";
+      document.getElementById("stat-pass").textContent = passCount;
+      document.getElementById("stat-attention").textContent = attentionList.length;
+      document.getElementById("accordion-badge").textContent = `${attentionList.length} Siswa`;
+      const tbody = document.getElementById("rekap-tbody");
+      if (!attentionList.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 px-4 text-center text-emerald-700 font-bold bg-gradient-to-r from-emerald-50 to-teal-50">✨ Semua siswa telah mencapai batas KKTP (${appConfig.kktp}) pada semua mata pelajaran.</td></tr>`;
+      } else {
+        tbody.innerHTML = attentionList.map((item, idx) => {
+          const badges = item.analysis.belowKktp.map(m => `<span class="inline-block px-2 py-1 rounded-md bg-gradient-to-r from-rose-100 to-pink-100 text-rose-700 border border-rose-200 font-bold mr-1 mb-1 text-[11px]">${m.subject} (${m.score})</span>`).join("");
+          return `<tr class="hover:bg-amber-50/40 transition"><td class="py-3 px-3 text-center font-bold text-slate-500">${idx + 1}</td><td class="py-3 px-3 font-bold text-slate-800">${item.student.name}</td><td class="py-3 px-3">${badges}</td><td class="py-3 px-3 text-right"><button type="button" onclick="openPreviewModal(${item.student.no})" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs shadow-md shadow-emerald-500/30 transition active:scale-95 cursor-pointer">Preview</button></td></tr>`;
+        }).join("");
+      }
+      refreshIcons();
+    }
+    function renderStudentTable() {
+      const q = document.getElementById("search-input").value.toLowerCase().trim();
+      const filter = document.getElementById("filter-status").value;
+      const tbody = document.getElementById("student-tbody");
+      const list = studentsData.filter(st => {
+        const an = analyzeStudent(st);
+        const match = st.name.toLowerCase().includes(q) || String(st.no).includes(q);
+        if (!match) return false;
+        if (filter === "pass" && !an.isTuntas) return false;
+        if (filter === "attention" && an.isTuntas) return false;
+        return true;
+      });
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 px-4 text-center text-slate-500 text-sm">Tidak ada siswa yang cocok dengan filter.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(st => {
+        const an = analyzeStudent(st);
+        const statusHtml = an.isTuntas
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-emerald-100 to-teal-100 text-emerald-800 border border-emerald-300">✓ Tuntas</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-100 to-orange-100 text-amber-800 border border-amber-300">⚠ ${an.belowKktp.length} &lt; KKTP</span>`;
+        return `
+          <tr class="hover:bg-emerald-50/30 transition">
+            <td class="py-3 px-3.5 text-center font-bold text-slate-400 text-xs">${String(st.no).padStart(2, "0")}</td>
+            <td class="py-3 px-3.5 font-bold text-slate-900 text-xs sm:text-sm">${st.name}</td>
+            <td class="py-3 px-3.5 text-center font-extrabold text-indigo-700 text-xs sm:text-sm">${an.avg}</td>
+            <td class="py-3 px-3.5 text-xs text-emerald-700 font-semibold hidden md:table-cell">${an.highestText}</td>
+            <td class="py-3 px-3.5 text-xs ${an.isTuntas ? 'text-slate-600' : 'text-rose-600 font-bold'} hidden md:table-cell">${an.lowestText}</td>
+            <td class="py-3 px-3.5 text-center">${statusHtml}</td>
+            <td class="py-3 px-3.5 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="openPreviewModal(${st.no})" title="Preview" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition inline-flex items-center gap-1 active:scale-95 cursor-pointer">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Preview</span>
+                </button>
+                <button type="button" onclick="downloadSingleStudentWord(${st.no})" title="Word" class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold text-xs shadow-md shadow-blue-500/30 transition inline-flex items-center gap-1 active:scale-95 cursor-pointer">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Word</span>
+                </button>
+                <button type="button" onclick="downloadSingleStudentPdf(${st.no})" title="PDF" class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-xs shadow-md shadow-rose-500/30 transition inline-flex items-center gap-1 active:scale-95 cursor-pointer">
+                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">PDF</span>
+                </button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+      refreshIcons();
+    }
+
+    function buildKopSuratHtml(titleText, subtitleText) {
+      if (appConfig.logoDataUrl) {
+        return `<div class="kop-surat flex items-center gap-4"><img src="${appConfig.logoDataUrl}" alt="Logo" class="w-16 h-16 object-contain shrink-0" /><div class="flex-1 text-center pr-6"><div class="text-sm font-extrabold uppercase tracking-wide text-slate-800">${appConfig.school}</div><h2 class="text-base sm:text-lg font-extrabold uppercase text-slate-950 mt-0.5 leading-snug">${titleText}</h2><div class="text-xs text-slate-600 mt-0.5">${subtitleText}</div></div></div>`;
+      }
+      return `<div class="kop-surat text-center"><div class="text-sm font-extrabold uppercase tracking-wide text-slate-800">${appConfig.school}</div><h2 class="text-base sm:text-lg font-extrabold uppercase text-slate-950 mt-0.5 leading-snug">${titleText}</h2><div class="text-xs text-slate-600 mt-0.5">${subtitleText}</div></div>`;
+    }
+    function buildDoc1Html(student) {
+      const an = analyzeStudent(student);
+      const nipLine = appConfig.nip ? `<div class="text-xs text-slate-600">NIP. ${appConfig.nip}</div>` : "";
+      const isF4 = appConfig.paperSize === "F4";
+      const paperClass = isF4 ? "paper-sheet paper-f4 print-page" : "paper-sheet print-page";
+      const extraLine = isF4 ? `<span class="writing-line"></span>` : "";
+      return `<div class="${paperClass}"><div class="paper-body">${buildKopSuratHtml("Refleksi Diri Semester Ganjil - Hasil Belajar", `${appConfig.semester} • Kurikulum Merdeka`)}<table class="doc-table"><tr><th>Nama Siswa</th><td class="font-bold text-slate-950">${student.name}</td></tr><tr><th>Kelas / No. Absen</th><td><strong>${appConfig.className}</strong> / ${String(student.no).padStart(2, "0")}</td></tr><tr><th>Capaian Terbaik</th><td>Halo <strong>${student.name}</strong>, nilai terbaikmu semester ini adalah <strong>${an.highestText}</strong> - Keren!</td></tr><tr><th>Catatan Pengembangan</th><td>Mapel yang perlu usaha lebih: <strong>${an.lowestText}</strong>, tapi kamu sudah <strong>${an.positiveTrait}</strong>.</td></tr><tr><th>Pertanyaan Refleksi<br><span class="text-[11px] font-normal text-slate-500">(Diisi oleh Siswa)</span></th><td><div class="mb-4"><p class="font-semibold text-slate-900">1. Apa usahamu yang bikin nilai ${an.highestNames} bisa bagus?</p><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span>${extraLine}</div><div class="mb-4"><p class="font-semibold text-slate-900">2. Apa kesulitan di ${an.lowestNames}?</p><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span>${extraLine}</div><div><p class="font-semibold text-slate-900 mb-1">3. Janji belajar semester depan apa? (3 poin)</p><div class="flex items-end gap-2"><span class="text-xs font-bold pb-1">1)</span><span class="writing-line"></span></div><div class="flex items-end gap-2"><span class="text-xs font-bold pb-1">2)</span><span class="writing-line"></span></div><div class="flex items-end gap-2"><span class="text-xs font-bold pb-1">3)</span><span class="writing-line"></span></div>${extraLine}</div></td></tr></table></div><div class="paper-footer"><div class="grid grid-cols-2 gap-8 text-center text-xs sm:text-sm"><div><p class="text-slate-600">&nbsp;</p><p class="font-semibold text-slate-800">Siswa,</p><div class="h-20"></div><p class="font-bold underline text-slate-950">( ${student.name} )</p></div><div><p class="text-slate-600">Mengetahui,</p><p class="font-semibold text-slate-800">Wali Kelas ${appConfig.className},</p><div class="h-20"></div><p class="font-bold underline text-slate-950">( ${appConfig.teacher} )</p>${nipLine}</div></div></div></div>`;
+    }
+    function buildDoc2Html(student) {
+      const an = analyzeStudent(student);
+      const nipLine = appConfig.nip ? `<div class="text-xs text-slate-600">NIP. ${appConfig.nip}</div>` : "";
+      const isF4 = appConfig.paperSize === "F4";
+      const paperClass = isF4 ? "paper-sheet paper-f4 print-page" : "paper-sheet print-page";
+      const extraLine = isF4 ? `<span class="writing-line"></span>` : "";
+      return `<div class="${paperClass}"><div class="paper-body">${buildKopSuratHtml("Lembar Tanggapan Orang Tua / Wali Murid", `Laporan Hasil Belajar ${appConfig.semester}`)}<table class="doc-table"><tr><th>Kepada</th><td>Yth. Orang Tua/Wali dari <strong>${student.name}</strong> (Kelas ${appConfig.className})</td></tr><tr><th>Pengantar</th><td>Bersama ini kami sampaikan rekap capaian hasil belajar Ananda pada ${appConfig.semester} sebagai bahan evaluasi bersama dan penguatan pendampingan belajar di rumah.</td></tr><tr><th>Rata-Rata & Predikat</th><td>Ananda <strong>${student.name}</strong> memperoleh rata-rata nilai <strong>${an.avg}</strong> dengan predikat <strong>${an.predikat}</strong> (Batas KKTP: ${appConfig.kktp}).</td></tr><tr><th>Catatan Positif</th><td>Ananda menunjukkan capaian terbaik pada mata pelajaran <strong>${an.topTwoText}</strong>.</td></tr><tr><th>Catatan Perhatian</th><td>Ananda perlu pendampingan di rumah untuk mata pelajaran <strong>${an.lowestText}</strong> agar hasil belajarnya semakin meningkat pada semester berikutnya.</td></tr><tr><th>Mohon Tanggapan<br>Bapak / Ibu<br><span class="text-[11px] font-normal text-slate-500">(Diisi Orang Tua)</span></th><td><div class="mb-4"><p class="font-semibold text-slate-900">1. Pendampingan belajar di rumah yang sudah dilakukan?</p><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span>${extraLine}</div><div class="mb-4"><p class="font-semibold text-slate-900">2. Harapan untuk semester depan?</p><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span>${extraLine}</div><div><p class="font-semibold text-slate-900">3. Saran untuk sekolah?</p><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span>${extraLine}</div></td></tr></table></div><div class="paper-footer"><div class="grid grid-cols-2 gap-8 text-center text-xs sm:text-sm"><div><p class="text-slate-600">Mengetahui,</p><p class="font-semibold text-slate-800">Wali Kelas ${appConfig.className},</p><div class="h-20"></div><p class="font-bold underline text-slate-950">( ${appConfig.teacher} )</p>${nipLine}</div><div><p class="text-slate-600">${appConfig.date}</p><p class="font-semibold text-slate-800">Orang Tua / Wali Murid,</p><div class="h-20"></div><p class="font-bold underline text-slate-950">( ........................................ )</p></div></div></div></div>`;
+    }
+    function buildRekapPrintHtml() {
+      const isF4 = appConfig.paperSize === "F4";
+      const paperClass = isF4 ? "paper-sheet paper-f4 print-page" : "paper-sheet print-page";
+      const attentionList = studentsData.map(st => ({ student: st, analysis: analyzeStudent(st) })).filter(item => !item.analysis.isTuntas);
+      const rows = attentionList.length === 0 ? `<tr><td colspan="3" class="text-center py-4 font-semibold text-emerald-700">Seluruh siswa telah mencapai batas KKTP (${appConfig.kktp}) pada semua mata pelajaran.</td></tr>` : attentionList.map((item, idx) => `<tr><td class="text-center font-semibold">${idx + 1}</td><td class="font-bold">${item.student.name}</td><td>${item.analysis.belowKktp.map(m => `${m.subject} (${m.score})`).join(", ")}</td></tr>`).join("");
+      return `<div class="${paperClass}"><div class="paper-body">${buildKopSuratHtml(`Rekap Siswa Butuh Perhatian Khusus (< KKTP ${appConfig.kktp})`, `Kelas ${appConfig.className} • ${appConfig.semester}`)}<p class="text-xs text-slate-700 mb-3">Total Siswa: <strong>${studentsData.length} siswa</strong> | Siswa dengan nilai di bawah KKTP (${appConfig.kktp}): <strong>${attentionList.length} siswa</strong></p><table class="doc-table"><thead><tr><th style="width: 10%; text-align: center;">No</th><th style="width: 35%;">Nama Siswa</th><th style="width: 55%;">Mata Pelajaran & Nilai (&lt; KKTP ${appConfig.kktp})</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    }
+
+    function openPreviewModal(studentNo) {
+      const idx = studentsData.findIndex(s => s.no === studentNo);
+      if (idx === -1) return;
+      const student = studentsData[idx];
+      document.getElementById("modal-no").textContent = String(student.no).padStart(2, "0");
+      document.getElementById("modal-student-name").textContent = student.name;
+      document.getElementById("modal-paper-label").textContent = appConfig.paperSize;
+      document.getElementById("modal-preview-body").innerHTML = `
+        <div><div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-bold mb-3 shadow-md shadow-emerald-500/30">Halaman 1 — Refleksi Diri (${appConfig.paperSize})</div>${buildDoc1Html(student)}</div>
+        <div><div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-xs font-bold mb-3 shadow-md shadow-indigo-500/30">Halaman 2 — Tanggapan Orang Tua (${appConfig.paperSize})</div>${buildDoc2Html(student)}</div>`;
+      const prevBtn = document.getElementById("modal-btn-prev");
+      const nextBtn = document.getElementById("modal-btn-next");
+      prevBtn.disabled = idx <= 0; nextBtn.disabled = idx >= studentsData.length - 1;
+      prevBtn.onclick = () => { if (idx > 0) openPreviewModal(studentsData[idx - 1].no); };
+      nextBtn.onclick = () => { if (idx < studentsData.length - 1) openPreviewModal(studentsData[idx + 1].no); };
+      document.getElementById("modal-btn-docx").onclick = () => downloadSingleStudentWord(student.no);
+      document.getElementById("modal-btn-pdf").onclick = () => downloadSingleStudentPdf(student.no);
+      document.getElementById("modal-btn-print").onclick = () => printSingleStudent(student.no);
+      const modal = document.getElementById("preview-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+      document.getElementById("modal-preview-body").scrollTop = 0;
+      refreshIcons();
+    }
+    function closePreviewModal() {
+      const modal = document.getElementById("preview-modal");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+    }
+    function printSingleStudent(studentNo) {
+      const student = studentsData.find(s => s.no === studentNo);
+      if (!student) return;
+      document.getElementById("print-container").innerHTML = buildDoc1Html(student) + buildDoc2Html(student);
+      window.print();
+    }
+    function printAllDocuments() {
+      if (!studentsData.length) return;
+      document.getElementById("print-container").innerHTML = studentsData.map(st => buildDoc1Html(st) + buildDoc2Html(st)).join("") + buildRekapPrintHtml();
+      window.print();
+    }
+
+    function createDocxHeader(titleText, subtitleText) {
+      const { Paragraph, TextRun, AlignmentType, BorderStyle, Table, TableRow, TableCell, WidthType, VerticalAlign, ImageRun } = window.docx;
+      if (appConfig.logoBytes) {
+        const noBorder = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
+        const doubleBottom = { style: BorderStyle.DOUBLE, size: 12, color: "1E293B" };
+        const logoH = 56;
+        const logoW = Math.max(28, Math.min(80, Math.round(logoH * (appConfig.logoAspect || 1))));
+        return [
+          new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ children: [
+            new TableCell({ width: { size: 15, type: WidthType.PERCENTAGE }, verticalAlign: VerticalAlign.CENTER, borders: { top: noBorder, left: noBorder, right: noBorder, bottom: doubleBottom }, margins: { top: 40, bottom: 100, left: 40, right: 80 }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ data: appConfig.logoBytes, transformation: { width: logoW, height: logoH } })] })] }),
+            new TableCell({ width: { size: 85, type: WidthType.PERCENTAGE }, verticalAlign: VerticalAlign.CENTER, borders: { top: noBorder, left: noBorder, right: noBorder, bottom: doubleBottom }, margins: { top: 40, bottom: 100, left: 40, right: 120 }, children: [
+              new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 30 }, children: [new TextRun({ text: appConfig.school.toUpperCase(), bold: true, size: 24, color: "1E293B" })] }),
+              new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 30 }, children: [new TextRun({ text: titleText.toUpperCase(), bold: true, size: 26, color: "0F172A" })] }),
+              new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: subtitleText, size: 20, color: "475569" })] })
+            ] })
+          ] }) ] }),
+          new Paragraph({ spacing: { after: 140 }, children: [] })
+        ];
+      }
+      return [
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [new TextRun({ text: appConfig.school.toUpperCase(), bold: true, size: 24, color: "1E293B" })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [new TextRun({ text: titleText.toUpperCase(), bold: true, size: 26, color: "0F172A" })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 180 }, border: { bottom: { color: "1E293B", space: 6, style: BorderStyle.DOUBLE, size: 12 } }, children: [new TextRun({ text: subtitleText, size: 20, color: "475569" })] })
+      ];
+    }
+    function makeDocxWritingLine(prefixText, spaceAfter) {
+      const { Paragraph, TextRun, BorderStyle } = window.docx;
+      return new Paragraph({ spacing: { before: 80, after: spaceAfter }, border: { bottom: { color: "64748B", space: 2, style: BorderStyle.DOTTED, size: 6 } }, children: prefixText ? [new TextRun({ text: prefixText, size: 20, color: "475569" })] : [new TextRun({ text: " ", size: 20 })] });
+    }
+    function makeDocxRow(label, valueParagraphs) {
+      const { TableRow, TableCell, Paragraph, TextRun, WidthType, ShadingType, BorderStyle } = window.docx;
+      const borderStyle = { style: BorderStyle.SINGLE, size: 6, color: "475569" };
+      const borders = { top: borderStyle, bottom: borderStyle, left: borderStyle, right: borderStyle };
+      return new TableRow({ cantSplit: true, children: [
+        new TableCell({ width: { size: 27, type: WidthType.PERCENTAGE }, shading: { fill: "F1F5F9", type: ShadingType.CLEAR }, borders, margins: { top: 100, bottom: 100, left: 140, right: 140 }, children: [new Paragraph({ children: [new TextRun({ text: label, bold: true, size: 21, color: "1E293B" })] })] }),
+        new TableCell({ width: { size: 73, type: WidthType.PERCENTAGE }, borders, margins: { top: 100, bottom: 100, left: 140, right: 140 }, children: valueParagraphs })
+      ] });
+    }
+    function createDoc1Elements(student, pageBreakBefore = false) {
+      const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle } = window.docx;
+      const an = analyzeStudent(student);
+      const isF4 = appConfig.paperSize === "F4";
+      const lineGap = isF4 ? 140 : 110;
+      const elements = [];
+      if (pageBreakBefore) elements.push(new Paragraph({ pageBreakBefore: true, children: [] }));
+      elements.push(...createDocxHeader("Refleksi Diri Semester Ganjil - Hasil Belajar", `${appConfig.semester} • Kurikulum Merdeka`));
+      const reflectionBlocks = [
+        new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: `1. Apa usahamu yang bikin nilai ${an.highestNames} bisa bagus?`, bold: true, size: 21 })] }),
+        makeDocxWritingLine("Jawaban: ", lineGap), makeDocxWritingLine("", lineGap), makeDocxWritingLine("", lineGap), makeDocxWritingLine("", isF4 ? 170 : 140),
+        new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: `2. Apa kesulitan di ${an.lowestNames}?`, bold: true, size: 21 })] }),
+        makeDocxWritingLine("Jawaban: ", lineGap), makeDocxWritingLine("", lineGap), makeDocxWritingLine("", lineGap), makeDocxWritingLine("", isF4 ? 170 : 140),
+        new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "3. Janji belajar semester depan apa? (3 poin)", bold: true, size: 21 })] }),
+        makeDocxWritingLine("1) ", lineGap), makeDocxWritingLine("2) ", lineGap), makeDocxWritingLine("3) ", isF4 ? 90 : 40)
+      ];
+      if (isF4) reflectionBlocks.push(makeDocxWritingLine("", 60));
+      const table = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
+        makeDocxRow("Nama Siswa", [new Paragraph({ children: [new TextRun({ text: student.name, bold: true, size: 22 })] })]),
+        makeDocxRow("Kelas / No. Absen", [new Paragraph({ children: [new TextRun({ text: `${appConfig.className} / ${String(student.no).padStart(2, "0")}`, bold: true, size: 21 })] })]),
+        makeDocxRow("Capaian Terbaik", [new Paragraph({ children: [new TextRun({ text: "Halo ", size: 21 }), new TextRun({ text: student.name, bold: true, size: 21 }), new TextRun({ text: ", nilai terbaikmu semester ini adalah ", size: 21 }), new TextRun({ text: an.highestText, bold: true, size: 21 }), new TextRun({ text: " - Keren!", bold: true, size: 21 })] })]),
+        makeDocxRow("Catatan Pengembangan", [new Paragraph({ children: [new TextRun({ text: "Mapel yang perlu usaha lebih: ", size: 21 }), new TextRun({ text: an.lowestText, bold: true, size: 21 }), new TextRun({ text: ", tapi kamu sudah ", size: 21 }), new TextRun({ text: an.positiveTrait, bold: true, size: 21 }), new TextRun({ text: ".", size: 21 })] })]),
+        makeDocxRow("Pertanyaan Refleksi\n(Diisi oleh Siswa)", reflectionBlocks)
+      ] });
+      elements.push(table);
+      elements.push(new Paragraph({ spacing: { before: isF4 ? 460 : 340 }, children: [] }));
+      const noBorder = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
+      const noBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
+      const rightSig = [
+        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Mengetahui,", size: 20 })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `Wali Kelas ${appConfig.className},`, bold: true, size: 21 })] }),
+        new Paragraph({ spacing: { before: 800 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: `( ${appConfig.teacher} )`, bold: true, underline: {}, size: 21 })] })
+      ];
+      if (appConfig.nip) rightSig.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `NIP. ${appConfig.nip}`, size: 19 })] }));
+      elements.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ cantSplit: true, children: [
+        new TableCell({ width: { size: 50, type: WidthType.PERCENTAGE }, borders: noBorders, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: " ", size: 20 })] }), new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Siswa,", bold: true, size: 21 })] }), new Paragraph({ spacing: { before: 800 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: `( ${student.name} )`, bold: true, underline: {}, size: 21 })] })] }),
+        new TableCell({ width: { size: 50, type: WidthType.PERCENTAGE }, borders: noBorders, children: rightSig })
+      ] })] }));
+      return elements;
+    }
+    function createDoc2Elements(student, pageBreakBefore = false) {
+      const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle } = window.docx;
+      const an = analyzeStudent(student);
+      const isF4 = appConfig.paperSize === "F4";
+      const lineGap = isF4 ? 140 : 110;
+      const elements = [];
+      if (pageBreakBefore) elements.push(new Paragraph({ pageBreakBefore: true, children: [] }));
+      elements.push(...createDocxHeader("Lembar Tanggapan Orang Tua / Wali Murid", `Laporan Hasil Belajar ${appConfig.semester}`));
+      const parentBlocks = [
+        new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "1. Pendampingan belajar di rumah yang sudah dilakukan?", bold: true, size: 21 })] }),
+        makeDocxWritingLine("Tanggapan: ", lineGap), makeDocxWritingLine("", lineGap), makeDocxWritingLine("", isF4 ? 170 : 140),
+        new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "2. Harapan untuk semester depan?", bold: true, size: 21 })] }),
+        makeDocxWritingLine("Tanggapan: ", lineGap), makeDocxWritingLine("", lineGap), makeDocxWritingLine("", isF4 ? 170 : 140),
+        new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "3. Saran untuk sekolah?", bold: true, size: 21 })] }),
+        makeDocxWritingLine("Tanggapan: ", lineGap), makeDocxWritingLine("", lineGap), makeDocxWritingLine("", isF4 ? 90 : 40)
+      ];
+      if (isF4) parentBlocks.push(makeDocxWritingLine("", 60));
+      const table = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
+        makeDocxRow("Kepada", [new Paragraph({ children: [new TextRun({ text: "Yth. Orang Tua/Wali dari ", size: 21 }), new TextRun({ text: student.name, bold: true, size: 21 }), new TextRun({ text: ` (Kelas ${appConfig.className})`, size: 21 })] })]),
+        makeDocxRow("Pengantar", [new Paragraph({ children: [new TextRun({ text: `Bersama ini kami sampaikan rekap capaian hasil belajar Ananda pada ${appConfig.semester} sebagai bahan evaluasi bersama dan penguatan pendampingan belajar di rumah.`, size: 21 })] })]),
+        makeDocxRow("Rata-Rata & Predikat", [new Paragraph({ children: [new TextRun({ text: "Ananda ", size: 21 }), new TextRun({ text: student.name, bold: true, size: 21 }), new TextRun({ text: " memperoleh rata-rata nilai ", size: 21 }), new TextRun({ text: an.avg, bold: true, size: 21 }), new TextRun({ text: " dengan predikat ", size: 21 }), new TextRun({ text: an.predikat, bold: true, size: 21 }), new TextRun({ text: ` (Batas KKTP: ${appConfig.kktp}).`, size: 21 })] })]),
+        makeDocxRow("Catatan Positif", [new Paragraph({ children: [new TextRun({ text: "Ananda menunjukkan capaian terbaik pada mata pelajaran ", size: 21 }), new TextRun({ text: an.topTwoText, bold: true, size: 21 }), new TextRun({ text: ".", size: 21 })] })]),
+        makeDocxRow("Catatan Perhatian", [new Paragraph({ children: [new TextRun({ text: "Ananda perlu pendampingan di rumah untuk mata pelajaran ", size: 21 }), new TextRun({ text: an.lowestText, bold: true, size: 21 }), new TextRun({ text: " agar hasil belajarnya semakin meningkat pada semester berikutnya.", size: 21 })] })]),
+        makeDocxRow("Mohon Tanggapan\nBapak / Ibu", parentBlocks)
+      ] });
+      elements.push(table);
+      elements.push(new Paragraph({ spacing: { before: isF4 ? 460 : 340 }, children: [] }));
+      const noBorder = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
+      const noBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
+      const leftSig = [
+        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Mengetahui,", size: 20 })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `Wali Kelas ${appConfig.className},`, bold: true, size: 21 })] }),
+        new Paragraph({ spacing: { before: 800 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: `( ${appConfig.teacher} )`, bold: true, underline: {}, size: 21 })] })
+      ];
+      if (appConfig.nip) leftSig.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `NIP. ${appConfig.nip}`, size: 19 })] }));
+      elements.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ cantSplit: true, children: [
+        new TableCell({ width: { size: 50, type: WidthType.PERCENTAGE }, borders: noBorders, children: leftSig }),
+        new TableCell({ width: { size: 50, type: WidthType.PERCENTAGE }, borders: noBorders, children: [
+          new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: appConfig.date, size: 20 })] }),
+          new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Orang Tua / Wali Murid,", bold: true, size: 21 })] }),
+          new Paragraph({ spacing: { before: 800 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: "( ........................................ )", bold: true, underline: {}, size: 21 })] })
+        ] })
+      ] })] }));
+      return elements;
+    }
+    function createRekapDocxElements() {
+      const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, ShadingType, BorderStyle } = window.docx;
+      const borderStyle = { style: BorderStyle.SINGLE, size: 6, color: "475569" };
+      const borders = { top: borderStyle, bottom: borderStyle, left: borderStyle, right: borderStyle };
+      const attentionList = studentsData.map(st => ({ student: st, analysis: analyzeStudent(st) })).filter(item => !item.analysis.isTuntas);
+      const elements = [
+        new Paragraph({ pageBreakBefore: true, children: [] }),
+        ...createDocxHeader(`Rekap Siswa Butuh Perhatian Khusus (< KKTP ${appConfig.kktp})`, `Kelas ${appConfig.className} • ${appConfig.semester}`),
+        new Paragraph({ spacing: { after: 140 }, children: [new TextRun({ text: `Total Siswa: ${studentsData.length} siswa | Siswa dengan nilai < KKTP (${appConfig.kktp}): `, size: 21 }), new TextRun({ text: `${attentionList.length} siswa`, bold: true, size: 21 })] })
+      ];
+      const rows = [new TableRow({ tableHeader: true, children: [
+        new TableCell({ width: { size: 10, type: WidthType.PERCENTAGE }, shading: { fill: "F1F5F9", type: ShadingType.CLEAR }, borders, margins: { top: 80, bottom: 80, left: 100, right: 100 }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "No", bold: true, size: 21 })] })] }),
+        new TableCell({ width: { size: 35, type: WidthType.PERCENTAGE }, shading: { fill: "F1F5F9", type: ShadingType.CLEAR }, borders, margins: { top: 80, bottom: 80, left: 100, right: 100 }, children: [new Paragraph({ children: [new TextRun({ text: "Nama Siswa", bold: true, size: 21 })] })] }),
+        new TableCell({ width: { size: 55, type: WidthType.PERCENTAGE }, shading: { fill: "F1F5F9", type: ShadingType.CLEAR }, borders, margins: { top: 80, bottom: 80, left: 100, right: 100 }, children: [new Paragraph({ children: [new TextRun({ text: `Mata Pelajaran & Nilai (< KKTP ${appConfig.kktp})`, bold: true, size: 21 })] })] })
+      ] })];
+      if (!attentionList.length) {
+        rows.push(new TableRow({ children: [new TableCell({ columnSpan: 3, borders, margins: { top: 100, bottom: 100, left: 100, right: 100 }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `Seluruh siswa telah mencapai batas KKTP (${appConfig.kktp}).`, bold: true, size: 21 })] })] })] }));
+      } else {
+        attentionList.forEach((item, idx) => {
+          rows.push(new TableRow({ children: [
+            new TableCell({ borders, margins: { top: 80, bottom: 80, left: 100, right: 100 }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: String(idx + 1), size: 20 })] })] }),
+            new TableCell({ borders, margins: { top: 80, bottom: 80, left: 100, right: 100 }, children: [new Paragraph({ children: [new TextRun({ text: item.student.name, bold: true, size: 20 })] })] }),
+            new TableCell({ borders, margins: { top: 80, bottom: 80, left: 100, right: 100 }, children: [new Paragraph({ children: [new TextRun({ text: item.analysis.belowKktp.map(m => `${m.subject} (${m.score})`).join(", "), size: 20 })] })] })
+          ] }));
+        });
+      }
+      elements.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows }));
+      return elements;
+    }
+    async function buildDocxBlob(childrenElements) {
+      const { Document, Packer } = window.docx;
+      const pageDimensions = appConfig.paperSize === "F4" ? { width: 12190, height: 18710 } : { width: 11906, height: 16838 };
+      const doc = new Document({
+        styles: { default: { document: { run: { font: "Calibri", size: 22, color: "0F172A" } } } },
+        sections: [{ properties: { page: { size: pageDimensions, margin: { top: 720, right: 720, bottom: 680, left: 720 } } }, children: childrenElements }]
+      });
+      return await Packer.toBlob(doc);
+    }
+    function sanitizeFilename(str) { return String(str || "file").replace(/[^a-zA-Z0-9_\-]/g, "_").replace(/_+/g, "_"); }
+
+    async function buildPdfBlob(html) {
+      const wrap = document.createElement("div");
+      wrap.innerHTML = html;
+      const isF4 = appConfig.paperSize === "F4";
+      wrap.style.cssText = `position:fixed; left:-9999px; top:0; background:#fff; width:${isF4 ? 813 : 794}px; color:#000;`;
+      document.body.appendChild(wrap);
+      try {
+        const { jsPDF } = window.jspdf;
+        const pdfWidth = isF4 ? 215 : 210;
+        const pdfHeight = isF4 ? 330 : 297;
+        const pdf = new jsPDF({ unit: "mm", format: isF4 ? [215, 330] : "a4", orientation: "portrait" });
+        const sheets = wrap.querySelectorAll(".paper-sheet");
+        if (!sheets.length) throw new Error("Tidak ada dokumen untuk dirender");
+        for (let i = 0; i < sheets.length; i++) {
+          const sheet = sheets[i];
+          sheet.style.boxShadow = "none"; sheet.style.border = "none"; sheet.style.borderRadius = "0";
+          const canvas = await html2canvas(sheet, { scale: 2, useCORS: true, backgroundColor: "#ffffff", logging: false });
+          const imgData = canvas.toDataURL("image/jpeg", 0.95);
+          if (i > 0) pdf.addPage();
+          pdf.addImage(imgData, "JPEG", 0, 0, pdfWidth, pdfHeight);
+        }
+        return pdf.output("blob");
+      } finally { wrap.remove(); }
+    }
+
+    async function downloadSingleStudentWord(studentNo) {
+      const student = studentsData.find(s => s.no === studentNo);
+      if (!student) return;
+      showLoading("Menyusun Word...", `Membuat dokumen untuk ${student.name}...`);
+      try {
+        const children = [...createDoc1Elements(student, false), ...createDoc2Elements(student, true)];
+        const blob = await buildDocxBlob(children);
+        saveAs(blob, `${String(student.no).padStart(2, "0")}_${sanitizeFilename(student.name)}_${appConfig.paperSize}.docx`);
+        showToast(`Word untuk ${student.name} berhasil diunduh.`, "success");
+      } catch (err) { showToast("Gagal: " + err.message, "error"); }
+      finally { hideLoading(); }
+    }
+    async function downloadSingleStudentPdf(studentNo) {
+      const student = studentsData.find(s => s.no === studentNo);
+      if (!student) return;
+      showLoading("Menyusun PDF...", `Membuat PDF untuk ${student.name}...`);
+      try {
+        const html = buildDoc1Html(student) + buildDoc2Html(student);
+        const blob = await buildPdfBlob(html);
+        saveAs(blob, `${String(student.no).padStart(2, "0")}_${sanitizeFilename(student.name)}_${appConfig.paperSize}.pdf`);
+        showToast(`PDF untuk ${student.name} berhasil diunduh.`, "success");
+      } catch (err) { showToast("Gagal: " + err.message, "error"); }
+      finally { hideLoading(); }
+    }
+    async function downloadBulkDoc1Word() {
+      if (!studentsData.length) return;
+      showLoading("Menyusun Word...", `Membuat form refleksi untuk ${studentsData.length} siswa...`);
+      try {
+        const elements = [];
+        studentsData.forEach((st, i) => elements.push(...createDoc1Elements(st, i > 0)));
+        const blob = await buildDocxBlob(elements);
+        saveAs(blob, `Dokumen1_Refleksi_${sanitizeFilename(appConfig.className)}_${appConfig.paperSize}.docx`);
+        showToast(`Dokumen 1 (Refleksi) Word berhasil diunduh.`, "success");
+      } catch (err) { showToast("Gagal: " + err.message, "error"); }
+      finally { hideLoading(); }
+    }
+    async function downloadBulkDoc1Pdf() {
+      if (!studentsData.length) return;
+      showLoading("Menyusun PDF...", `Membuat PDF refleksi untuk ${studentsData.length} siswa...`);
+      try {
+        const html = studentsData.map(st => buildDoc1Html(st)).join("");
+        const blob = await buildPdfBlob(html);
+        saveAs(blob, `Dokumen1_Refleksi_${sanitizeFilename(appConfig.className)}_${appConfig.paperSize}.pdf`);
+        showToast(`Dokumen 1 (Refleksi) PDF berhasil diunduh.`, "success");
+      } catch (err) { showToast("Gagal: " + err.message, "error"); }
+      finally { hideLoading(); }
+    }
+    async function downloadBulkDoc2Word() {
+      if (!studentsData.length) return;
+      showLoading("Menyusun Word...", `Membuat lembar ortu untuk ${studentsData.length} siswa...`);
+      try {
+        const elements = [];
+        studentsData.forEach((st, i) => elements.push(...createDoc2Elements(st, i > 0)));
+        elements.push(...createRekapDocxElements());
+        const blob = await buildDocxBlob(elements);
+        saveAs(blob, `Dokumen2_TanggapanOrtu_${sanitizeFilename(appConfig.className)}_${appConfig.paperSize}.docx`);
+        showToast(`Dokumen 2 (Tanggapan Ortu) Word berhasil diunduh.`, "success");
+      } catch (err) { showToast("Gagal: " + err.message, "error"); }
+      finally { hideLoading(); }
+    }
+    async function downloadBulkDoc2Pdf() {
+      if (!studentsData.length) return;
+      showLoading("Menyusun PDF...", `Membuat PDF ortu untuk ${studentsData.length} siswa...`);
+      try {
+        const html = studentsData.map(st => buildDoc2Html(st)).join("") + buildRekapPrintHtml();
+        const blob = await buildPdfBlob(html);
+        saveAs(blob, `Dokumen2_TanggapanOrtu_${sanitizeFilename(appConfig.className)}_${appConfig.paperSize}.pdf`);
+        showToast(`Dokumen 2 (Tanggapan Ortu) PDF berhasil diunduh.`, "success");
+      } catch (err) { showToast("Gagal: " + err.message, "error"); }
+      finally { hideLoading(); }
+    }
+    async function downloadRekapPdf() {
+      showLoading("Menyusun Rekap PDF...", "Membuat rekap KKTP...");
+      try {
+        const blob = await buildPdfBlob(buildRekapPrintHtml());
+        saveAs(blob, `Rekap_KKTP_${sanitizeFilename(appConfig.className)}_${appConfig.paperSize}.pdf`);
+        showToast("Rekap KKTP PDF berhasil diunduh.", "success");
+      } catch (err) { showToast("Gagal: " + err.message, "error"); }
+      finally { hideLoading(); }
+    }
+    async function downloadAllZip() {
+      if (!studentsData.length) return;
+      showLoading("Menyusun ZIP...", "Membuat semua dokumen (Word & PDF) per siswa...");
+      try {
+        const zip = new JSZip();
+        const folderWord = zip.folder("Word");
+        const folderPdf = zip.folder("PDF");
+
+        const doc1Els = [];
+        studentsData.forEach((st, i) => doc1Els.push(...createDoc1Elements(st, i > 0)));
+        folderWord.file(`Dokumen1_Refleksi_${appConfig.className}.docx`, await buildDocxBlob(doc1Els));
+        const doc2Els = [];
+        studentsData.forEach((st, i) => doc2Els.push(...createDoc2Elements(st, i > 0)));
+        doc2Els.push(...createRekapDocxElements());
+        folderWord.file(`Dokumen2_TanggapanOrtu_${appConfig.className}.docx`, await buildDocxBlob(doc2Els));
+
+        const perStudentWord = folderWord.folder("Per_Siswa");
+        for (const st of studentsData) {
+          const els = [...createDoc1Elements(st, false), ...createDoc2Elements(st, true)];
+          perStudentWord.file(`${String(st.no).padStart(2, "0")}_${sanitizeFilename(st.name)}.docx`, await buildDocxBlob(els));
+        }
+
+        folderPdf.file(`Dokumen1_Refleksi_${appConfig.className}.pdf`, await buildPdfBlob(studentsData.map(st => buildDoc1Html(st)).join("")));
+        folderPdf.file(`Dokumen2_TanggapanOrtu_${appConfig.className}.pdf`, await buildPdfBlob(studentsData.map(st => buildDoc2Html(st)).join("") + buildRekapPrintHtml()));
+
+        const perStudentPdf = folderPdf.folder("Per_Siswa");
+        for (const st of studentsData) {
+          perStudentPdf.file(`${String(st.no).padStart(2, "0")}_${sanitizeFilename(st.name)}.pdf`, await buildPdfBlob(buildDoc1Html(st) + buildDoc2Html(st)));
+        }
+
+        const blob = await zip.generateAsync({ type: "blob" });
+        saveAs(blob, `Paket_Lengkap_${sanitizeFilename(appConfig.className)}_${appConfig.paperSize}.zip`);
+        showToast("Paket ZIP lengkap berhasil diunduh!", "success");
+      } catch (err) { showToast("Gagal: " + err.message, "error"); }
+      finally { hideLoading(); }
+    }
+
+    window.addEventListener("load", () => { refreshIcons(); updateConfig(); });
+  </script>
+</body>
+</html>
